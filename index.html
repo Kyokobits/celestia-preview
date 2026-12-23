@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celestia · um passeio interativo pelo universo</title>
+<meta name="description" content="Explore o universo em português: Sistema Solar e Via Láctea em 3D, fotos reais do Webb, do Hubble e da NASA, buracos negros, naves e curiosidades para todas as idades.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<!-- seo:inicio (gerado por ferramentas/gerar-seo.js; não editar à mão) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Celestia · um passeio interativo pelo universo">
+<meta property="og:description" content="Sistema Solar e Via Láctea em 3D, fotos reais do Webb, do Hubble e da NASA e curiosidades para todas as idades.">
+<meta property="og:image" content="img/p_cliffs.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="741">
+<meta property="og:image:alt" content="Penhascos Cósmicos na Nebulosa Carina, fotografados pelo telescópio espacial James Webb (crédito: NASA, ESA, CSA e STScI)">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"/#site","name":"Celestia","inLanguage":"pt-BR","description":"Plataforma educativa e interativa de astronomia em português, gratuita e sem cadastro."},{"@type":"LearningResource","name":"Celestia · um passeio interativo pelo universo","inLanguage":"pt-BR","description":"Explore o Sistema Solar e a Via Láctea em 3D, buracos negros, o ciclo de vida das estrelas, naves espaciais e fotos reais dos telescópios Webb e Hubble, com textos para iniciantes e para quem já entende.","isAccessibleForFree":true,"learningResourceType":["simulação interativa","visualização 3D","galeria de imagens"],"educationalLevel":["Ensino Fundamental","Ensino Médio","Público geral"],"audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"about":[{"@type":"Thing","name":"Astronomia"},{"@type":"Thing","name":"Sistema Solar"},{"@type":"Thing","name":"Via Láctea"},{"@type":"Thing","name":"Buracos negros"},{"@type":"Thing","name":"Evolução estelar"},{"@type":"Thing","name":"Exploração espacial"}],"isPartOf":{"@id":"/#site"}}]}</script>
+<!-- seo:fim -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Fontes hospedadas no próprio site (privacidade/LGPD: nenhuma requisição ao Google) -->
+<link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="css/celestia.css?v=10">
+<link rel="stylesheet" href="css/navegacao.css?v=71e94bfa13">
+<!-- fundo da capa (maior elemento da primeira tela): pedido junto com o CSS, sem esperar o CSS ser lido.
+     Navegador sem WebP ignora esta linha (type) e usa o JPEG pelo CSS. -->
+<link rel="preload" as="image" href="img/m/p_cliffs.webp" type="image/webp" fetchpriority="high">
+</head>
+<body data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur-ring" id="cur" aria-hidden="true"></div>
+
+<!-- cabecalho:inicio (gerado por ferramentas/gerar-paginas.js a partir de ferramentas/paginas.json; não editar à mão) -->
+<nav class="top nv" aria-label="Principal" data-pagina="inicio" data-crianca="e5b1813588">
+ <a class="logo" href="#topo"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="#viagem">Viagem</a></li><li><a href="#mapa">Sistema Solar</a></li><li><a href="#universo">Via Láctea</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#estrelas">Estrelas</a></li><li><a href="#buracos">Buracos negros</a></li><li><a href="#naves">Naves</a></li><li><a href="#escala">Escala</a></li><li><a href="#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="#mapa">Sistema Solar em 3D</a></li><li><a href="#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="sistema-solar/#sol">O Sol</a></li><li><a href="sistema-solar/#mercurio">Planetas</a></li><li class="nv-plan"><span>Explorador de luas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Planetas anões</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li class="nv-plan"><span>Máquina do tempo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Órbitas e movimentos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Comparador de astros</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li class="nv-plan"><span>Asteroides e cinturão</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Cometas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Cinturão de Kuiper</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Nuvem de Oort</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="sistema-solar/" style="background-image:url(img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="#viagem">Viagem pelo universo</a></li><li><a href="#universo">Via Láctea em 3D e galáxias</a></li><li><a href="#estrelas">Ciclo de vida das estrelas</a></li><li><a href="#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li class="nv-plan"><span>Constelações em 3D</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Pulsares e estrelas de nêutrons</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Aglomerados estelares</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li class="nv-plan"><span>Nebulosas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Galáxias</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Exoplanetas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Matéria e energia escuras</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Evolução do universo</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="#buracos" style="background-image:url(img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li class="nv-plan"><span>Planetário virtual</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Céu da sua cidade</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Calendário astronômico</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Chuvas de meteoros</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Conjunções e ocultações</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Céu</strong><span>Esta área está em preparação. Enquanto isso, explore a Via Láctea em 3D na página inicial.</span><a class="nv-dest-link" href="#universo">Via Láctea em 3D e galáxias →</a></div>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li class="nv-plan"><span>Linha do tempo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>James Webb</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Hubble</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li class="nv-plan"><span>Voyager</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Cassini</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="#naves" style="background-image:url(img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li class="nv-plan"><span>Fases da Lua</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Eclipses</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Estações do ano</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Rotação sincronizada</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li class="nv-plan"><span>Órbitas e gravitação</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Telescópios e espectro</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Diagrama H-R</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li class="nv-plan"><span>Evolução estelar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Trânsito de exoplanetas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Simulador de habitabilidade</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Universo no seu aniversário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(img/m/p_moon.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Laboratório</strong><span>Esta área está em preparação. Enquanto isso, calcule o seu peso em outros mundos na página inicial.</span><a class="nv-dest-link" href="#escala">Escala e calculadora de peso →</a></div>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="#galeria">Galeria astronômica</a></li><li><a href="#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="referencias/">Referências científicas</a></li><li><a href="mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="sobre/">Sobre o Celestia</a></li><li><a href="creditos.html">Créditos e licenças</a></li><li><a href="privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="referencias/" style="background-image:url(img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="" data-inicial="1">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<!-- cabecalho:fim -->
+
+<main id="conteudo" tabindex="-1">
+<header class="hero" id="topo">
+ <div class="hero-bg" id="heroBg" role="img" aria-label="Penhascos Cósmicos na Nebulosa Carina, foto do telescópio Webb"></div>
+ <div class="wrap">
+  <div>
+   <h1>Celestia</h1>
+   <p class="b">Um passeio pelo universo, do Sol até as galáxias mais antigas que o telescópio Webb já fotografou.</p>
+   <p class="a">Do Sistema Solar à luz que saiu de galáxias há bilhões de anos, com dados e imagens reais dos maiores telescópios do mundo.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#mapa">Explorar o Sistema Solar <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="btn" href="#viagem">Começar a viagem</a>
+   </div>
+  </div>
+  <div>
+   <div class="globe-box" id="heroGlobe"></div>
+   <div class="gpick" id="gpick" role="group" aria-label="Escolher planeta"><button data-i="0" aria-pressed="false">Sol</button><button data-i="1" aria-pressed="false">Mercúrio</button><button data-i="2" aria-pressed="false">Vênus</button><button data-i="3" aria-pressed="false">Terra</button><button data-i="4" aria-pressed="false">Marte</button><button data-i="5" aria-pressed="true">Júpiter</button><button data-i="6" aria-pressed="false">Saturno</button><button data-i="7" aria-pressed="false">Urano</button><button data-i="8" aria-pressed="false">Netuno</button></div>
+   <p class="hint" id="gHint">Arraste para girar o planeta</p>
+   <button class="anim" id="anim" type="button">Pausar animações</button>
+  </div>
+ </div>
+ <p class="cred">Fundo: Penhascos Cósmicos. Crédito: NASA, ESA, CSA, and STScI</p>
+</header>
+
+<section class="vj" id="viagem" aria-label="Viagem pelo universo">
+ <div class="vj-st">
+  <div class="vj-sky" aria-hidden="true"></div>
+  <div class="vj-ims" id="vjIms"></div>
+  <div class="vj-3d" id="vj3d" aria-hidden="true"></div>
+  <div class="wrap vj-in">
+   <div class="vj-txt" aria-live="polite">
+    <span class="kick">Viagem pelo universo · role a página</span>
+    <p class="vj-n" id="vjN"></p>
+    <h2 id="vjT"></h2>
+    <p class="vj-d" id="vjD"></p>
+    <p class="vj-f b" id="vjF"></p>
+    <p class="vj-f a" id="vjFa"></p>
+    <a class="btn pri" id="vjGo" href="#mapa"></a>
+    <p class="cred" id="vjC"></p>
+   </div>
+  </div>
+  <ol class="vj-rail" id="vjRail" aria-label="Paradas da viagem"></ol>
+  <p class="vj-hint" id="vjHint" aria-hidden="true">Role para viajar ↓</p>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band" id="mapa">
+ <div class="wrap">
+  <span class="kick">Mapa 3D interativo</span>
+  <h2>O Sistema <em>Solar</em></h2>
+  <p class="lead b">Passe o mouse sobre um planeta para ele crescer, clique para chegar perto e ver a foto real, os dados e a história dele. Arraste para girar o mapa.</p>
+  <p class="lead a">Órbitas e tamanhos estão comprimidos para caber na tela; as velocidades orbitais seguem a ordem real (planetas internos mais rápidos), em escala reduzida. Clique em um corpo para seguir a órbita dele.</p>
+  <div class="map" id="map">
+   <div class="stage3d" id="solar">
+    <div class="labels" id="solarLabels"></div>
+    <p class="note3d">Distâncias e tamanhos fora de escala</p>
+    <div class="ctrl">
+     <button class="ib" id="sPlay" aria-label="Pausar as órbitas"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+     <button class="ib" id="sIn" aria-label="Aproximar"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></button>
+     <button class="ib" id="sOut" aria-label="Afastar"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button>
+     <button class="ib" id="sHome" aria-label="Ver o sistema inteiro"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg></button>
+     <label class="spd">Velocidade <input type="range" id="sSpeed" min="0" max="3" step=".1" value="1"></label>
+    </div>
+    <p class="fallback">Seu navegador não conseguiu abrir o 3D. Use os botões abaixo para ver cada planeta.</p>
+   </div>
+   <aside class="panel" id="panel" aria-label="Astro escolhido"></aside>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Escolher corpo do Sistema Solar"></div>
+ </div>
+</section>
+
+<section class="band" id="universo" style="background:var(--bg2)">
+ <div class="wrap">
+  <span class="kick">Mapa 3D da Via Láctea</span>
+  <h2>Onde fica <em>cada coisa</em></h2>
+  <p class="lead b">Esta é a nossa galáxia vista de fora. Os pontos marcam onde estão o Sol e as nebulosas das fotos. Passe o mouse ou toque em um ponto.</p>
+  <p class="lead a">Posições aproximadas, calculadas a partir da longitude galáctica e da distância de cada objeto, com o Sol a cerca de 26 mil anos-luz do centro. A estrutura dos braços é uma ilustração.</p>
+  <div class="gal">
+   <div class="stage3d" id="galaxy">
+    <div class="labels" id="galMarks"></div>
+    <p class="note3d">Modelo ilustrativo · posições e distâncias aproximadas</p>
+    <div class="ctrl">
+     <button class="ib" id="gIn" aria-label="Aproximar"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></button>
+     <button class="ib" id="gOut" aria-label="Afastar"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button>
+     <button class="ib" id="gHome" aria-label="Ver a galáxia inteira"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg></button>
+     <button class="ib" id="gSun" aria-label="Ir até o Sol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+    </div>
+    <p class="fallback">Seu navegador não conseguiu abrir o 3D.</p>
+   </div>
+   <aside class="info" id="galInfo" aria-label="Objeto escolhido na Via Láctea"></aside>
+  </div>
+  <div class="chips" id="galChips" role="group" aria-label="Escolher objeto da Via Láctea"></div>
+
+  <div class="beyond" id="alem">
+   <span class="kick">Além da Via Láctea</span>
+   <h3 style="font-size:clamp(34px,4vw,56px)">Cada vez mais longe, cada vez mais antigo</h3>
+   <p class="b">Quanto mais longe, mais tempo a luz levou para chegar. Olhar longe é olhar para o passado.</p>
+   <p class="a">Régua logarítmica em anos-luz. Para o Campo Profundo, o número é o tempo de viagem da luz: a distância atual é maior por causa da expansão do universo.</p>
+   <div class="rulerx"><div class="ruler" id="ruler"></div></div>
+   <div class="bcard" id="bcard"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="galeria" style="padding-bottom:16px">
+ <div class="wrap ghead">
+  <div>
+   <span class="kick">Galeria</span>
+   <h2>Fotos <em>reais</em></h2>
+   <p class="lead">Clique em uma foto para ver em tela cheia. Use as setas do teclado para passar.</p>
+  </div>
+  <div class="gbtns"><button class="ib" id="gPrev" aria-label="Fotos anteriores"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><button class="ib" id="gNext" aria-label="Próximas fotos"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div>
+ </div>
+ <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="band" id="estrelas">
+ <div class="wrap">
+  <span class="kick">Ciclo de vida</span>
+  <h2>Como uma estrela <em>nasce e morre</em></h2>
+  <p class="lead b">Estrelas são enormes bolas de gás que brilham porque, no centro, juntam átomos de hidrogênio e formam hélio. O tamanho da estrela decide como ela vai terminar.</p>
+  <p class="lead a">A fusão no núcleo equilibra a gravidade com a pressão do gás e da radiação. A massa inicial determina a taxa de fusão, a vida útil e o remanescente: estrelas abaixo de cerca de 8 massas solares terminam como anãs brancas; acima disso, colapsam em supernova.</p>
+  <div class="massa" id="massa" role="group" aria-label="Escolher a massa da estrela">
+   <span>Escolha a estrela:</span>
+   <button data-p="sol" aria-pressed="true">Como o Sol <small>até ~8 vezes a massa dele</small></button>
+   <button data-p="grande" aria-pressed="false">De grande massa <small>mais de ~8 Sóis</small></button>
+  </div>
+  <div class="life" id="life"></div>
+  <div class="lifeleg"><span><i class="tr"></i>Começo igual para todas</span><span><i></i>Depende da massa</span></div>
+  <div class="fork">
+   <div><h3>E as estrelas bem pequenas?</h3><p class="b">Anãs vermelhas, como Proxima Centauri, gastam o combustível tão devagar que vivem trilhões de anos. O universo, com 13,8 bilhões de anos, ainda não viu nenhuma delas morrer.</p><p class="a">Abaixo de cerca de 0,35 massa solar, a convecção mistura toda a estrela e o hidrogênio é usado por inteiro; a previsão é que virem anãs brancas de hélio sem passar pela fase de gigante.</p></div>
+   <div><h3>A massa decide tudo</h3><p class="b">Quanto mais pesada, mais quente, mais brilhante e mais curta a vida. Uma estrela de 20 Sóis vive uns 10 milhões de anos; o Sol, uns 10 bilhões.</p><p class="a">A luminosidade cresce mais ou menos com a massa elevada a 3,5, então o tempo de vida cai bem rápido com a massa. Os números de corte (0,35 e 8 massas solares) são aproximados e dependem da composição e da rotação.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="buracos" style="background:var(--bg2)">
+ <div class="wrap bh">
+  <div>
+   <div class="bhv" id="bhv" role="img" aria-label="Buraco negro em 3D: a gravidade curva a luz do disco de gás quente por cima e por baixo da sombra escura">
+    <div class="disk"></div><div class="disk b"></div><div class="hole"></div>
+    <span class="tag" style="left:50%;top:50%;transform:translate(-50%,-50%)">horizonte de eventos</span>
+    <span class="tag" style="left:4%;bottom:22%">disco de gás muito quente</span>
+    <span class="hint">Arraste para girar em volta</span>
+   </div>
+   <label class="tilt">Inclinação do disco <input type="range" id="tilt" min="0.03" max="1" step="0.01" value="0.16"></label>
+  </div>
+  <div>
+   <span class="kick">Gravidade extrema</span>
+   <h2>Buracos <em>negros</em></h2>
+   <p class="b">Um buraco negro é um lugar onde a matéria está tão apertada que a gravidade não deixa nem a luz escapar. A borda de onde não há volta se chama horizonte de eventos.</p>
+   <p class="b">Eles não "aspiram" tudo: se o Sol virasse um buraco negro com a mesma massa, a Terra continuaria na mesma órbita, só que no escuro e no frio.</p>
+   <p class="a">O horizonte de eventos fica no raio de Schwarzschild, r = 2GM/c². Para a massa do Sol, isso dá cerca de 3 km. Perto dele, a dilatação temporal gravitacional se torna extrema, e as forças de maré esticam objetos que caem, num processo apelidado de espaguetificação.</p>
+   <p class="a">Em 2019, o Event Horizon Telescope mostrou a primeira imagem da sombra de um buraco negro: o M87*, com cerca de 6,5 bilhões de massas solares, a uns 55 milhões de anos-luz. Em 2022 veio a do Sagitário A*, no centro da Via Láctea, com cerca de 4 milhões de massas solares.</p>
+   <div class="bhph" id="bhPh"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="naves">
+ <div class="wrap craft">
+  <div class="stage3d" id="craft" role="group" aria-label="Modelo 3D da nave escolhida">
+   <p class="cmsg" id="craftMsg">Carregando o modelo 3D…</p>
+   <div class="dep" id="dep" hidden><button class="depb" id="depPlay" type="button">▶ Ver o Webb abrir</button><input type="range" id="depT" min="0" max="1000" value="1000" aria-label="Etapa da abertura do Webb"><p class="depl" id="depL" aria-live="polite"></p></div>
+   <span class="hint">Arraste para girar · role para aproximar</span>
+  </div>
+  <div>
+   <span class="kick">Exploradores</span>
+   <h2>Naves que <em>exploram</em></h2>
+   <div class="chips" id="craftPick" role="group" aria-label="Escolher nave"></div>
+   <div id="craftInfo"></div>
+   <p class="cred" id="craftCred">Modelos 3D: NASA</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="escala">
+ <div class="wrap">
+  <span class="kick">Escala e gravidade</span>
+  <h2>O tamanho <em>das coisas</em></h2>
+  <div class="tools">
+   <div class="box">
+    <label for="sRange" style="color:var(--mute);font-size:14px">Arraste para subir de escala. O objeto anterior aparece junto, na mesma proporção; quando fica pequeno demais, a lupa mostra quanto foi ampliado.</label>
+    <input id="sRange" type="range" min="0" max="10" step="1" value="3">
+    <div class="ticks"><span>Pessoa</span><span>Universo</span></div>
+    <div class="sviz"><div class="vz" id="sViz" role="img"></div>
+     <div><p id="sName">Terra</p><p id="sSize"></p><p id="sRatio"></p><p id="sText"></p><p class="cred" id="sCred"></p></div></div>
+   </div>
+   <div class="box">
+    <h3>Seu peso em outros mundos</h3>
+    <label class="wt" for="peso"><input id="peso" type="number" min="1" max="500" value="70" inputmode="decimal"> <span style="color:var(--mute)">kg na Terra</span></label>
+    <div class="bars" id="pesoBars"></div>
+    <p class="b cred">Sua massa não muda de um mundo para outro; o que muda é o peso, a força da gravidade. Os números mostram o que marcaria uma balança comum, regulada na Terra.</p>
+    <p class="a cred">Leitura equivalente de uma balança regulada na Terra: massa × (gravidade do astro ÷ 9,80 m/s²). Gravidade equatorial do JPL (GM/R², sem o efeito da rotação); nos gigantes gasosos, no raio onde a pressão é de 1 bar.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="curiosidades" style="background:var(--bg2)">
+ <div class="wrap">
+  <span class="kick">Toque para virar</span>
+  <h2><em>Curiosidades</em></h2>
+  <div class="flips" id="flips"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <h2>Celestia</h2>
+  <p class="lead">Créditos das imagens</p>
+  <ul class="creds" id="creds"></ul>
+  <p class="cred" style="margin-top:24px">Texturas dos planetas, do Sol, da Lua, dos anéis de Saturno e do céu: Solar System Scope (licença CC BY 4.0), baseadas em dados da NASA. O buraco negro é uma simulação feita no próprio site, calculando como a gravidade curva a luz. As fotos reais aparecem nos painéis e na galeria. Os modelos 3D da Voyager e do Webb são da NASA. As agências citadas não endossam este site.</p>
+  <p style="margin:24px 0 0"><a class="btn" href="creditos.html">Créditos e licenças completos →</a></p>
+  <p class="cred" style="margin-top:28px"><a href="privacidade.html" style="display:inline-flex;align-items:center;min-height:24px">Privacidade</a> · Sem cookies, sem rastreadores, sem cadastro.</p>
+ </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Foto em tela cheia">
+ <div class="lbi"><img id="lbImg" alt=""><div class="lbc"><div><h3 id="lbT"></h3><p id="lbD"></p><p class="cred" id="lbC"></p><a class="lbo" id="lbO" hidden download>Baixar a foto original em alta resolução</a><a class="lbo" id="lbF" hidden target="_blank" rel="noopener">Ver na fonte oficial ↗</a></div><div class="lbn"><button class="ib" id="lbP" aria-label="Foto anterior"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><button class="ib" id="lbN" aria-label="Próxima foto"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div></div></div>
+ <button class="ib lbx" id="lbX" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+</dialog>
+
+<!-- Three.js r147 hospedado no próprio site (MIT): sem depender de CDN de terceiros -->
+<!-- defer: os scripts baixam em paralelo sem segurar o desenho da página e rodam nesta ordem quando o HTML termina.
+     GLTFLoader, DRACOLoader e RoomEnvironment são baixados pelo celestia.js quando a seção das naves se aproxima. -->
+<script src="vendor/three-r147/three.min.js" defer></script>
+<script src="vendor/three-r147/OrbitControls.js" defer></script>
+<script src="js/dados.js?v=9bf4d8be6f" defer></script>
+<script src="js/celestia.js?v=20" defer></script>
+<script src="js/navegacao.js?v=ccf0c9a4f7" defer></script>
+
+</body>
+</html>

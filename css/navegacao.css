@@ -1,0 +1,102 @@
+/* Celestia: navegação principal e busca global (etapa 2.2).
+   Carregado depois do css/celestia.css em todas as páginas. Todo seletor começa por nav.top.nv, .nv… ou
+   .nv-…: nada fora do cabeçalho e da busca é alterado (a página inicial continua idêntica ao 456d7cd).
+   Usa as variáveis da identidade visual definidas no celestia.css. */
+
+/* ---------- computador (acima de 1100 px): grupos na própria pílula ---------- */
+nav.top.nv{justify-content:flex-start}
+nav.top.nv .links{overflow:visible;gap:0;align-items:center}
+.nv-g{position:static}
+nav.top.nv .nv-b{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font-size:14px;line-height:1.6;padding:8px 10px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+nav.top.nv .nv-b:hover,nav.top.nv .nv-b[aria-expanded="true"]{color:var(--ink);background:rgba(255,255,255,.06)}
+.nv-b .nv-seta{width:9px;height:9px;flex:none;transition:transform .25s var(--ease)}
+.nv-b[aria-expanded="true"] .nv-seta{transform:rotate(180deg)}
+.nv-b>svg:not(.nv-seta){width:15px;height:15px;flex:none}
+nav.top.nv .nv-so-gaveta{display:none}
+
+.nv-p{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:2;display:flex;gap:22px;padding:22px;border:1px solid var(--line);border-radius:26px;background:rgba(8,10,16,.97);box-shadow:0 30px 80px rgba(0,0,0,.55);max-height:calc(100vh - 100px);overflow:auto}
+.nv-p[hidden]{display:none}
+.nv-col{flex:1 1 0;min-width:0}
+nav.top.nv .nv-col h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1;margin:0 0 2px;color:var(--ink)}
+.nv-sub{display:block;color:var(--mute);font-size:12.5px;margin:0 0 10px;line-height:1.4}
+.nv-col ul,.nv-lista{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+nav.top.nv .nv-col a{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:10px;white-space:normal}
+nav.top.nv .nv-col a:hover{background:rgba(255,255,255,.06)}
+/* em preparação: sem link, em cinza, com rótulo (nada aparece como disponível sem existir) */
+.nv-plan{display:block;padding:7px 10px;font-size:14px;line-height:1.35;color:var(--mute)}
+.nv-plan .nv-s{display:inline-block;margin-left:6px;vertical-align:1px}
+.nv-s.nv-prep{border-style:dashed;color:var(--mute);font-size:11px}
+.nv-casa{background:rgba(166,216,255,.05);border:1px solid rgba(166,216,255,.18);border-radius:18px;padding:12px 8px 8px}
+nav.top.nv .nv-casa h3,.nv-casa>.nv-sub{padding:0 10px}
+nav.top.nv .nv-casa h3{color:var(--ice)}
+.nv-s{flex:none;font-size:11px;line-height:1.5;border-radius:999px;padding:1px 7px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.nv-s.sim{border-color:rgba(255,143,112,.5);color:var(--coral)}
+.nv-s.calc{border-color:rgba(166,216,255,.5);color:var(--ice)}
+.nv-s.obs{border-color:rgba(160,230,170,.5);color:#a8e6b4}
+nav.top.nv .nv-dest{flex:0 0 240px;position:relative;min-height:250px;border-radius:18px;overflow:hidden;background:#000 center 18%/cover;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:var(--ink);text-decoration:none;white-space:normal}
+.nv-dest:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,10,.97) 12%,rgba(5,6,10,.86) 42%,rgba(5,6,10,.15) 78%)}
+.nv-dest>*{position:relative}
+.nv-dest span{color:#cfd5e2;font-size:12.5px;line-height:1.4}
+.nv-dest strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1.05}
+/* rótulo no canto superior, sobre um fundo escuro próprio: não encosta mais na imagem (ajuste autorizado) */
+.nv-dest .nv-rot{position:absolute;top:12px;left:12px;font-size:11px;line-height:1.5;letter-spacing:.04em;color:var(--ink);background:rgba(5,6,10,.78);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+.nv-dest-prep .nv-rot{border-style:dashed}
+nav.top.nv .nv-dest .nv-dest-link{color:var(--ice);font-size:13px;margin-top:6px;padding:0;white-space:normal} /* sem o nowrap e o padding dos links do menu da inicial */
+
+.nv-busca[hidden],.nv-busca-g[hidden]{display:none!important}
+.nv-busca{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;color:var(--mute);font-size:13px;line-height:1.6}
+.nv-busca:hover{color:var(--ink)}
+.nv-busca svg,.nv-busca-g svg{width:15px;height:15px;flex:none}
+.nv-busca kbd{font:11px/1 Inter,'Inter Reserva',sans-serif;border:1px solid var(--line2);border-radius:5px;padding:2px 5px}
+/* entre 1101 e 1300 px só a lupa aparece; o texto "Buscar" continua como nome acessível (visível só para leitores de tela) */
+@media (max-width:1300px) and (min-width:1101px){.nv-busca kbd{display:none}.nv-busca .nv-busca-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nv-busca{padding:9px}}
+
+/* ---------- tablet e celular (até 1100 px): gaveta com seções expansíveis ---------- */
+@media (max-width:1100px){
+ nav.top.nv .links{display:none}
+ nav.top.nv .mbtn{display:grid}
+ nav.top.nv .logo{flex:1}
+ nav.top.nv.open .links{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 8px);left:0;right:0;gap:2px;padding:8px;border:1px solid var(--line);border-radius:20px;background:rgba(8,10,16,.98);max-height:calc(100svh - 90px);overflow-y:auto}
+ nav.top.nv .nv-so-gaveta{display:block}
+ nav.top.nv .nv-b{width:100%;justify-content:space-between;font-family:"Instrument Serif",Georgia,serif;font-size:25px;line-height:1.2;color:var(--ink);padding:11px 14px;border-radius:14px}
+ nav.top.nv .nv-b>svg:not(.nv-seta){display:none}
+ nav.top.nv .nv-busca-g{display:flex;justify-content:flex-start;gap:10px;font:15px/1.6 Inter,'Inter Reserva',sans-serif;color:var(--mute);border:1px solid var(--line2);margin-top:6px}
+ nav.top.nv .nv-busca-g svg{display:block}
+ .nv-p{position:static;display:block;padding:0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;max-height:none;overflow:visible}
+ .nv-col{margin:0 0 6px}
+ nav.top.nv .nv-col h3{font:600 11.5px/1.4 Inter,'Inter Reserva',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 14px 2px;padding:0}
+ .nv-sub{display:none}
+ nav.top.nv .nv-col a,nav.top.nv .nv-lista a{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;padding:11px 14px;border-radius:12px;color:var(--ink);white-space:normal}
+ .nv-plan{font-size:15px;padding:9px 14px}
+ .nv-casa{background:none;border:0;padding:0}
+ nav.top.nv .nv-dest{display:none}
+}
+@media (max-width:600px){ .nv-busca{display:none} }
+
+/* ---------- busca global ---------- */
+.nv-buscador{position:fixed;inset:0;z-index:80;background:rgba(3,4,8,.8);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:88px 14px 14px}
+.nv-buscador[hidden]{display:none}
+.nv-caixa{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:24px;background:var(--bg2);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.nv-campo{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.nv-campo svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.nv-campo input{flex:1;min-width:0;border:0;background:none;font-size:19px;outline:none;color:var(--ink)}
+.nv-campo input::-webkit-search-cancel-button{display:none}
+.nv-fechar{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:none;border-radius:8px;padding:4px 8px;font-size:12px;color:var(--mute);min-width:24px;min-height:24px}
+.nv-fechar kbd{font:inherit;font-size:11px;color:var(--mute)}
+@media (max-width:600px){.nv-fechar kbd{display:none}}
+.nv-filtros{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 4px}
+.nv-filtros button{border:1px solid var(--line2);background:none;border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--mute);min-height:28px}
+.nv-filtros button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#05060a}
+.nv-res{list-style:none;margin:0;padding:8px 10px 10px;overflow-y:auto}
+.nv-res a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:9px 10px;border-radius:14px;text-decoration:none;color:var(--ink)}
+.nv-res a:hover,.nv-res a.nv-ativo{background:rgba(166,216,255,.09)}
+/* miniaturas: quadradas, versão leve (img/m), fundo preto como o das fotos do espaço e borda sutil (ajuste autorizado) */
+.nv-res img{display:block;width:44px;height:44px;aspect-ratio:1;border-radius:12px;object-fit:cover;background:#000;border:1px solid var(--line)}
+.nv-res b{display:block;font-weight:500;line-height:1.3}
+.nv-res small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.nv-res .nv-vazio{color:var(--mute);font-size:14px;padding:14px 12px}
+.nv-rodape{display:flex;justify-content:space-between;gap:12px;margin:0;max-width:none;padding:10px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
+@media (max-width:600px){.nv-buscador{padding:72px 10px 10px}.nv-res a{grid-template-columns:40px 1fr}.nv-res img{width:40px;height:40px}.nv-res a .nv-s{display:none}.nv-rodape span:first-child{display:none}}
+/* Modo Criança (etapa 2.3): como no Iniciante, o texto Avançado fica escondido; a camada infantil (css/crianca.css)
+   só é baixada quando o modo é ligado */
+body[data-lv="c"] .a{display:none}

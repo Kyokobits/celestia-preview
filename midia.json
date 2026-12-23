@@ -1,0 +1,1006 @@
+{
+  "midias": [
+    {
+      "chave": "cliffs",
+      "nome": "Penhascos Cósmicos",
+      "tipo": "foto",
+      "onde": [
+        "Abertura do site (fundo)",
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_cliffs.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, and STScI",
+      "fonte": "Webb, weic2205a",
+      "fonte_url": "https://esawebb.org/images/weic2205a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "pillars",
+      "nome": "Pilares da Criação",
+      "tipo": "foto",
+      "onde": [
+        "Viagem: Via Láctea",
+        "Mapa da Via Láctea",
+        "Ciclo das estrelas",
+        "Galeria"
+      ],
+      "arquivo": "img/p_pillars.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+      "fonte": "Webb NIRCam, weic2216a",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://esawebb.org/images/weic2216a/",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "ring",
+      "nome": "Nebulosa do Anel do Sul",
+      "tipo": "foto",
+      "onde": [
+        "Mapa da Via Láctea",
+        "Ciclo das estrelas",
+        "Galeria"
+      ],
+      "arquivo": "img/p_ring.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team",
+      "fonte": "Webb NIRCam, weic2207b",
+      "fonte_url": "https://esawebb.org/images/weic2207b/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "stephan",
+      "nome": "Quinteto de Stephan",
+      "tipo": "foto",
+      "onde": [
+        "Régua das galáxias",
+        "Galeria"
+      ],
+      "arquivo": "img/p_stephan.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, and STScI",
+      "fonte": "Webb, weic2208a",
+      "fonte_url": "https://esawebb.org/images/weic2208a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "deep",
+      "nome": "Primeiro Campo Profundo do Webb",
+      "tipo": "foto",
+      "onde": [
+        "Viagem: Galáxias",
+        "Régua das galáxias",
+        "Galeria"
+      ],
+      "arquivo": "img/p_deep.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, and STScI",
+      "fonte": "Webb, weic2209a",
+      "fonte_url": "https://esawebb.org/images/weic2209a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "sombrero",
+      "nome": "Galáxia do Sombrero",
+      "tipo": "foto",
+      "onde": [
+        "Régua das galáxias",
+        "Galeria"
+      ],
+      "arquivo": "img/p_sombrero.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/ESA and The Hubble Heritage Team (STScI/AURA)",
+      "fonte": "Hubble, opo0328a (mosaico de 2003)",
+      "fonte_url": "https://esahubble.org/images/opo0328a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "atualizado_em": "2026-12-18",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "sun",
+      "nome": "O Sol",
+      "tipo": "foto",
+      "onde": [
+        "Viagem: Sol",
+        "Mapa do Sistema Solar",
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_sun.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams",
+      "fonte": "SDO/AIA 304 Å, 15/03/2023 00:00:18 UT (imagem diária de 4096 px; recorte com margem e etiqueta de data removida)",
+      "fonte_url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2023/03/15/20230315_000018_4096_0304.jpg",
+      "licenca": "Uso educativo livre, com crédito (regras de uso de dados do SDO)",
+      "categoria": "imagem científica processada",
+      "atualizado_em": "2026-12-18",
+      "politica_url": "https://sdo.gsfc.nasa.gov/data/rules.php"
+    },
+    {
+      "chave": "jupiter",
+      "nome": "Júpiter",
+      "tipo": "foto",
+      "onde": [
+        "Viagem: Planetas",
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_jupiter.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, J. DePasquale (STScI), A. Simon (NASA-GSFC)",
+      "fonte": "Hubble, heic2404c (6/1/2024)",
+      "fonte_url": "https://esahubble.org/images/heic2404c/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "saturn",
+      "nome": "Saturno",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_saturn.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, STScI, A. Simon (NASA-GSFC)",
+      "fonte": "Hubble, heic2312a",
+      "fonte_url": "https://esahubble.org/images/heic2312a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "uranus",
+      "nome": "Urano",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_uranus.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, STScI",
+      "fonte": "Webb, weic2332a",
+      "fonte_url": "https://esawebb.org/images/weic2332a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "neptune",
+      "nome": "Netuno",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_neptune.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL",
+      "fonte": "Voyager 2, PIA01492",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA01492",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "categoria": "fotografia",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "mars",
+      "nome": "Marte",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_mars.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, STScI (imagem recortada)",
+      "fonte": "Hubble, heic2505b (29/12/2024)",
+      "fonte_url": "https://esahubble.org/images/heic2505b/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "venus",
+      "nome": "Vênus",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_venus.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "NASA/JPL, PIA23791",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA23791",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "earth",
+      "nome": "A Terra",
+      "tipo": "foto",
+      "onde": [
+        "Viagem: Terra",
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_earth.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA",
+      "fonte": "Apollo 17, AS17-148-22727 (7/12/1972)",
+      "licenca": "Domínio público (NASA)",
+      "fonte_url": "https://images.nasa.gov/details/as17-148-22727",
+      "categoria": "fotografia",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "mercury",
+      "nome": "Mercúrio",
+      "tipo": "foto",
+      "onde": [
+        "Mapa do Sistema Solar",
+        "Galeria"
+      ],
+      "arquivo": "img/p_mercury.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+      "fonte": "MESSENGER, PIA15162 \"Mercury Globe: 0°N, 180°E\" (mosaico projetado num globo)",
+      "fonte_url": "https://science.nasa.gov/photojournal/mercury-globe-0n-180e/",
+      "licenca": "Domínio público (NASA)",
+      "categoria": "imagem científica processada",
+      "atualizado_em": "2026-12-18",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "moon",
+      "nome": "Pegada na Lua",
+      "tipo": "foto",
+      "onde": [
+        "Galeria",
+        "Curiosidades"
+      ],
+      "arquivo": "img/p_moon.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA",
+      "fonte": "Apollo 11, AS11-40-5878",
+      "fonte_url": "https://images.nasa.gov/details/as11-40-5878",
+      "licenca": "Domínio público (NASA)",
+      "categoria": "fotografia",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "m87",
+      "nome": "M87*",
+      "tipo": "foto",
+      "onde": [
+        "Buracos negros",
+        "Régua das galáxias",
+        "Galeria"
+      ],
+      "arquivo": "img/p_m87.jpg",
+      "leve": "img/p_m87.jpg",
+      "original": "assets/celestia_m87_eso1907a.jpg",
+      "credito": "EHT Collaboration",
+      "fonte": "EHT, eso1907a",
+      "fazer_leve": false,
+      "fonte_url": "https://www.eso.org/public/images/eso1907a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://www.eso.org/public/copyright/"
+    },
+    {
+      "chave": "sgr",
+      "nome": "Sagitário A*",
+      "tipo": "foto",
+      "onde": [
+        "Buracos negros",
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_sgr.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "EHT Collaboration",
+      "fonte": "EHT, eso2208-eht-mwa",
+      "fonte_url": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://www.eso.org/public/copyright/"
+    },
+    {
+      "chave": "bh",
+      "nome": "Simulação de buraco negro",
+      "tipo": "foto",
+      "onde": [
+        "Buracos negros",
+        "Galeria"
+      ],
+      "arquivo": "img/p_bh.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA's Goddard Space Flight Center/Jeremy Schnittman",
+      "fonte": "NASA SVS 13326",
+      "fonte_url": "https://svs.gsfc.nasa.gov/13326/",
+      "licenca": "Domínio público (NASA)",
+      "categoria": "simulação por computador",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "andromeda",
+      "nome": "Andrômeda",
+      "tipo": "foto",
+      "onde": [
+        "Régua das galáxias",
+        "Galeria"
+      ],
+      "arquivo": "img/p_andromeda.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, JPL-Caltech, GALEX",
+      "fonte": "GALEX, ultravioleta (APOD 18/07/2021; arquivo M31_Galex_6000.jpg, recortado para tirar a borda irregular do mosaico e o crédito gravado)",
+      "fazer_leve": false,
+      "fonte_url": "https://science.nasa.gov/image-article/apod-2021-july-18-the-andromeda-galaxy-in-ultraviolet/",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "categoria": "imagem científica processada",
+      "atualizado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "proxima",
+      "nome": "Proxima Centauri",
+      "tipo": "foto",
+      "onde": [
+        "Galeria"
+      ],
+      "arquivo": "img/p_proxima.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "ESA/Hubble & NASA",
+      "fonte": "Hubble, potw1343a",
+      "fonte_url": "https://esahubble.org/images/potw1343a/",
+      "licenca": "CC BY 4.0",
+      "categoria": "imagem científica processada",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "pale",
+      "nome": "Pálido Ponto Azul",
+      "tipo": "foto",
+      "onde": [
+        "Galeria"
+      ],
+      "arquivo": "img/p_pale.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "Voyager 1, PIA23645",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA23645",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "categoria": "fotografia",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "mccandless",
+      "nome": "Voo livre",
+      "tipo": "foto",
+      "onde": [
+        "Galeria"
+      ],
+      "arquivo": "img/p_mccandless.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA",
+      "fonte": "NASA, S84-27018",
+      "fonte_url": "https://images.nasa.gov/details/S84-27018",
+      "licenca": "Domínio público (NASA)",
+      "categoria": "fotografia",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "iss",
+      "nome": "Estação Espacial",
+      "tipo": "foto",
+      "onde": [
+        "Galeria"
+      ],
+      "arquivo": "img/p_iss.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA",
+      "fonte": "NASA, iss066e079170",
+      "fonte_url": "https://images.nasa.gov/details/iss066e079170",
+      "licenca": "Domínio público (NASA)",
+      "categoria": "fotografia",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "moonfull",
+      "nome": "A Lua",
+      "tipo": "foto",
+      "categoria": "fotografia",
+      "onde": [
+        "Sistema Solar (painel da Lua)",
+        "Galeria",
+        "Escala"
+      ],
+      "arquivo": "img/p_moonfull.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "Galileo, PIA00405 (7/12/1992)",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA00405",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "omegacen",
+      "nome": "Omega Centauri",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_omegacen.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "ESO",
+      "fonte": "MPG/ESO 2,2 m (WFI), eso0844a (recorte quadrado central)",
+      "fonte_url": "https://www.eso.org/public/images/eso0844a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.eso.org/public/copyright/"
+    },
+    {
+      "chave": "orion",
+      "nome": "Nebulosa de Órion",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Mapa da Via Láctea",
+        "Escala",
+        "Galeria"
+      ],
+      "arquivo": "img/p_orion.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+      "fonte": "Hubble, heic0601a",
+      "fonte_url": "https://esahubble.org/images/heic0601a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "l1527",
+      "nome": "Protoestrela L1527",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Galeria"
+      ],
+      "arquivo": "img/p_l1527.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, STScI, J. DePasquale (STScI)",
+      "fonte": "Webb, weic2219a",
+      "fonte_url": "https://esawebb.org/images/weic2219a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "pigru",
+      "nome": "π1 Gruis",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Galeria"
+      ],
+      "arquivo": "img/p_pigru.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "ESO",
+      "fonte": "VLTI/PIONIER, eso1741a",
+      "fonte_url": "https://www.eso.org/public/images/eso1741a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.eso.org/public/copyright/"
+    },
+    {
+      "chave": "betelgeuse",
+      "nome": "Betelgeuse",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Mapa da Via Láctea",
+        "Escala",
+        "Galeria"
+      ],
+      "arquivo": "img/p_betelgeuse.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella",
+      "fonte": "ALMA, potw1726a (recorte central)",
+      "fonte_url": "https://www.eso.org/public/images/potw1726a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.eso.org/public/copyright/"
+    },
+    {
+      "chave": "wr124",
+      "nome": "Wolf-Rayet 124",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Galeria"
+      ],
+      "arquivo": "img/p_wr124.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+      "fonte": "Webb, weic2307a",
+      "fonte_url": "https://esawebb.org/images/weic2307a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esawebb.org/copyright/"
+    },
+    {
+      "chave": "crab",
+      "nome": "Nebulosa do Caranguejo",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_crab.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+      "fonte": "Hubble, heic0515a",
+      "fonte_url": "https://esahubble.org/images/heic0515a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "sirius",
+      "nome": "Sirius A e B",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Ciclo das estrelas",
+        "Mapa da Via Láctea",
+        "Galeria"
+      ],
+      "arquivo": "img/p_sirius.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, H. Bond (STScI), and M. Barstow (University of Leicester)",
+      "fonte": "Hubble, heic0516a (resolução máxima disponível: 369 px)",
+      "fonte_url": "https://esahubble.org/images/heic0516a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "v838",
+      "nome": "Eco de luz de V838 Monocerotis",
+      "tipo": "foto",
+      "categoria": "imagem científica processada",
+      "onde": [
+        "Curiosidades",
+        "Galeria"
+      ],
+      "arquivo": "img/p_v838.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA, ESA, and The Hubble Heritage Team (AURA/STScI)",
+      "fonte": "Hubble, heic0503a",
+      "fonte_url": "https://esahubble.org/images/heic0503a/",
+      "licenca": "CC BY 4.0",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://esahubble.org/public/copyright/"
+    },
+    {
+      "chave": "pulsar",
+      "nome": "Pulsar (ilustração)",
+      "tipo": "foto",
+      "categoria": "ilustração artística",
+      "onde": [
+        "Ciclo das estrelas",
+        "Curiosidades"
+      ],
+      "arquivo": "img/p_pulsar.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "PIA21085 (recorte central, sem o rótulo)",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA21085",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "milkyway",
+      "nome": "Via Láctea (ilustração)",
+      "tipo": "foto",
+      "categoria": "ilustração artística",
+      "onde": [
+        "Escala"
+      ],
+      "arquivo": "img/p_milkyway.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)",
+      "fonte": "PIA10748",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA10748",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "voyager1",
+      "nome": "Voyager 1 (ilustração)",
+      "tipo": "foto",
+      "categoria": "ilustração artística",
+      "onde": [
+        "Curiosidades"
+      ],
+      "arquivo": "img/p_voyager1.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "PIA17462 (recorte em volta da sonda)",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA17462",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "voyager2_1977",
+      "nome": "Voyager 2 em 1977",
+      "tipo": "foto",
+      "categoria": "fotografia",
+      "onde": [
+        "Naves (alternativa sem 3D)"
+      ],
+      "arquivo": "img/p_voyager2_1977.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/JPL-Caltech",
+      "fonte": "PIA21736, Voyager 2 Testing (23/3/1977); reduzida para 1600 px",
+      "fonte_url": "https://photojournal.jpl.nasa.gov/catalog/PIA21736",
+      "licenca": "Uso livre com crédito (política de uso de imagens do JPL)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.jpl.nasa.gov/jpl-image-use-policy"
+    },
+    {
+      "chave": "webb_goddard",
+      "nome": "Telescópio Webb em testes",
+      "tipo": "foto",
+      "categoria": "fotografia",
+      "onde": [
+        "Naves (alternativa sem 3D)"
+      ],
+      "arquivo": "img/p_webb_goddard.jpg",
+      "leve": null,
+      "original": null,
+      "credito": "NASA/Goddard/Chris Gunn",
+      "fonte": "NASA Image Library, GSFC_20171208_Archive_e000079 (NASA's Webb Telescope Completes Goddard Testing); reduzida para 1600 px",
+      "fonte_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000079",
+      "licenca": "Domínio público (NASA)",
+      "adicionado_em": "2026-12-18",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "t_sun",
+      "nome": "Textura: Sol",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_sun.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_sun.jpg",
+      "arquivo_origem": "2k_sun.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_mercury",
+      "nome": "Textura: Mercúrio",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_mercury.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_mercury.jpg",
+      "arquivo_origem": "2k_mercury.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_venus",
+      "nome": "Textura: Vênus (nuvens)",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_venus.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg",
+      "arquivo_origem": "2k_venus_atmosphere.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_earth",
+      "nome": "Textura: Terra (dia)",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_earth.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
+      "arquivo_origem": "2k_earth_daymap.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_earth_night",
+      "nome": "Textura: Terra (noite)",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_earth_night.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg",
+      "arquivo_origem": "2k_earth_nightmap.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_earth_clouds",
+      "nome": "Textura: Terra (nuvens)",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_earth_clouds.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg",
+      "arquivo_origem": "2k_earth_clouds.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_moon",
+      "nome": "Textura: Lua",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_moon.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_moon.jpg",
+      "arquivo_origem": "2k_moon.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_mars",
+      "nome": "Textura: Marte",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_mars.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
+      "arquivo_origem": "2k_mars.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_jupiter",
+      "nome": "Textura: Júpiter",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_jupiter.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg",
+      "arquivo_origem": "2k_jupiter.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_saturn",
+      "nome": "Textura: Saturno",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_saturn.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg",
+      "arquivo_origem": "2k_saturn.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_uranus",
+      "nome": "Textura: Urano",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_uranus.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+      "arquivo_origem": "2k_uranus.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_neptune",
+      "nome": "Textura: Netuno",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_neptune.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+      "arquivo_origem": "2k_neptune.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_sky",
+      "nome": "Textura: Céu estrelado",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_sky.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_stars_milky_way.jpg",
+      "arquivo_origem": "2k_stars_milky_way.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_ring",
+      "nome": "Textura: anéis de Saturno",
+      "tipo": "textura",
+      "onde": [
+        "Planetas em 3D"
+      ],
+      "arquivo": "img/t_ring.png",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png",
+      "arquivo_origem": "2k_saturn_ring_alpha.png",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "t_venus_surface",
+      "nome": "Textura: superfície de Vênus",
+      "tipo": "textura",
+      "onde": [
+        "Globo da abertura (opção Vênus)"
+      ],
+      "arquivo": "assets/celestia_2k_venus_surface.jpg",
+      "credito": "Solar System Scope (CC BY 4.0), com base em dados da NASA",
+      "fonte": "solarsystemscope.com/textures",
+      "licenca": "CC BY 4.0",
+      "fonte_url": "https://www.solarsystemscope.com/textures/",
+      "download_url": "https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg",
+      "arquivo_origem": "2k_venus_surface.jpg",
+      "politica_url": "https://www.solarsystemscope.com/textures/"
+    },
+    {
+      "chave": "webb",
+      "nome": "Modelo 3D: Telescópio James Webb",
+      "tipo": "modelo3d",
+      "onde": [
+        "Naves"
+      ],
+      "arquivo": "models/celestia_webb.glb",
+      "credito": "NASA/Goddard Space Flight Center",
+      "fonte": "NASA 3D Resources",
+      "licenca": "Uso livre (NASA 3D Resources; diretrizes de uso de mídia da NASA; sem endosso)",
+      "arquivo_origem": "James Webb Space Telescope (A).glb",
+      "fonte_url": "https://science.nasa.gov/3d-resources/james-webb-space-telescope-a/",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "chave": "voyager",
+      "nome": "Modelo 3D: Voyager",
+      "tipo": "modelo3d",
+      "onde": [
+        "Naves"
+      ],
+      "arquivo": "models/celestia_voyager.glb",
+      "credito": "NASA/Christopher R. Meaney",
+      "fonte": "NASA 3D Resources",
+      "licenca": "Uso livre (NASA 3D Resources; diretrizes de uso de mídia da NASA; sem endosso)",
+      "arquivo_origem": "Voyager Probe (A).glb",
+      "fonte_url": "https://science.nasa.gov/3d-resources/voyager-probe-a/",
+      "politica_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    }
+  ]
+}
