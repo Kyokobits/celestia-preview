@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estações do ano: o eixo inclinado, não a distância · Celestia</title>
+<meta name="description" content="Simulador das estações com cidades brasileiras: duração do dia, altura do Sol, energia recebida e as datas dos equinócios e solstícios.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Estações do ano: o eixo inclinado, não a distância · Celestia">
+<meta property="og:description" content="Simulador das estações com cidades brasileiras: duração do dia, altura do Sol, energia recebida e as datas dos equinócios e solstícios.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Estações do ano","description":"Simulador das estações com cidades brasileiras: duração do dia, altura do Sol, energia recebida e as datas dos equinócios e solstícios.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Laboratório"},{"@type":"ListItem","position":3,"name":"Estações do ano"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=109c4b6949">
+</head>
+<body class="pg pg-estacoes" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="estacoes" data-crianca="2240bf8931">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li class="nv-plan"><span>Constelações em 3D</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Pulsares e estrelas de nêutrons</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Aglomerados estelares</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li class="nv-plan"><span>Nebulosas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Galáxias</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li class="nv-plan"><span>Planetário virtual</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>James Webb</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li class="nv-plan"><span>Voyager</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li class="nv-plan"><span>Diagrama H-R</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_earth.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-laboratorio">Laboratório</a></li><li aria-current="page">Estações do ano</li></ol></nav>
+ <span class="kick">Laboratório · Sol, Terra e Lua</span>
+  <h1>Estações <em>do ano</em></h1>
+  <p class="lead">Por que faz calor em dezembro no Brasil e frio na Europa? Incline o eixo da Terra, escolha uma cidade e veja o que muda ao longo do ano.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#simulador">O eixo inclinado</a></li><li><a class="ss-chip" href="#distancia">Não é a distância</a></li><li><a class="ss-chip" href="#datas">As datas deste ano</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb" id="simulador" aria-labelledby="t-sim" data-obliquidade="23.44" data-excentricidade="0.0167" data-perielio="147.095" data-afelio="152.100" data-irradiancia="1361">
+ <h2 id="t-sim">O eixo inclinado <em>em ação</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">desenho fora de escala</span><span class="nv-s calc">números calculados por um modelo simplificado</span></p>
+ <p class="b">As estações do ano acontecem porque o eixo da Terra é inclinado, cerca de 23,4°, e aponta sempre para o mesmo lado enquanto a Terra gira em volta do Sol. Numa parte do ano, o hemisfério sul fica mais voltado para o Sol: é o nosso verão.</p><p class="a">Com o eixo inclinado, a declinação do Sol (a latitude onde ele passa a pino ao meio-dia) vai de +23,4° em junho a −23,4° em dezembro. Ela muda duas coisas ao mesmo tempo: a altura do Sol no céu, que espalha mais ou menos a mesma luz pelo chão, e a duração do dia.</p>
+ <div class="lb-painel">
+  <figure class="lb-fig">
+   <svg class="lb-cena" id="esCena" viewBox="-175 -95 350 190" role="img" aria-labelledby="esTit esEstacao"><title id="esTit">A órbita da Terra em perspectiva, com o eixo sempre apontando para o mesmo lado</title>
+    <ellipse class="lb-orb" rx="150" ry="58"/><g id="esMeses" class="lb-meses"></g><circle class="lb-sol-p" r="14"/>
+    <g id="esTerra"><circle class="lb-terra" r="13"/><path class="lb-noite" id="esNoite"/><line class="lb-eixo" id="esEixo"/><text class="lb-polo" id="esPolo">S</text></g>
+   </svg>
+   <svg class="lb-solo" id="esSolo" viewBox="0 0 220 132" role="img" aria-labelledby="esSTit esEspalha"><title id="esSTit">A luz do Sol do meio-dia chegando ao chão</title><path class="lb-feixe" id="esFeixe"/><line class="lb-chao" x1="10" y1="105" x2="210" y2="105"/><text class="lb-solo-t" id="esEspalha" x="110" y="124">—</text></svg>
+   <figcaption class="cred">A órbita parece achatada por causa da perspectiva; de cima, ela é quase um círculo. O eixo da Terra aponta sempre para o mesmo lado do espaço (perto da estrela Polar). No segundo desenho: a mesma faixa de luz do Sol do meio-dia, espalhada por mais chão quando o Sol está baixo.</figcaption>
+  </figure>
+  <div class="lb-ctl">
+   <label class="mt-campo lb-campo">Data <input type="range" id="esData" min="0" max="364" step="1" value="172"> <output id="esDataV" for="esData">—</output></label>
+   <label class="mt-campo">Lugar <select id="esLugar"><option value="manaus" data-lat="-3.119">Manaus</option><option value="recife" data-lat="-8.0476">Recife</option><option value="brasilia" data-lat="-15.7942">Brasília</option><option value="sao-paulo" data-lat="-23.5505" selected>São Paulo</option><option value="porto-alegre" data-lat="-30.0346">Porto Alegre</option><option value="equador" data-lat="0">Linha do equador (0°)</option><option value="circulo-polar" data-lat="-66.56">Círculo Polar Antártico (66,6° S)</option><option value="lisboa" data-lat="38.7223">Lisboa, Portugal (38,7° N, para comparar)</option></select></label>
+   <label class="mt-campo lb-campo">Inclinação do eixo <input type="range" id="esInc" min="0" max="60" step="0.1" value="23.44"> <output id="esIncV" for="esInc">23,4°</output></label>
+   <div class="mt-tocar"><button class="btn pri" type="button" id="esTocar">Tocar o ano</button><button class="btn" type="button" id="esReal">Voltar aos 23,4° reais</button></div>
+   <p class="lb-status" id="esEstacao" role="status">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Duração do dia (nascer ao pôr do Sol)</dt><dd id="esDur">—</dd></div><div><dt>Altura do Sol ao meio-dia</dt><dd id="esAlt">—</dd></div>
+    <div><dt>Energia do Sol por dia (topo da atmosfera)</dt><dd id="esEnergia">—</dd></div><div><dt>Declinação do Sol</dt><dd id="esDecl">—</dd></div>
+    <div><dt>Distância Terra–Sol</dt><dd id="esDist">—</dd></div>
+   </dl>
+   <noscript><p>O simulador precisa de JavaScript. As datas dos equinócios e solstícios deste ano estão mais abaixo, mas também precisam de JavaScript.</p></noscript>
+  </div>
+ </div>
+ <figure class="lb-graf-fig">
+  <label class="mt-campo">Mostrar no gráfico <select id="esSerie"><option value="dur">Duração do dia</option><option value="alt">Altura do Sol ao meio-dia</option><option value="energia">Energia do Sol por dia</option></select></label>
+  <div class="ob-rolar" tabindex="0" role="region" aria-label="Gráfico do ano (role para o lado)"><svg class="lb-graf" id="esGraf" viewBox="0 0 640 230" width="640" height="230" role="img" aria-labelledby="esGTit"><title id="esGTit">Ao longo do ano, no lugar escolhido</title><g id="esGrade"></g><path class="lb-graf-l" id="esLinha"/><circle class="lb-graf-p" id="esPonto" r="5"/></svg></div>
+  <figcaption class="cred">Ao longo de um ano, no lugar escolhido e com a inclinação escolhida. O ponto marca a data do controle.</figcaption>
+ </figure>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>O que aconteceria com as estações se o eixo da Terra não fosse inclinado?</summary><p>Leve a inclinação a 0°: em qualquer data, o dia passa a ter 12 horas em todo lugar e o Sol do meio-dia fica sempre na mesma altura. Quase não haveria estações; sobraria só a pequena variação da distância.</p></details></li><li><details><summary>Em que dia do ano o Sol do meio-dia fica mais alto em São Paulo? E em Manaus?</summary><p>Em São Paulo, quase sobre o Trópico de Capricórnio, perto de 21 de dezembro, quando o Sol passa praticamente a pino. Em Manaus, quase no equador, o Sol passa a pino duas vezes por ano, perto dos equinócios de março e setembro.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>Posição do Sol pelos elementos médios da órbita da Terra (JPL), sem as pequenas perturbações dos outros planetas. As datas são as do ano em curso; o modelo erra o instante do equinócio em menos de um dia.</li><li>Duração do dia do nascer ao pôr do Sol com a refração padrão dos almanaques (o Sol aparece quando o centro dele está 0,833° abaixo do horizonte), conferida com o Observatório Naval dos Estados Unidos.</li><li>Energia: luz do Sol que chega a 1 m² horizontal no topo da atmosfera, ao longo do dia (sem nuvens nem ar). Irradiância de 1.361 W/m² a 1 UA (NSSDCA).</li><li>A altura ao meio-dia é a do meio-dia solar, que nem sempre coincide com as 12 h do relógio.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (4)</summary><ul><li><a href="https://spaceplace.nasa.gov/seasons/en/" target="_blank" rel="noopener">What Causes the Seasons?<span class="sr"> (abre em nova aba)</span></a> · NASA Space Place, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">Earth Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://aa.usno.navy.mil/data/api" target="_blank" rel="noopener">Astronomical Applications API v4<span class="sr"> (abre em nova aba)</span></a> · U.S. Naval Observatory, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener">Approximate Positions of the Planets<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec" id="distancia" aria-labelledby="t-dist">
+ <h2 id="t-dist">Não é <em>a distância</em></h2>
+ <ul class="mt-cartoes lb-cartoes">
+  <li><strong>Mais perto em janeiro</strong><p class="b">Não é a distância. A Terra fica mais perto do Sol no começo de janeiro, justamente no verão do hemisfério sul e no inverno do hemisfério norte. A diferença de distância é pequena, de cerca de 3%.</p><p class="a">Periélio a 147,1 milhões de km e afélio a 152,1 milhões (excentricidade 0,0167). A luz recebida varia com o inverso do quadrado da distância: cerca de 7% a mais em janeiro que em julho, nos dois hemisférios ao mesmo tempo, enquanto as estações são opostas entre eles.</p></li>
+  <li><strong>As estações no Brasil</strong><p class="b">No hemisfério sul, o verão começa em dezembro e o inverno em junho. Perto do equador, como em Manaus ou Belém, a duração do dia quase não muda ao longo do ano.</p><p class="a">Na latitude de Porto Alegre (30° S), o dia mais longo do ano tem cerca de 14 horas e o mais curto cerca de 10 horas; em Manaus (3° S), a diferença é de menos de meia hora. No círculo polar, chega a 24 horas de dia ou de noite.</p></li>
+ </ul>
+ <details class="ss-fontes"><summary>Fontes (3)</summary><ul><li><a href="https://spaceplace.nasa.gov/seasons/en/" target="_blank" rel="noopener">What Causes the Seasons?<span class="sr"> (abre em nova aba)</span></a> · NASA Space Place, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">Earth Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://aa.usno.navy.mil/data/api" target="_blank" rel="noopener">Astronomical Applications API v4<span class="sr"> (abre em nova aba)</span></a> · U.S. Naval Observatory, consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb" id="datas" aria-labelledby="t-datas">
+ <h2 id="t-datas">As datas <em>deste ano</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">datas calculadas</span></p>
+ <p class="lead-curto">Equinócios e solstícios do ano, calculados no seu aparelho pelo motor do Celestia e conferidos com o Observatório Naval dos Estados Unidos. Os nomes das estações são os do hemisfério sul. Datas e horas no horário de Brasília.</p>
+ <div class="mt-tabela" tabindex="0" role="region" aria-labelledby="t-dt-tab"><table><caption id="t-dt-tab">Início das estações no hemisfério sul</caption><thead><tr><th scope="col">Momento</th><th scope="col">Começa no hemisfério sul</th><th scope="col">Data e hora</th></tr></thead><tbody id="dtTab"></tbody></table></div>
+ <noscript><p>O cálculo das datas precisa de JavaScript.</p></noscript>
+ <details class="ss-fontes"><summary>Fontes (2)</summary><ul><li><a href="https://aa.usno.navy.mil/data/api" target="_blank" rel="noopener">Astronomical Applications API v4<span class="sr"> (abre em nova aba)</span></a> · U.S. Naval Observatory, consultada em 26/12/2026</li><li><a href="https://spaceplace.nasa.gov/seasons/en/" target="_blank" rel="noopener">What Causes the Seasons?<span class="sr"> (abre em nova aba)</span></a> · NASA Space Place, consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../laboratorio/fases-da-lua/"><span class="pg-cartao-img"><img src="../../img/m/p_moonfull.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Fases da Lua</strong><span>A Lua vista do Brasil.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/eclipses/"><span class="pg-cartao-img"><img src="../../img/m/p_sun.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Eclipses</strong><span>Total ou anular?</span></span></a></li><li><a class="pg-cartao" href="../../sistema-solar/orbitas/"><span class="pg-cartao-img"><img src="../../img/m/p_earth.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Órbitas e movimentos</strong><span>As leis de Kepler com órbitas de verdade.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script src="../../vendor/astronomy-engine-2.1.19/astronomy.browser.min.js" defer></script>
+<script src="../../js/astro/efemerides.js?v=345445e9fa" defer></script>
+<script type="module" src="../../js/paginas/estacoes.js?v=20b690d7ff"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

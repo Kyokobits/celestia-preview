@@ -1,5 +1,3 @@
-# Versão demonstrativa. Os buscadores só leem o robots.txt da raiz do domínio (kyokobits.github.io), não o de um
-# subdiretório; e um bloqueio aqui os impediria de ler a instrução das páginas. A proteção contra indexação está em
-# cada página: <meta name="robots" content="noindex, nofollow">.
+# Versão demonstrativa. A proteção contra indexação está em cada página: <meta name="robots" content="noindex, nofollow">.
 User-agent: *
 Allow: /

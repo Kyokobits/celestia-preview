@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipses: total, anular e por que não há todo mês · Celestia</title>
+<meta name="description" content="Calcule se um eclipse do Sol é total ou anular, veja por que não há eclipse todo mês e as datas dos próximos eclipses.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Eclipses: total, anular e por que não há todo mês · Celestia">
+<meta property="og:description" content="Calcule se um eclipse do Sol é total ou anular, veja por que não há eclipse todo mês e as datas dos próximos eclipses.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Eclipses","description":"Calcule se um eclipse do Sol é total ou anular, veja por que não há eclipse todo mês e as datas dos próximos eclipses.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Laboratório"},{"@type":"ListItem","position":3,"name":"Eclipses"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=109c4b6949">
+</head>
+<body class="pg pg-eclipses" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="eclipses" data-crianca="2240bf8931">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li class="nv-plan"><span>Constelações em 3D</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Pulsares e estrelas de nêutrons</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Aglomerados estelares</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li class="nv-plan"><span>Nebulosas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Galáxias</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li class="nv-plan"><span>Planetário virtual</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>James Webb</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li class="nv-plan"><span>Voyager</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li class="nv-plan"><span>Diagrama H-R</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_sun.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-laboratorio">Laboratório</a></li><li aria-current="page">Eclipses</li></ol></nav>
+ <span class="kick">Laboratório · Sol, Terra e Lua</span>
+  <h1>Eclipses <em>do Sol e da Lua</em></h1>
+  <p class="lead">O Sol é 400 vezes maior que a Lua e está quase 400 vezes mais longe: por isso, às vezes, ela o cobre por inteiro. Experimente as distâncias e descubra por que isso não acontece todo mês.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#total-ou-anular">Total ou anular?</a></li><li><a class="ss-chip" href="#todo-mes">Por que não todo mês</a></li><li><a class="ss-chip" href="#lunar">Eclipse da Lua</a></li><li><a class="ss-chip" href="#proximos">Os próximos eclipses</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb" id="total-ou-anular" aria-labelledby="t-ta" data-raio-lua="1737.4" data-raio-sol="695700" data-perigeu="363300" data-apogeu="405500" data-perielio="147.095" data-afelio="152.100">
+ <h2 id="t-ta">Total <em>ou anular?</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">cálculo com tamanhos e distâncias reais</span></p>
+ <p class="b">Um eclipse do Sol acontece quando a Lua passa exatamente entre o Sol e a Terra e projeta a sua sombra num pedaço da Terra. Isso só pode acontecer na Lua nova.</p><p class="a">O Sol tem cerca de 400 vezes o diâmetro da Lua e está cerca de 390 vezes mais longe. Por isso os dois parecem quase do mesmo tamanho no céu, e pequenas mudanças de distância decidem se a Lua cobre o Sol inteiro.</p><p class="b">Quando a Lua está mais longe da Terra, ela parece um pouco menor que o Sol e não o cobre inteiro: sobra um anel de luz em volta. É o eclipse anular. Quando ela está mais perto, cobre tudo: é o eclipse total.</p><p class="a">Diâmetro aparente = 2 × arco seno (raio ÷ distância). A Lua varia de cerca de 0,49° (apogeu médio, 405.500 km) a 0,55° (perigeu médio, 363.300 km); o Sol, de 0,524° a 0,542° ao longo do ano. A razão entre os dois é a magnitude do eclipse: acima de 1, total; abaixo, anular.</p>
+ <div class="lb-painel">
+  <figure class="lb-fig">
+   <svg class="lb-ceu" id="taCeu" viewBox="-100 -100 200 200" role="img" aria-labelledby="taTit taRes"><title id="taTit">O Sol e a Lua no céu, com os tamanhos aparentes em proporção</title><circle class="lb-coroa" id="taCoroa" r="60"/><circle class="lb-sol" id="taSol" r="50"/><circle class="lb-lua-ecl" id="taLua" r="50"/></svg>
+   <figcaption class="cred">Os dois discos estão na mesma escala, com o diâmetro aparente calculado para as distâncias escolhidas, vistos do centro da Terra. O brilho em volta é só um destaque: a coroa do Sol só aparece de verdade no eclipse total.</figcaption>
+  </figure>
+  <div class="lb-ctl">
+   <label class="mt-campo lb-campo">Distância da Lua <input type="range" id="taLuaD" min="363300" max="405500" step="100" value="384400"> <output id="taLuaV" for="taLuaD">—</output></label>
+   <div class="lb-atalhos" role="group" aria-label="Distância da Lua"><button class="btn" type="button" data-lua="363300">Perto (perigeu)</button><button class="btn" type="button" data-lua="405500">Longe (apogeu)</button></div>
+   <label class="mt-campo lb-campo">Distância do Sol <input type="range" id="taSolD" min="147.095" max="152.1" step="0.005" value="149.598"> <output id="taSolV" for="taSolD">—</output></label>
+   <div class="lb-atalhos" role="group" aria-label="Época do ano"><button class="btn" type="button" data-sol="147.095">Janeiro (periélio)</button><button class="btn" type="button" data-sol="152.1">Julho (afélio)</button></div>
+   <p class="lb-status" id="taRes" role="status">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Diâmetro aparente da Lua</dt><dd id="taDLua">—</dd></div><div><dt>Diâmetro aparente do Sol</dt><dd id="taDSol">—</dd></div>
+    <div><dt>Lua ÷ Sol (magnitude)</dt><dd id="taMag">—</dd></div>
+   </dl>
+   <noscript><p>O cálculo precisa de JavaScript. Com a Lua no perigeu médio, ela parece cerca de 0,55° (maior que o Sol, eclipse total); no apogeu médio, cerca de 0,49° (menor, eclipse anular).</p></noscript>
+  </div>
+ </div>
+ <p class="lb-aviso">Nunca olhe diretamente para o Sol, nem durante um eclipse parcial ou anular, sem óculos especiais para observar o Sol. Óculos escuros comuns não protegem.</p>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>Diâmetros vistos do centro da Terra. Para quem está na superfície, com a Lua alta no céu, ela fica até um raio da Terra mais perto e parece até cerca de 1,7% maior.</li><li>Perigeu e apogeu médios do NSSDCA (363.300 e 405.500 km); em alguns meses a Lua chega um pouco mais perto ou vai um pouco mais longe.</li><li>Fórmula: diâmetro aparente = 2 × arco seno (raio ÷ distância), com os raios médios do Sol (695.700 km) e da Lua (1.737,4 km).</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (5)</summary><ul><li><a href="https://science.nasa.gov/eclipses/types/" target="_blank" rel="noopener">Types of Solar Eclipses<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">Sun Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">Earth Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noopener">Eclipse Viewing Safety<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 20/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb" id="todo-mes" aria-labelledby="t-tm" data-sideral="27.32166" data-ano="365.256" data-draconico="27.21222" data-inclinacao="5.145" data-raio-terra="6378.137" data-distancia-lua="384400" data-ua="149597870.7" data-danjon="85">
+ <h2 id="t-tm">Por que não há eclipse <em>todo mês</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">simulação: períodos reais, ponto de partida ilustrativo, fora de escala</span></p>
+ <p class="b">Por que não há eclipse todo mês? Porque a órbita da Lua é inclinada em relação à órbita da Terra, em cerca de 5°. Na maioria das Luas novas, a Lua passa um pouco acima ou abaixo do Sol, e a sombra não toca a Terra.</p><p class="a">Os eclipses só acontecem quando a Lua nova ou cheia cai perto de um dos nós, os dois pontos onde a órbita da Lua cruza o plano da órbita da Terra. Isso ocorre em duas “temporadas de eclipses” por ano, separadas por cerca de 173 dias; a linha dos nós gira para trás uma volta a cada 18,6 anos, por isso as temporadas mudam de mês de um ano para outro.</p>
+ <div class="lb-painel">
+  <figure class="lb-fig">
+   <svg class="lb-cena" id="tmCena" viewBox="-150 -150 300 312" role="img" aria-labelledby="tmTit tmProx"><title id="tmTit">A Terra em volta do Sol e a órbita inclinada da Lua, vistas de cima</title>
+    <circle class="lb-orb" r="110"/><circle class="lb-sol-p" r="11"/><line class="lb-raio" id="tmLinha"/>
+    <g id="tmTerra"><path class="lb-nos" id="tmNos"/><path class="lb-acima" id="tmAcima"/><path class="lb-abaixo" id="tmAbaixo"/><circle class="lb-terra" r="6"/><circle class="lb-lua-p" id="tmLua" r="3.6"/></g>
+    <g class="lb-leg" aria-hidden="true"><path class="lb-acima" d="M-146 141h12"/><text x="-130" y="143.5">órbita da Lua acima do plano da órbita da Terra</text><path class="lb-abaixo" d="M-146 153h12"/><text x="-130" y="155.5">abaixo do plano</text><path class="lb-nos" d="M20 153h12"/><text x="36" y="155.5">linha dos nós</text></g>
+   </svg>
+   <div class="ob-rolar" tabindex="0" role="region" aria-label="Linha do tempo das Luas novas e cheias (role para o lado)"><svg class="lb-faixa" id="tmFaixa" viewBox="0 0 640 96" width="640" height="96" role="img" aria-labelledby="tmFTit"><title id="tmFTit">Luas novas (em cima) e cheias (embaixo) do ano simulado; as marcadas têm eclipse</title><g id="tmMarcas"></g><line class="lb-cursor" id="tmCursor" x1="40" y1="20" x2="40" y2="76"/></svg></div>
+   <figcaption class="cred">Fora de escala: a órbita da Lua está aumentada mais de 50 vezes. A linha dos nós gira para trás uma volta a cada 18,6 anos. Na linha do tempo, coral = eclipse do Sol possível; vermelho = eclipse da Lua (pela sombra escura).</figcaption>
+  </figure>
+  <div class="lb-ctl">
+   <label class="mt-campo lb-campo">Inclinação da órbita da Lua <input type="range" id="tmInc" min="0" max="10" step="0.05" value="5.145"> <output id="tmIncV" for="tmInc">5,1°</output></label>
+   <div class="mt-tocar"><button class="btn pri" type="button" id="tmTocar">Tocar</button><button class="btn" type="button" id="tmZerar">Recomeçar</button><button class="btn" type="button" id="tmReal">Voltar aos 5,1° reais</button></div>
+   <label class="mt-campo lb-campo">Dia do ano simulado <input type="range" id="tmDia" min="0" max="365" step="0.1" value="0"></label>
+   <p class="lb-status" id="tmProx" role="status">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Lua acima ou abaixo do plano</dt><dd id="tmBeta">—</dd></div><div><dt>Eclipses do Sol no ano</dt><dd id="tmSol">—</dd></div>
+    <div><dt>Eclipses da Lua no ano</dt><dd id="tmLunar">—</dd></div><div><dt>Limite para eclipse do Sol</dt><dd id="tmLimS">—</dd></div>
+   </dl>
+   <noscript><p>A simulação precisa de JavaScript. Com a inclinação real, só as Luas novas e cheias perto dos nós (duas temporadas por ano) têm eclipse.</p></noscript>
+  </div>
+ </div>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Se a órbita da Lua não fosse inclinada, quantos eclipses haveria por ano?</summary><p>Leve a inclinação a 0° e toque em “Tocar”: haveria um eclipse do Sol em toda Lua nova e um da Lua em toda Lua cheia, cerca de 12 ou 13 de cada por ano. Com os 5° reais, são de 2 a 5 eclipses do Sol por ano.</p></details></li><li><details><summary>Por que é tão raro ver um eclipse total do Sol da própria cidade?</summary><p>Porque a sombra mais escura da Lua cobre só uma faixa estreita da Terra, e o eclipse só é total para quem está dentro dela; fora da faixa, ele é parcial. Já o eclipse da Lua é visto de todo o lado da Terra onde é noite.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>A Lua anda em ritmo constante, numa órbita circular; as distâncias usadas no limite do eclipse são as médias.</li><li>Ponto de partida ilustrativo: a linha do tempo não é a de um ano real (os eclipses reais estão mais abaixo, calculados pelo motor).</li><li>Eclipse do Sol possível quando a Lua nova passa a menos de cerca de 1,47° do centro do Sol (soma dos raios aparentes do Sol e da Lua mais a paralaxe da Lua); eclipse da Lua quando a Lua cheia toca a sombra escura da Terra, ampliada 1/85 pela atmosfera (método de Danjon, o do catálogo da NASA). Os eclipses só de penumbra, quase invisíveis, não entram.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (7)</summary><ul><li><a href="https://science.nasa.gov/eclipses/types/" target="_blank" rel="noopener">Types of Solar Eclipses<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html" target="_blank" rel="noopener">Eclipses and the Moon’s Orbit<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC (F. Espenak), consultada em 26/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" target="_blank" rel="noopener">Eclipses and the Saros<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC (F. Espenak), consultada em 26/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noopener">NASA Eclipse Web Site (catálogos de Fred Espenak)<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/moon/eclipses/" target="_blank" rel="noopener">Eclipses (Moon)<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/LEcat5/shadow.html" target="_blank" rel="noopener">Enlargement of Earth’s Shadows<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC (F. Espenak), consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec" id="lunar" aria-labelledby="t-lunar">
+ <h2 id="t-lunar">Eclipse <em>da Lua</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">esquema fora de escala</span></p>
+ <div class="lb-esquema">
+  <svg class="lb-sombra" viewBox="0 0 640 170" role="img" aria-labelledby="lnTit"><title id="lnTit">Esquema: a luz do Sol, a Terra, a sombra escura (umbra) e a penumbra, e a Lua cheia atravessando a sombra</title>
+   <circle class="lb-sol-p" cx="40" cy="85" r="34"/><path class="lb-penumbra" d="M330 60L640 20V150L330 110Z"/><path class="lb-umbra" d="M330 60L600 85L330 110Z"/><circle class="lb-terra" cx="320" cy="85" r="25"/>
+   <circle class="lb-lua-p" cx="520" cy="85" r="9"/><circle class="lb-lua-p lb-fantasma" cx="520" cy="30" r="9"/><path class="lb-seta" d="M520 44V68"/>
+   <text x="445" y="80">umbra</text><text x="560" y="40">penumbra</text><text x="300" y="134">Terra</text><text x="24" y="134">Sol</text><text x="535" y="110">Lua</text></svg>
+ </div>
+ <p class="b">No eclipse da Lua, é a Terra que fica entre o Sol e a Lua, na Lua cheia, e a sombra da Terra cobre a Lua. Ela não some: fica avermelhada, porque a luz do Sol que ainda chega até ela atravessou a atmosfera da Terra.</p><p class="a">O azul se espalha com mais facilidade no ar, e o vermelho segue em frente, desviado para dentro da sombra pela atmosfera. Por isso a Lua eclipsada pode ficar laranja, vermelha ou cor de cobre, dependendo das nuvens e das partículas no ar naquele momento. Diferente do eclipse solar, ele é visto de toda a metade da Terra onde é noite.</p>
+ <details class="ss-fontes"><summary>Fontes (3)</summary><ul><li><a href="https://science.nasa.gov/moon/eclipses/" target="_blank" rel="noopener">Eclipses (Moon)<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/eclipses/types/" target="_blank" rel="noopener">Types of Solar Eclipses<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/LEcat5/shadow.html" target="_blank" rel="noopener">Enlargement of Earth’s Shadows<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC (F. Espenak), consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb" id="proximos" aria-labelledby="t-prox">
+ <h2 id="t-prox">Os próximos <em>eclipses</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">datas calculadas</span></p>
+ <p class="lead-curto">Instante do máximo de cada eclipse, visível em alguma parte da Terra, calculado no seu aparelho pelo motor do Celestia e conferido com os catálogos de Fred Espenak (NASA). Datas e horas no horário de Brasília. De onde cada um poderá ser visto a partir das cidades brasileiras é assunto da futura área Céu.</p>
+ <div class="lb-tabs">
+  <div class="mt-tabela" tabindex="0" role="region" aria-labelledby="t-px-sol"><table><caption id="t-px-sol">Eclipses do Sol</caption><thead><tr><th scope="col">Data e hora do máximo</th><th scope="col">Tipo</th></tr></thead><tbody id="pxSol"></tbody></table></div>
+  <div class="mt-tabela" tabindex="0" role="region" aria-labelledby="t-px-lua"><table><caption id="t-px-lua">Eclipses da Lua</caption><thead><tr><th scope="col">Data e hora do máximo</th><th scope="col">Tipo</th></tr></thead><tbody id="pxLua"></tbody></table></div>
+ </div>
+ <noscript><p>O cálculo dos próximos eclipses precisa de JavaScript.</p></noscript>
+ <p class="lb-aviso">Nunca olhe diretamente para o Sol, nem durante um eclipse parcial ou anular, sem óculos especiais para observar o Sol. Óculos escuros comuns não protegem.</p>
+ <details class="ss-fontes"><summary>Fontes (2)</summary><ul><li><a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noopener">NASA Eclipse Web Site (catálogos de Fred Espenak)<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noopener">Eclipse Viewing Safety<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 20/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../laboratorio/fases-da-lua/"><span class="pg-cartao-img"><img src="../../img/m/p_moonfull.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Fases da Lua</strong><span>Por que a Lua muda de forma.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/rotacao-sincronizada/"><span class="pg-cartao-img"><img src="../../img/m/p_moon.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Rotação sincronizada</strong><span>A face que sempre vemos.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/estacoes/"><span class="pg-cartao-img"><img src="../../img/m/p_earth.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Estações do ano</strong><span>O eixo inclinado em ação.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script src="../../vendor/astronomy-engine-2.1.19/astronomy.browser.min.js" defer></script>
+<script src="../../js/astro/efemerides.js?v=345445e9fa" defer></script>
+<script type="module" src="../../js/paginas/eclipses.js?v=7e37d210b5"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

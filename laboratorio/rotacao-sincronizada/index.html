@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotação sincronizada: a face que sempre vemos da Lua · Celestia</title>
+<meta name="description" content="Experimente outros ritmos de rotação da Lua, entenda o travamento de maré e veja a libração dos próximos 60 dias, calculada.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Rotação sincronizada: a face que sempre vemos da Lua · Celestia">
+<meta property="og:description" content="Experimente outros ritmos de rotação da Lua, entenda o travamento de maré e veja a libração dos próximos 60 dias, calculada.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Rotação sincronizada","description":"Experimente outros ritmos de rotação da Lua, entenda o travamento de maré e veja a libração dos próximos 60 dias, calculada.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Laboratório"},{"@type":"ListItem","position":3,"name":"Rotação sincronizada"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=109c4b6949">
+</head>
+<body class="pg pg-rotacao-sincronizada" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="rotacao-sincronizada" data-crianca="2240bf8931">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li class="nv-plan"><span>Constelações em 3D</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Pulsares e estrelas de nêutrons</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Aglomerados estelares</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li class="nv-plan"><span>Nebulosas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Galáxias</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li class="nv-plan"><span>Planetário virtual</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>James Webb</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li class="nv-plan"><span>Voyager</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li class="nv-plan"><span>Diagrama H-R</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_moon.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-laboratorio">Laboratório</a></li><li aria-current="page">Rotação sincronizada</li></ol></nav>
+ <span class="kick">Laboratório · Sol, Terra e Lua</span>
+  <h1>Rotação <em>sincronizada</em></h1>
+  <p class="lead">A Lua gira em torno de si mesma, mas sempre mostra o mesmo lado para nós. Experimente outros ritmos de rotação e veja o que veríamos daqui.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#simulador">Experimente o ritmo</a></li><li><a class="ss-chip" href="#mare">Freada pela maré</a></li><li><a class="ss-chip" href="#libracao">A Lua balança</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb" id="simulador" aria-labelledby="t-sim" data-sideral="27.3217" data-excentricidade="0.0549">
+ <h2 id="t-sim">Por que vemos sempre <em>a mesma face</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">simulação: fora de escala</span></p>
+ <p class="b">Daqui da Terra, vemos sempre a mesma face da Lua. Não é porque ela não gira: ela gira, sim, mas leva exatamente o mesmo tempo para dar uma volta em torno de si mesma e uma volta em torno da Terra.</p><p class="a">É a rotação sincronizada (ou travamento de maré): período de rotação igual ao de translação, cerca de 27,3 dias. Se a Lua não girasse, veríamos todos os lados dela ao longo de um mês.</p>
+ <div class="lb-painel">
+  <figure class="lb-fig">
+   <svg class="lb-cena" id="rtCena" viewBox="-130 -120 260 240" role="img" aria-labelledby="rtTit rtStatus"><title id="rtTit">A Terra e a Lua vistas de cima; a marca coral fica no meio da face que conhecemos</title>
+    <path class="lb-orb" id="rtOrb"/><circle class="lb-terra" r="14"/><line class="lb-raio" id="rtLinha"/>
+    <g id="rtLua"><circle class="lb-lua-esc" r="15"/><path class="lb-face" d="M0 -15A15 15 0 0 0 0 15Z"/><path class="lb-marca" d="M-15 0l7 -5v10Z"/></g>
+   </svg>
+   <div class="lb-mapa" aria-hidden="true"><div class="lb-mapa-faixa"><span class="lb-mapa-longe">lado afastado</span><span class="lb-mapa-perto">face que conhecemos</span><span class="lb-mapa-longe">lado afastado</span><span class="lb-mapa-janela" id="rtJanela"></span></div><div class="lb-mapa-esc"><span>−180°</span><span>−90°</span><span>0°</span><span>90°</span><span>180°</span></div></div>
+   <figcaption class="cred">Embaixo, a superfície da Lua aberta como um mapa, de −180° a 180° de longitude a partir do centro da face que conhecemos; a janela clara é a parte voltada para a Terra naquele instante. Fora de escala.</figcaption>
+  </figure>
+  <div class="lb-ctl">
+   <label class="mt-campo">Rotação da Lua <select id="rtModo"><option value="1" selected>Sincronizada (a de verdade): 1 volta por órbita</option><option value="0">Sem girar</option><option value="2">Duas voltas por órbita</option><option value="0.5">Meia volta por órbita</option></select></label>
+   <label class="lb-check"><input type="checkbox" id="rtElipse"> Órbita elíptica (excentricidade exagerada 5 vezes)</label>
+   <div class="mt-tocar"><button class="btn pri" type="button" id="rtTocar">Tocar</button><button class="btn" type="button" id="rtZerar">Recomeçar</button></div>
+   <p class="lb-status" id="rtStatus" role="status">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Uma volta em torno da Terra</dt><dd id="rtOrbT">—</dd></div><div><dt>Uma volta em torno de si mesma</dt><dd id="rtRotT">—</dd></div>
+    <div><dt>Centro da face voltada para a Terra</dt><dd id="rtCentro">—</dd></div><div><dt>Superfície já vista desde o início</dt><dd id="rtVista">—</dd></div>
+   </dl>
+   <noscript><p>A simulação precisa de JavaScript. Resumo: com a rotação sincronizada, vemos sempre a mesma metade; sem girar ou girando em outro ritmo, veríamos todos os lados ao longo do mês.</p></noscript>
+  </div>
+ </div>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Se a Lua não girasse em torno de si mesma, que parte dela veríamos ao longo de um mês?</summary><p>Escolha “Sem girar”: a marca da Lua aponta sempre para o mesmo lado do espaço, e ao longo da volta ela mostra para a Terra todos os seus lados. O indicador de superfície já vista chega a 100%; na rotação sincronizada, fica em 50%.</p></details></li><li><details><summary>Existe um “lado escuro da Lua” que nunca recebe luz?</summary><p>Não. Existe um lado que nunca vemos daqui, o lado afastado, mas ele recebe luz do Sol como o resto: na nossa Lua nova, é lá que é dia. “Lado escuro” é só um nome antigo para “lado que não conhecíamos”.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>Órbita circular, a não ser com a opção da órbita elíptica, cuja excentricidade (0,0549 na Lua de verdade) está exagerada 5 vezes para o balanço ficar visível.</li><li>Sem a inclinação do eixo da Lua (a libração em latitude aparece na seção de baixo, calculada).</li><li>Superfície já vista: só a metade voltada para a Terra em cada instante, sem contar a libração.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (2)</summary><ul><li><a href="https://science.nasa.gov/moon/tidal-locking/" target="_blank" rel="noopener">Tidal Locking<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec" id="mare" aria-labelledby="t-mare">
+ <h2 id="t-mare">Freada <em>pela maré</em></h2>
+ <p class="b">Isso foi obra da gravidade da Terra. No passado, a Lua girava mais depressa. A Terra deformava um pouco a Lua, e esse “calombo” de maré freou a rotação dela até a volta em torno de si mesma ficar igual à volta em torno da Terra.</p><p class="a">O atrito interno das marés transformou parte da energia de rotação em calor. O mesmo efeito, ao contrário, freia aos poucos a rotação da Terra e afasta a Lua: cerca de 3,8 cm por ano, medidos com laser nos refletores deixados pelas missões Apollo.</p>
+ <details class="ss-fontes"><summary>Fontes (3)</summary><ul><li><a href="https://science.nasa.gov/moon/tidal-locking/" target="_blank" rel="noopener">Tidal Locking<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html" target="_blank" rel="noopener">Apollo Laser Ranging Experiments<span class="sr"> (abre em nova aba)</span></a> · NASA GSFC (texto do Lunar and Planetary Institute, 1994), consultada em 19/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb" id="libracao" aria-labelledby="t-lib">
+ <h2 id="t-lib">A Lua <em>balança</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">libração calculada para os próximos 60 dias</span></p>
+ <p class="b">Mesmo assim, ao longo do mês a Lua parece balançar um pouquinho: a libração. Graças a ela, dá para espiar um pouco além das bordas da face que está voltada para nós.</p><p class="a">Libração em longitude: a órbita é uma elipse (excentricidade 0,0549), e a Lua anda mais rápido perto da Terra, mas gira sempre no mesmo ritmo; a diferença mostra até cerca de 8° além de cada borda. Libração em latitude: o eixo da Lua é inclinado 6,68° em relação à órbita, e vemos alternadamente um pouco além do polo norte e do polo sul.</p>
+ <p class="lead-curto">Calculado no seu aparelho pelo motor de cálculo do Celestia e conferido com o JPL Horizons. Datas e horas no horário de Brasília.</p>
+ <div class="lb-painel">
+  <figure class="lb-fig"><svg class="lb-lib" id="lbGraf" viewBox="-128 -108 244 230" role="img" aria-labelledby="lbTit lbResumo"><title id="lbTit">O ponto da Lua bem de frente para a Terra nos próximos 60 dias: longitude na horizontal, latitude na vertical</title><g id="lbGrade"></g><path class="lb-lib-l" id="lbLinha"/><circle class="lb-graf-p" id="lbHoje" r="5"/></svg>
+   <figcaption class="cred">Cada ponto da linha é um instante dos próximos 60 dias: quanto o centro da face voltada para a Terra se desloca, em graus, em longitude (horizontal) e em latitude (vertical; norte em cima, quando vemos um pouco além do polo norte). O ponto destacado é agora.</figcaption></figure>
+  <div class="lb-ctl">
+   <p class="lb-status" id="lbResumo">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Libração em longitude agora</dt><dd id="lbLon">—</dd></div><div><dt>Libração em latitude agora</dt><dd id="lbLat">—</dd></div>
+    <div><dt>Distância Terra–Lua agora</dt><dd id="lbDist">—</dd></div><div><dt>Diâmetro aparente agora</dt><dd id="lbDiam">—</dd></div>
+   </dl>
+   <noscript><p>O cálculo da libração precisa de JavaScript.</p></noscript>
+  </div>
+ </div>
+ <details class="ss-fontes"><summary>Fontes (2)</summary><ul><li><a href="https://science.nasa.gov/svs/moon-phase-and-libration-2025" target="_blank" rel="noopener">Moon Phase and Libration, 2025 (visualização 5415)<span class="sr"> (abre em nova aba)</span></a> · NASA Scientific Visualization Studio, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../laboratorio/fases-da-lua/"><span class="pg-cartao-img"><img src="../../img/m/p_moonfull.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Fases da Lua</strong><span>A Lua muda de forma, mas não de face.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/eclipses/"><span class="pg-cartao-img"><img src="../../img/m/p_sun.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Eclipses</strong><span>Quando a Lua cobre o Sol.</span></span></a></li><li><a class="pg-cartao" href="../../sistema-solar/luas/"><span class="pg-cartao-img"><img src="../../img/m/p_europa.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Explorador de luas</strong><span>As luas dos outros planetas, uma por uma.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script src="../../vendor/astronomy-engine-2.1.19/astronomy.browser.min.js" defer></script>
+<script src="../../js/astro/efemerides.js?v=345445e9fa" defer></script>
+<script type="module" src="../../js/paginas/rotacao-sincronizada.js?v=5275191dfb"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

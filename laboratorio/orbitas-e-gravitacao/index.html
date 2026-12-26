@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbitas e gravitação: da queda à órbita e ao escape · Celestia</title>
+<meta name="description" content="Lance um objeto e descubra a velocidade da órbita e a de escape na Terra, na Lua e em Marte, calculadas com a lei da gravitação.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Órbitas e gravitação: da queda à órbita e ao escape · Celestia">
+<meta property="og:description" content="Lance um objeto e descubra a velocidade da órbita e a de escape na Terra, na Lua e em Marte, calculadas com a lei da gravitação.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Órbitas e gravitação","description":"Lance um objeto e descubra a velocidade da órbita e a de escape na Terra, na Lua e em Marte, calculadas com a lei da gravitação.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Laboratório"},{"@type":"ListItem","position":3,"name":"Órbitas e gravitação"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=109c4b6949">
+</head>
+<body class="pg pg-orbitas-e-gravitacao" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="orbitas-e-gravitacao" data-crianca="2240bf8931">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li class="nv-plan"><span>Constelações em 3D</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Pulsares e estrelas de nêutrons</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Aglomerados estelares</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li class="nv-plan"><span>Nebulosas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Galáxias</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li class="nv-plan"><span>Planetário virtual</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>James Webb</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li class="nv-plan"><span>Voyager</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li class="nv-plan"><span>Diagrama H-R</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_earth.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-laboratorio">Laboratório</a></li><li aria-current="page">Órbitas e gravitação</li></ol></nav>
+ <span class="kick">Laboratório · Gravidade e movimento</span>
+  <h1>Órbitas <em>e gravitação</em></h1>
+  <p class="lead">Lance um objeto do alto da Terra e descubra a velocidade que transforma uma queda numa órbita, e a que o faz escapar para sempre.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#lancamento">Lance um objeto</a></li><li><a class="ss-chip" href="#flutuar">Por que os astronautas flutuam</a></li><li><a class="ss-chip" href="#mundos">Outros mundos</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb" id="lancamento" aria-labelledby="t-lan" data-g="6.6743e-20">
+ <h2 id="t-lan">Rápido o bastante <em>para não cair</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">trajetória calculada pela lei da gravitação</span><span class="nv-s sim">sem o ar; altura da montanha fora de escala</span></p>
+ <p class="b">Uma órbita é uma queda que nunca chega ao chão. Um objeto lançado na horizontal cai; quanto mais rápido, mais longe ele cai. Rápido o bastante, o chão se curva para longe dele na mesma medida em que ele cai, e ele fica dando voltas.</p><p class="a">Na órbita circular, a gravidade faz exatamente o papel da força centrípeta: v = √(GM/r). A 400 km de altura, isso dá 7,7 km/s, e uma volta leva cerca de 92 minutos, como a Estação Espacial Internacional (cerca de 90 minutos, 16 voltas por dia).</p>
+ <div class="lb-painel">
+  <figure class="lb-fig">
+   <svg class="lb-cena lb-lan" id="lgCena" viewBox="-180 -180 360 360" role="img" aria-labelledby="lgTit lgRes"><title id="lgTit">O planeta visto de lado, o ponto de lançamento no alto e a trajetória do objeto</title>
+    <circle class="lb-planeta" id="lgPlaneta" r="50"/><path class="lb-traj-antes" id="lgAntes"/><path class="lb-traj" id="lgTraj"/>
+    <circle class="lb-lancador" id="lgBase" r="3"/><circle class="lb-proj" id="lgProj" r="3.6"/>
+    <g class="lb-leg" aria-hidden="true"><path class="lb-traj" d="M-172 160h14"/><text x="-154" y="163">este lançamento</text><path class="lb-traj-antes" d="M-60 160h14"/><text x="-42" y="163">o anterior, para comparar</text></g>
+   </svg>
+   <figcaption class="cred">Planeta e trajetória na mesma escala. O ponto de lançamento fica na altura escolhida acima da superfície, e o lançamento é para a direita, com o ângulo escolhido acima do horizonte. Sem o ar, que na Terra frearia e queimaria um objeto tão rápido.</figcaption>
+  </figure>
+  <div class="lb-ctl">
+   <label class="mt-campo">Planeta <select id="lgCorpo"><option value="terra" data-gm="398600.542" data-raio="6371.0084" selected>Terra</option><option value="lua" data-gm="4902.941" data-raio="1737.4">Lua</option><option value="marte" data-gm="42828.382" data-raio="3389.5">Marte</option></select></label>
+   <label class="mt-campo lb-campo">Altura do lançamento <input type="range" id="lgAlt" min="0" max="2000" step="10" value="400"> <output id="lgAltV" for="lgAlt">400 km</output></label>
+   <label class="mt-campo lb-campo">Velocidade <input type="range" id="lgVel" min="0" max="14" step="0.01" value="6.5"> <output id="lgVelV" for="lgVel">—</output></label>
+   <label class="mt-campo lb-campo lb-nc">Ângulo acima do horizonte <input type="range" id="lgAng" min="0" max="60" step="1" value="0"> <output id="lgAngV" for="lgAng">0°</output></label>
+   <div class="lb-atalhos" role="group" aria-label="Velocidades especiais"><button class="btn" type="button" id="lgCirc">Velocidade de órbita circular</button><button class="btn" type="button" id="lgEsc">Velocidade de escape</button></div>
+   <div class="mt-tocar"><button class="btn pri" type="button" id="lgLancar">Lançar</button><button class="btn" type="button" id="lgZerar">Recomeçar</button></div>
+   <p class="lb-status" id="lgRes" role="status">—</p>
+   <dl class="ss-ficha lb-dados">
+    <div><dt>Velocidade de órbita circular nessa altura</dt><dd id="lgVc">—</dd></div><div><dt>Velocidade de escape nessa altura</dt><dd id="lgVe">—</dd></div>
+    <div><dt>Ponto mais baixo da trajetória</dt><dd id="lgPeri">—</dd></div><div><dt>Ponto mais alto</dt><dd id="lgApo">—</dd></div>
+    <div><dt>Tempo de uma volta</dt><dd id="lgPer">—</dd></div><div><dt>Gravidade na altura do lançamento</dt><dd id="lgG">—</dd></div>
+   </dl>
+   <noscript><p>O simulador precisa de JavaScript. Resumo para a Terra, a 400 km de altura: abaixo de 7,7 km/s o objeto cai; com 7,7 km/s, órbita circular de cerca de 92 minutos; com 10,9 km/s ou mais, escapa.</p></noscript>
+  </div>
+ </div>
+ <p class="b">Mais rápido ainda, a órbita vira uma elipse cada vez mais comprida, até que, na velocidade de escape, o objeto vai embora e não volta mais.</p><p class="a">Velocidade de escape: v = √(2GM/r), √2 vezes a da órbita circular no mesmo ponto. Na superfície da Terra, 11,2 km/s. Sem o ar, ela não depende da massa do objeto nem da direção do lançamento: o que conta é a energia.</p>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Para pôr um satélite em órbita, o mais difícil é subir alto ou andar rápido?</summary><p>Andar rápido. A 400 km de altura, a gravidade ainda é quase a mesma do chão; sem cerca de 7,7 km/s de lado, o satélite cai de volta. Experimente lançar a 400 km com 5 km/s.</p></details></li><li><details><summary>Com a velocidade de escape, o objeto escapa lançado na horizontal e também inclinado para cima?</summary><p>Sim. Sem o ar, a velocidade de escape é a mesma em qualquer direção para cima do horizonte: o que conta é a energia, não o rumo. Use o botão da velocidade de escape e mude o ângulo.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>Só a gravidade do planeta, sem o ar: na Terra, um objeto a mais de 7 km/s perto do chão seria freado e aquecido pelo atrito.</li><li>Planeta perfeitamente redondo, com a massa toda no centro, parado e sem girar (a rotação da Terra ajuda os foguetes lançados para o leste).</li><li>Trajetória calculada passo a passo (método de Runge-Kutta, passos de alguns segundos); os pontos mais alto e mais baixo e o tempo de uma volta vêm das fórmulas exatas da energia e do momento angular.</li><li>G = 6,67430 × 10⁻¹¹ m³ kg⁻¹ s⁻² (CODATA 2018); massas e raios médios do JPL e do NSSDCA.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (4)</summary><ul><li><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/" target="_blank" rel="noopener">What Is Microgravity? (Grades 5-8)<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">Space Station Facts and Figures<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 19/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">Astrodynamic Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec" id="flutuar" aria-labelledby="t-flu">
+ <h2 id="t-flu">Por que os astronautas <em>flutuam</em></h2>
+ <p class="b">Os astronautas da Estação Espacial não flutuam por falta de gravidade: lá em cima, ela ainda é cerca de 90% da que sentimos no chão. Eles flutuam porque estão caindo junto com a estação, em volta da Terra.</p><p class="a">A gravidade a 400 km é GM/(R + h)², cerca de 8,7 m/s², 89% da gravidade na superfície. Em queda livre, a nave, as pessoas e os objetos caem com a mesma aceleração, e nada empurra o corpo contra o chão: é a microgravidade.</p>
+ <details class="ss-fontes"><summary>Fontes (3)</summary><ul><li><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/" target="_blank" rel="noopener">What Is Microgravity? (Grades 5-8)<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">Astrodynamic Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb" id="mundos" aria-labelledby="t-mun">
+ <h2 id="t-mun">A mesma lei <em>em outros mundos</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">calculado com as massas e os raios publicados</span></p>
+ <p class="b">A mesma lei vale em todo lugar: quanto mais massa e menor o raio, mais forte a gravidade na superfície e mais difícil escapar dali.</p><p class="a">Gravidade na superfície: g = GM/R². Escapar da Lua exige 2,4 km/s; de Júpiter, 60,2 km/s. Os valores da tabela são calculados com G (CODATA 2018), as massas e os raios médios publicados pelo JPL e pelo NSSDCA.</p>
+ <div class="mt-tabela" tabindex="0" role="region" aria-labelledby="t-mun-tab"><table><caption id="t-mun-tab">Na superfície (raio médio) de cada mundo</caption><thead><tr><th scope="col">Mundo</th><th scope="col">Gravidade</th><th scope="col">Comparada à da Terra</th><th scope="col">Velocidade de escape</th><th scope="col">Órbita rente ao chão</th></tr></thead><tbody><tr data-astro="mercurio"><th scope="row">Mercúrio</th><td>3,70 m/s²</td><td>0,38 ×</td><td>4,3 km/s</td><td>3,0 km/s</td></tr><tr data-astro="venus"><th scope="row">Vênus</th><td>8,87 m/s²</td><td>0,90 ×</td><td>10,4 km/s</td><td>7,3 km/s</td></tr><tr data-astro="terra"><th scope="row">Terra</th><td>9,82 m/s²</td><td>1,00 ×</td><td>11,2 km/s</td><td>7,9 km/s</td></tr><tr data-astro="lua"><th scope="row">Lua</th><td>1,62 m/s²</td><td>0,17 ×</td><td>2,4 km/s</td><td>1,7 km/s</td></tr><tr data-astro="marte"><th scope="row">Marte</th><td>3,73 m/s²</td><td>0,38 ×</td><td>5,0 km/s</td><td>3,6 km/s</td></tr><tr data-astro="jupiter"><th scope="row">Júpiter</th><td>25,92 m/s²</td><td>2,64 ×</td><td>60,2 km/s</td><td>42,6 km/s</td></tr><tr data-astro="saturno"><th scope="row">Saturno</th><td>11,19 m/s²</td><td>1,14 ×</td><td>36,1 km/s</td><td>25,5 km/s</td></tr><tr data-astro="urano"><th scope="row">Urano</th><td>9,01 m/s²</td><td>0,92 ×</td><td>21,4 km/s</td><td>15,1 km/s</td></tr><tr data-astro="netuno"><th scope="row">Netuno</th><td>11,27 m/s²</td><td>1,15 ×</td><td>23,6 km/s</td><td>16,7 km/s</td></tr></tbody></table></div>
+ <p class="cred">Nos planetas gigantes, a "superfície" é o nível das nuvens do raio médio: não há chão sólido. Gravidade calculada sem o efeito da rotação, que a diminui um pouco no equador.</p>
+ <details class="ss-fontes"><summary>Fontes (3)</summary><ul><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">Astrodynamic Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 19/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../sistema-solar/orbitas/"><span class="pg-cartao-img"><img src="../../img/m/p_saturn.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Órbitas e movimentos</strong><span>As leis de Kepler com as órbitas reais dos planetas.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/rotacao-sincronizada/"><span class="pg-cartao-img"><img src="../../img/m/p_moon.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Rotação sincronizada</strong><span>A gravidade que freou a rotação da Lua.</span></span></a></li><li><a class="pg-cartao" href="../../sistema-solar/comparador/"><span class="pg-cartao-img"><img src="../../img/m/p_jupiter.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Comparador de astros</strong><span>Tamanhos e pesos lado a lado.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script type="module" src="../../js/paginas/orbitas-e-gravitacao.js?v=aa13156a6b"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

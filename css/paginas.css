@@ -1,234 +1,4056 @@
-/* Celestia: páginas novas (etapa 2.2). Carregado só nelas, depois do celestia.css e do navegacao.css.
-   Componentes da proposta: trilha (C4), abertura (C5), blocos de conteúdo com níveis, fontes (C10),
-   "continue explorando" (C11) e rodapé comum (C12). Mesma identidade visual: variáveis do celestia.css,
-   Instrument Serif nos títulos, Inter no corpo, fundos escuros, brilho azul-gelo e coral. */
-
-body.pg{background:var(--bg)}
-.pg main{display:block}
-.pg main a{color:var(--ice)} /* só no conteúdo: o menu e a busca ficam iguais aos da página inicial */
-/* Reserva da Instrument Serif enquanto ela não chega (mesmo princípio da "Inter Reserva" do fonts.css): Times com a
-   largura ajustada à da Instrument Serif (medida: 81,6% na normal, 85,2% na itálica). Sem ela, o título quebrava numa
-   linha a mais e depois voltava (mudança de layout na abertura). Só no conteúdo das páginas novas; o fonts.css não muda. */
-@font-face{font-family:'Instrument Reserva';font-style:normal;font-weight:400;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Times'),local('Liberation Serif');size-adjust:81.6%}
-@font-face{font-family:'Instrument Reserva';font-style:italic;font-weight:400;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Times Italic'),local('Liberation Serif Italic');size-adjust:85.2%}
-.pg main h1,.pg main h2,.pg main h3,.pg .ss-ficha dd,.pg .pg-cartao strong{font-family:"Instrument Serif","Instrument Reserva",Georgia,serif}
-.pg .btn{color:var(--ink);text-decoration:none}
-.pg .btn.pri{color:#05060a}
-
-/* ---------- abertura (C5) ---------- */
-.pg-hero{position:relative;overflow:hidden;padding:clamp(128px,14vw,176px) 0 clamp(40px,6vw,72px);isolation:isolate}
-.pg-hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
-.pg-hero h1{font-size:clamp(54px,9vw,128px);line-height:.92;margin:0 0 .3em;max-width:5.52em} /* = 12ch da Instrument Serif; em, e não ch, para a largura não mudar quando a fonte chega */
-.pg-hero .lead{max-width:640px}
-.ss-hero-fundo{position:absolute;z-index:-1;right:-6%;top:6%;width:min(64vw,900px);aspect-ratio:16/9;opacity:.5;
- -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
-/* a foto é um <img> (e não um fundo em CSS): o navegador a descobre já no HTML, com prioridade alta, sem baixar duas vezes */
-.ss-hero-fundo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.ss-hero:before,.sb-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 30%,rgba(166,216,255,.10),transparent 70%),radial-gradient(ellipse 50% 60% at 10% 90%,rgba(255,143,112,.06),transparent 70%)}
-.sb-hero .ss-hero-fundo{inset:0;width:auto;aspect-ratio:auto;opacity:.32;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.sb-hero .ss-hero-fundo img{object-fit:cover;object-position:center 30%}
-.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-/* ---------- trilha "Você está em" (C4) ---------- */
-.trilha ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0;font-size:13px;color:var(--mute)}
-.trilha li+li:before{content:"›";margin-right:8px;color:var(--mute)}
-.trilha a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;min-height:24px}
-.trilha a:hover{color:var(--ink)}
-.trilha [aria-current]{color:var(--ink)}
-
-/* ---------- "Nesta página": astros com miniatura ---------- */
-.ss-ind ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:34px 0 0;padding:0}
-.ss-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 14px 5px 6px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink)!important;text-decoration:none;font-size:14px;transition:border-color .2s,background .2s}
-.ss-chip:hover{border-color:var(--ice);background:rgba(166,216,255,.07)}
-.ss-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--card)}
-
-/* ---------- um astro por bloco: foto grande + texto ---------- */
-.ss-astro{padding:clamp(56px,8vw,112px) 0;position:relative;scroll-margin-top:84px}
-.ss-astro+.ss-astro{border-top:1px solid var(--line)}
-.ss-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
-.ss-inv .ss-foto{order:2}
-.ss-foto{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
-.ss-foto:before{content:"";position:absolute;inset:6% 10% 18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(166,216,255,.16),transparent);filter:blur(10px)}
-.ss-foto img{display:block;width:100%;max-width:520px;height:auto;max-height:520px;object-fit:contain;border-radius:22px;transition:transform 1s var(--ease)}
-.ss-foto:hover img{transform:scale(1.02)}
-.ss-foto figcaption{max-width:520px;margin-top:14px;text-align:center}
-.ss-txt h2{font-size:clamp(52px,7vw,104px);margin:0 0 .25em}
-.ss-txt .lead{margin:0 0 24px}
-.ss-ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.ss-ficha div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
-.ss-ficha dt{font-size:12.5px;color:var(--mute);margin:0 0 4px}
-.ss-ficha dd{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(21px,1.9vw,26px);line-height:1.1;color:var(--ink)}
-.ss-fontes{border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:14px;color:#cfd5e2}
-.ss-fontes summary{cursor:pointer;padding:12px 0;color:var(--mute);min-height:24px}
-.ss-fontes summary:hover{color:var(--ink)}
-.ss-fontes ul{margin:0 0 14px;padding-left:18px;display:grid;gap:8px;line-height:1.45}
-
-/* ---------- seções genéricas, nota e "continue explorando" (C11) ---------- */
-.pg-sec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
-.pg-sec h2{font-size:clamp(38px,5vw,64px)}
-.pg-nota{border-top:1px solid var(--line)}
-.pg-nota p{max-width:760px;color:#cfd5e2;font-size:17px}
-.pg-cartoes{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pg-cartao{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);color:var(--ink)!important;text-decoration:none;transition:border-color .3s,transform .5s var(--ease)}
-.pg-cartao:hover{border-color:rgba(166,216,255,.45);transform:translateY(-3px)}
-.pg-cartao-img{display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
-.pg-cartao-img img{display:block;width:100%;height:100%;object-fit:cover} /* <img> preguiçosa: só baixa perto da tela */
-.pg-cartao-txt{display:grid;gap:6px;padding:16px 18px 20px}
-.pg-cartao strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1.05}
-.pg-cartao-txt span{color:var(--mute);font-size:14px;line-height:1.45}
-
-/* ---------- referências ---------- */
-.rf{columns:2 420px;column-gap:56px}
-.rf-inst{break-inside:avoid;margin:0 0 40px}
-.rf-inst h2{font-size:clamp(28px,3vw,38px);display:flex;align-items:baseline;gap:10px}
-.rf-n{font:500 13px/1 Inter,'Inter Reserva',sans-serif;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
-.rf-inst ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.rf-inst li{border-left:2px solid var(--line2);padding-left:14px;font-size:15px;line-height:1.45;scroll-margin-top:96px}
-.rf-inst li:target{border-left-color:var(--coral)}
-.rf-meta,.rf-obs{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
-
-/* ---------- sobre ---------- */
-.sb{display:grid;gap:clamp(40px,5vw,64px);max-width:900px}
-.sb p,.sb li{color:#cfd5e2;font-size:17px;line-height:1.65}
-.sb b{color:var(--ink);font-weight:500}
-.sb-lista{margin:0;padding-left:20px;display:grid;gap:12px;max-width:calc(64ch + 20px)} /* a mesma medida dos parágrafos (64ch) */
-
-/* ---------- mapa do site ---------- */
-.md{display:grid;gap:clamp(40px,5vw,64px)}
-.md-grupo{scroll-margin-top:96px}
-.md-grupo h2{font-size:clamp(38px,5vw,60px);margin-bottom:.15em}
-.md-resumo{color:var(--mute);margin:0 0 20px}
-.md-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px}
-.md-cols h3{font:600 12px/1.4 Inter,'Inter Reserva',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.md ul,.md ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.md li{font-size:15px;line-height:1.4}
-.md li a{display:inline-flex;align-items:center;min-height:24px}
-.md-prep{color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.md-casa{counter-reset:s}
-.md-casa li{display:grid;gap:2px}
-.md-casa span{color:var(--mute);font-size:13.5px}
-
-/* ---------- rodapé comum (C12) ---------- */
-.pg-rod{padding:48px 0 56px;margin-top:24px}
-.pg-rod .wrap{display:grid;gap:18px}
-.pg-rod ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
-.pg-rod ul a{color:#cfd5e2;text-decoration:none;display:inline-flex;align-items:center;min-height:24px}
-.pg-rod ul a:hover{color:var(--ink)}
-.pg-rod .cred a{color:var(--mute)}
-
-/* ---------- telas menores ---------- */
-@media (max-width:900px){
- .ss-grade{grid-template-columns:1fr}
- .ss-inv .ss-foto{order:0}
- .ss-foto img{max-width:min(420px,86vw);max-height:420px}
- .pg-cartoes{grid-template-columns:1fr}
- .ss-hero-fundo{right:-30%;top:4%;width:110vw;opacity:.3}
+body.pg {
+  background: var(--bg);
 }
-@media (max-width:600px){
- .ss-ficha{grid-template-columns:1fr 1fr;gap:8px}
- .ss-ficha div{padding:12px}
- .rf{columns:1}
+.pg main {
+  display: block;
 }
-
-/* ---------- /criancas/: Modo Criança e atividades (etapa 2.3) ----------
-   Mesmo fundo, cores e fontes do site; texto maior (cerca de 18–19 px), alvos de toque grandes, mais respiro.
-   Acerto em azul-gelo e erro em coral, sempre com texto junto (a cor nunca é a única pista). */
-.pg main [hidden]{display:none!important} /* o hidden vence o display dos botões (.btn é inline-flex) */
-.pg main .mc-intro{color:#cfd5e2;font-size:19px;line-height:1.55;max-width:640px;margin:0 0 22px}
-.pg main .mc-nota{color:var(--mute);font-size:15px;line-height:1.55;max-width:640px;margin:18px 0 0}
-.pg main .mc-liga.mc-ligado{background:var(--coral);border-color:var(--coral);color:#05060a}
-.pg main .mc-sec .kick{margin-bottom:10px}
-.pg main .mc-resultado{min-height:1.6em;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--ink);max-width:640px}
-.pg main .mc-botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.pg main .mc-botoes .btn,.pg main .mc-duelo .btn,.pg main #mcImprimir{cursor:pointer;font:inherit;font-weight:500}
-/* 1. planetas em ordem */
-.pg main .mc-ordem{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:560px;counter-reset:pos}
-.pg main .mc-carta{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);user-select:none;-webkit-user-select:none;transition:border-color .2s,box-shadow .2s;cursor:grab}
-.pg main .mc-carta:before{counter-increment:pos;content:counter(pos);flex:none;width:30px;text-align:center;font-family:"Instrument Serif","Instrument Reserva",Georgia,serif;font-size:26px;color:var(--ice)}
-.pg main .mc-alca{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:44px;margin:0 -6px;touch-action:none;cursor:grab}
-.pg main .mc-alca[hidden],.pg main .mc-setas[hidden]{display:none}
-.pg main .mc-alca svg{width:16px;height:16px;fill:var(--mute)}
-.pg main .mc-carta img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000}
-.pg main .mc-carta-nome{font-size:19px;font-weight:500;color:var(--ink)}
-.pg main .mc-setas{display:flex;gap:6px;margin-left:auto}
-.pg main .mc-seta{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.pg main .mc-seta:hover{border-color:var(--ice)}
-.pg main .mc-seta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pg main .mc-arrastando{border-color:var(--ice);box-shadow:0 14px 40px rgba(0,0,0,.55);cursor:grabbing;position:relative;z-index:1}
-.pg main .mc-certo{border-color:rgba(166,216,255,.75)}
-.pg main .mc-errado{border-color:rgba(255,143,112,.75)}
-.pg main .mc-marca{flex:none;font-size:13px;color:var(--ice);margin-left:6px}
-.pg main .mc-errado .mc-marca{color:var(--coral)}
-/* 2. qual é maior? */
-.pg main .mc-duelo{max-width:760px}
-.pg main .mc-duelo[hidden]{display:none}
-.pg main .mc-rodada{color:var(--mute);font-size:15px;margin:0 0 12px}
-.pg main .mc-opcoes{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
-.pg main .mc-opcao{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:center;transition:border-color .2s,transform .4s var(--ease),opacity .3s}
-.pg main .mc-opcao:hover:not(:disabled){border-color:rgba(166,216,255,.55);transform:translateY(-3px)}
-.pg main .mc-opcao:disabled{cursor:default}
-.pg main .mc-opcao img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#000}
-.pg main .mc-opcao span{font-family:"Instrument Serif","Instrument Reserva",Georgia,serif;font-size:30px;line-height:1.05}
-.pg main .mc-opcao.mc-certo{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice)}
-.pg main .mc-opcao.mc-errado{opacity:.55}
-.pg main .mc-ou{font-family:"Instrument Serif","Instrument Reserva",Georgia,serif;font-style:italic;font-size:30px;color:var(--ice)}
-.pg main .mc-duelo .btn{margin-top:14px}
-/* 3. peso */
-.pg main .mc-peso{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 18px}
-.pg main .mc-peso label{font-size:18px;color:var(--ink)}
-.pg main .mc-peso input{width:130px;min-height:52px;padding:8px 16px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);font:500 24px/1.2 Inter,"Inter Reserva",sans-serif}
-.pg main .mc-pesos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-width:960px}
-.pg main .mc-pesos li{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.pg main .mc-pesos img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000}
-.pg main .mc-peso-nome{font-size:17px;color:#cfd5e2}
-.pg main .mc-pesos b{margin-left:auto;font-size:19px;font-weight:600;color:var(--ink);white-space:nowrap}
-/* 4. desafios */
-.pg main .mc-aviso{max-width:760px;margin:0 0 22px;padding:16px 18px;border:1px solid rgba(255,143,112,.5);border-radius:18px;background:rgba(255,143,112,.07);color:#cfd5e2;font-size:17px;line-height:1.55}
-.pg main .mc-aviso strong{color:var(--coral);font-weight:600}
-.pg main .mc-desafios,.pg main .mc-sabias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pg main .mc-desafio,.pg main .mc-sabia{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
-.pg main .mc-desafio-img,.pg main .mc-sabia-img{display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
-.pg main .mc-desafio-img img,.pg main .mc-sabia-img img{display:block;width:100%;height:100%;object-fit:cover}
-.pg main .mc-desafio-txt{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
-.pg main .mc-desafio strong,.pg main .mc-sabia strong{font-family:"Instrument Serif","Instrument Reserva",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05;color:var(--ink)}
-.pg main .mc-desafio-txt>span:not(.mc-fonte):not(.mc-cred){color:#cfd5e2;font-size:17px;line-height:1.55}
-.pg main .mc-feito{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:auto;font-size:17px;font-weight:500;color:var(--ink);cursor:pointer}
-.pg main .mc-feito[hidden]{display:none}
-.pg main .mc-feito input{width:24px;height:24px;accent-color:var(--ice);margin:0}
-.pg main .mc-fonte{font-size:13px;color:var(--mute)}
-.pg main .mc-cred{font-size:12px;line-height:1.4;color:var(--mute)}
-.pg main .mc-sabia .mc-cred{padding:12px 18px 0}
-.pg main .mc-hero-cred{margin:22px 0 0}
-.pg main .mc-desenho{display:block;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,rgba(166,216,255,.10),transparent 70%),#05060a}
-.pg main .mc-fonte a{color:var(--mute)}
-.pg main .mc-sabia{gap:8px;padding-bottom:18px}
-.pg main .mc-sabia strong{font-size:24px;padding:4px 18px 0}
-.pg main .mc-sabia>span:last-child{color:#cfd5e2;font-size:17px;line-height:1.55;padding:0 18px}
-/* 5. folha para imprimir: só aparece na impressão */
-.pg main .mc-folha{display:none}
-@media (max-width:900px){
- .pg main .mc-desafios,.pg main .mc-sabias{grid-template-columns:1fr}
+.pg main a {
+  color: var(--ice);
 }
-@media (max-width:600px){
- .pg main .mc-opcoes{gap:8px}
- .pg main .mc-opcao{padding:8px;border-radius:18px}
- .pg main .mc-opcao span{font-size:22px}
- .pg main .mc-ou{font-size:22px}
- .pg main .mc-intro{font-size:18px}
- .pg main .mc-carta-nome{font-size:17px}
+@font-face {
+  font-family: "Instrument Reserva";
+  font-style: normal;
+  font-weight: 400;
+  src:
+    local("Times New Roman"),
+    local("TimesNewRomanPSMT"),
+    local("Times"),
+    local("Liberation Serif");
+  size-adjust: 81.6%;
 }
-/* Impressão (exceção documentada à regra ".pg main": para imprimir só a folha, o resto da página some) */
-@media print{
- .pg-criancas{background:#fff!important}
- .pg-criancas>*:not(main),.pg-criancas main>*:not(#imprimir),.pg-criancas #imprimir>*:not(.mc-folha){display:none!important}
- .pg main .mc-folha{display:block;color:#000;font:12pt/1.4 Inter,"Inter Reserva",Arial,sans-serif}
- .pg main .mc-folha h2{font-size:28pt;color:#000;margin:0 0 4pt}
- .pg main .mc-folha h3{font:600 14pt/1.3 Inter,"Inter Reserva",Arial,sans-serif;color:#000;margin:18pt 0 8pt}
- .pg main .mc-folha p{color:#000;margin:0 0 10pt;max-width:none}
- .pg main .mc-noites{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8pt}
- .pg main .mc-noites li{display:grid;justify-items:center;gap:4pt;padding:8pt;border:1px solid #000;border-radius:8pt;font-size:10pt}
- .pg main .mc-lua-circ{display:block;width:70pt;height:70pt;border:1px dashed #000;border-radius:50%}
- .pg main .mc-recortar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
- .pg main .mc-recortar li{padding:16pt 4pt;border:1px dashed #000;text-align:center;font-size:15pt}
- .pg main .mc-folha .mc-folha-rod{margin:16pt 0 0;font-size:9pt}
+@font-face {
+  font-family: "Instrument Reserva";
+  font-style: italic;
+  font-weight: 400;
+  src:
+    local("Times New Roman Italic"),
+    local("TimesNewRomanPS-ItalicMT"),
+    local("Times Italic"),
+    local("Liberation Serif Italic");
+  size-adjust: 85.2%;
+}
+.pg main h1,
+.pg main h2,
+.pg main h3,
+.pg .ss-ficha dd,
+.pg .pg-cartao strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+}
+.pg .btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+.pg .btn.pri {
+  color: #05060a;
+}
+.pg-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(128px, 14vw, 176px) 0 clamp(40px, 6vw, 72px);
+  isolation: isolate;
+}
+.pg-hero:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--line2),
+      transparent);
+}
+.pg-hero h1 {
+  font-size: clamp(54px, 9vw, 128px);
+  line-height: .92;
+  margin: 0 0 .3em;
+  max-width: 5.52em;
+}
+.pg-hero .lead {
+  max-width: 640px;
+}
+.ss-hero-fundo {
+  position: absolute;
+  z-index: -1;
+  right: -6%;
+  top: 6%;
+  width: min(64vw, 900px);
+  aspect-ratio: 16/9;
+  opacity: .5;
+  -webkit-mask-image:
+    radial-gradient(
+      closest-side,
+      #000 55%,
+      transparent);
+  mask-image:
+    radial-gradient(
+      closest-side,
+      #000 55%,
+      transparent);
+}
+.ss-hero-fundo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.ss-hero:before,
+.sb-hero:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 78% 30%,
+      rgba(166, 216, 255, .10),
+      transparent 70%),
+    radial-gradient(
+      ellipse 50% 60% at 10% 90%,
+      rgba(255, 143, 112, .06),
+      transparent 70%);
+}
+.sb-hero .ss-hero-fundo {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  opacity: .32;
+  -webkit-mask-image:
+    linear-gradient(
+      180deg,
+      #000 30%,
+      transparent);
+  mask-image:
+    linear-gradient(
+      180deg,
+      #000 30%,
+      transparent);
+}
+.sb-hero .ss-hero-fundo img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+.pg-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.trilha ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+.trilha li + li:before {
+  content: "›";
+  margin-right: 8px;
+  color: var(--mute);
+}
+.trilha a {
+  color: var(--mute);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.trilha a:hover {
+  color: var(--ink);
+}
+.trilha [aria-current] {
+  color: var(--ink);
+}
+.ss-ind ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+}
+.ss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 5px 14px 5px 6px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  color: var(--ink) !important;
+  text-decoration: none;
+  font-size: 14px;
+  transition: border-color .2s, background .2s;
+}
+.ss-chip:hover {
+  border-color: var(--ice);
+  background: rgba(166, 216, 255, .07);
+}
+.ss-chip img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+.ss-astro {
+  padding: clamp(56px, 8vw, 112px) 0;
+  position: relative;
+  scroll-margin-top: 84px;
+}
+.ss-astro + .ss-astro {
+  border-top: 1px solid var(--line);
+}
+.ss-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+.ss-inv .ss-foto {
+  order: 2;
+}
+.ss-foto {
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ss-foto:before {
+  content: "";
+  position: absolute;
+  inset: 6% 10% 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      closest-side,
+      rgba(166, 216, 255, .16),
+      transparent);
+  filter: blur(10px);
+}
+.ss-foto img {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 22px;
+  transition: transform 1s var(--ease);
+}
+.ss-foto:hover img {
+  transform: scale(1.02);
+}
+.ss-foto figcaption {
+  max-width: 520px;
+  margin-top: 14px;
+  text-align: center;
+}
+.ss-txt h2 {
+  font-size: clamp(52px, 7vw, 104px);
+  margin: 0 0 .25em;
+}
+.ss-txt .lead {
+  margin: 0 0 24px;
+}
+.ss-ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.ss-ficha div {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .035),
+      rgba(255, 255, 255, .01));
+}
+.ss-ficha dt {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin: 0 0 4px;
+}
+.ss-ficha dd {
+  margin: 0;
+  font-family:
+    "Instrument Serif",
+    Georgia,
+    serif;
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.ss-fontes {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #cfd5e2;
+}
+.ss-fontes summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--mute);
+  min-height: 24px;
+}
+.ss-fontes summary:hover {
+  color: var(--ink);
+}
+.ss-fontes ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.45;
+}
+.pg-sec {
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+.pg-sec h2 {
+  font-size: clamp(38px, 5vw, 64px);
+}
+.pg-nota {
+  border-top: 1px solid var(--line);
+}
+.pg-nota p {
+  max-width: 760px;
+  color: #cfd5e2;
+  font-size: 17px;
+}
+.pg-cartoes {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg-cartao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink) !important;
+  text-decoration: none;
+  transition: border-color .3s, transform .5s var(--ease);
+}
+.pg-cartao:hover {
+  border-color: rgba(166, 216, 255, .45);
+  transform: translateY(-3px);
+}
+.pg-cartao-img {
+  display: block;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+.pg-cartao-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pg-cartao-txt {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px 20px;
+}
+.pg-cartao strong {
+  font-family:
+    "Instrument Serif",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.05;
+}
+.pg-cartao-txt span {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.rf {
+  columns: 2 420px;
+  column-gap: 56px;
+}
+.rf-inst {
+  break-inside: avoid;
+  margin: 0 0 40px;
+}
+.rf-inst h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.rf-n {
+  font:
+    500 13px/1 Inter,
+    "Inter Reserva",
+    sans-serif;
+  color: var(--mute);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+.rf-inst ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.rf-inst li {
+  border-left: 2px solid var(--line2);
+  padding-left: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  scroll-margin-top: 96px;
+}
+.rf-inst li:target {
+  border-left-color: var(--coral);
+}
+.rf-meta,
+.rf-obs {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 3px;
+}
+.sb {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+  max-width: 900px;
+}
+.sb p,
+.sb li {
+  color: #cfd5e2;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.sb b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.sb-lista {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  max-width: calc(64ch + 20px);
+}
+.md {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+}
+.md-grupo {
+  scroll-margin-top: 96px;
+}
+.md-grupo h2 {
+  font-size: clamp(38px, 5vw, 60px);
+  margin-bottom: .15em;
+}
+.md-resumo {
+  color: var(--mute);
+  margin: 0 0 20px;
+}
+.md-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px 32px;
+}
+.md-cols h3 {
+  font:
+    600 12px/1.4 Inter,
+    "Inter Reserva",
+    sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 0 0 10px;
+}
+.md ul,
+.md ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.md li {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.md li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.md-prep {
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.md-casa {
+  counter-reset: s;
+}
+.md-casa li {
+  display: grid;
+  gap: 2px;
+}
+.md-casa span {
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.pg-rod {
+  padding: 48px 0 56px;
+  margin-top: 24px;
+}
+.pg-rod .wrap {
+  display: grid;
+  gap: 18px;
+}
+.pg-rod ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 14px;
+}
+.pg-rod ul a {
+  color: #cfd5e2;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.pg-rod ul a:hover {
+  color: var(--ink);
+}
+.pg-rod .cred a {
+  color: var(--mute);
+}
+@media (max-width: 900px) {
+  .ss-grade {
+    grid-template-columns: 1fr;
+  }
+  .ss-inv .ss-foto {
+    order: 0;
+  }
+  .ss-foto img {
+    max-width: min(420px, 86vw);
+    max-height: 420px;
+  }
+  .pg-cartoes {
+    grid-template-columns: 1fr;
+  }
+  .ss-hero-fundo {
+    right: -30%;
+    top: 4%;
+    width: 110vw;
+    opacity: .3;
+  }
+}
+@media (max-width: 600px) {
+  .ss-ficha {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ss-ficha div {
+    padding: 12px;
+  }
+  .rf {
+    columns: 1;
+  }
+}
+.pg main [hidden] {
+  display: none !important;
+}
+.pg main .mc-intro {
+  color: #cfd5e2;
+  font-size: 19px;
+  line-height: 1.55;
+  max-width: 640px;
+  margin: 0 0 22px;
+}
+.pg main .mc-nota {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 640px;
+  margin: 18px 0 0;
+}
+.pg main .mc-liga.mc-ligado {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #05060a;
+}
+.pg main .mc-sec .kick {
+  margin-bottom: 10px;
+}
+.pg main .mc-resultado {
+  min-height: 1.6em;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 640px;
+}
+.pg main .mc-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pg main .mc-botoes .btn,
+.pg main .mc-duelo .btn,
+.pg main #mcImprimir {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+.pg main .mc-ordem {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+  counter-reset: pos;
+}
+.pg main .mc-carta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color .2s, box-shadow .2s;
+  cursor: grab;
+}
+.pg main .mc-carta:before {
+  counter-increment: pos;
+  content: counter(pos);
+  flex: none;
+  width: 30px;
+  text-align: center;
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 26px;
+  color: var(--ice);
+}
+.pg main .mc-alca {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 44px;
+  margin: 0 -6px;
+  touch-action: none;
+  cursor: grab;
+}
+.pg main .mc-alca[hidden],
+.pg main .mc-setas[hidden] {
+  display: none;
+}
+.pg main .mc-alca svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--mute);
+}
+.pg main .mc-carta img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+}
+.pg main .mc-carta-nome {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.pg main .mc-setas {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.pg main .mc-seta {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, .04);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.pg main .mc-seta:hover {
+  border-color: var(--ice);
+}
+.pg main .mc-seta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg main .mc-arrastando {
+  border-color: var(--ice);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .55);
+  cursor: grabbing;
+  position: relative;
+  z-index: 1;
+}
+.pg main .mc-certo {
+  border-color: rgba(166, 216, 255, .75);
+}
+.pg main .mc-errado {
+  border-color: rgba(255, 143, 112, .75);
+}
+.pg main .mc-marca {
+  flex: none;
+  font-size: 13px;
+  color: var(--ice);
+  margin-left: 6px;
+}
+.pg main .mc-errado .mc-marca {
+  color: var(--coral);
+}
+.pg main .mc-duelo {
+  max-width: 760px;
+}
+.pg main .mc-duelo[hidden] {
+  display: none;
+}
+.pg main .mc-rodada {
+  color: var(--mute);
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.pg main .mc-opcoes {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.pg main .mc-opcao {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition:
+    border-color .2s,
+    transform .4s var(--ease),
+    opacity .3s;
+}
+.pg main .mc-opcao:hover:not(:disabled) {
+  border-color: rgba(166, 216, 255, .55);
+  transform: translateY(-3px);
+}
+.pg main .mc-opcao:disabled {
+  cursor: default;
+}
+.pg main .mc-opcao img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #000;
+}
+.pg main .mc-opcao span {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 30px;
+  line-height: 1.05;
+}
+.pg main .mc-opcao.mc-certo {
+  border-color: var(--ice);
+  box-shadow: 0 0 0 1px var(--ice);
+}
+.pg main .mc-opcao.mc-errado {
+  opacity: .55;
+}
+.pg main .mc-ou {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-style: italic;
+  font-size: 30px;
+  color: var(--ice);
+}
+.pg main .mc-duelo .btn {
+  margin-top: 14px;
+}
+.pg main .mc-peso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 18px;
+}
+.pg main .mc-peso label {
+  font-size: 18px;
+  color: var(--ink);
+}
+.pg main .mc-peso input {
+  width: 130px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    500 24px/1.2 Inter,
+    "Inter Reserva",
+    sans-serif;
+}
+.pg main .mc-pesos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  max-width: 960px;
+}
+.pg main .mc-pesos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.pg main .mc-pesos img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+}
+.pg main .mc-peso-nome {
+  font-size: 17px;
+  color: #cfd5e2;
+}
+.pg main .mc-pesos b {
+  margin-left: auto;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pg main .mc-aviso {
+  max-width: 760px;
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 143, 112, .5);
+  border-radius: 18px;
+  background: rgba(255, 143, 112, .07);
+  color: #cfd5e2;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.pg main .mc-aviso strong {
+  color: var(--coral);
+  font-weight: 600;
+}
+.pg main .mc-desafios,
+.pg main .mc-sabias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg main .mc-desafio,
+.pg main .mc-sabia {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+}
+.pg main .mc-desafio-img,
+.pg main .mc-sabia-img {
+  display: block;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+.pg main .mc-desafio-img img,
+.pg main .mc-sabia-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pg main .mc-desafio-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+.pg main .mc-desafio strong,
+.pg main .mc-sabia strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.pg main .mc-desafio-txt > span:not(.mc-fonte):not(.mc-cred) {
+  color: #cfd5e2;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.pg main .mc-feito {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pg main .mc-feito[hidden] {
+  display: none;
+}
+.pg main .mc-feito input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ice);
+  margin: 0;
+}
+.pg main .mc-fonte {
+  font-size: 13px;
+  color: var(--mute);
+}
+.pg main .mc-cred {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.pg main .mc-sabia .mc-cred {
+  padding: 12px 18px 0;
+}
+.pg main .mc-hero-cred {
+  margin: 22px 0 0;
+}
+.pg main .mc-desenho {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(166, 216, 255, .10),
+      transparent 70%),
+    #05060a;
+}
+.pg main .mc-fonte a {
+  color: var(--mute);
+}
+.pg main .mc-sabia {
+  gap: 8px;
+  padding-bottom: 18px;
+}
+.pg main .mc-sabia strong {
+  font-size: 24px;
+  padding: 4px 18px 0;
+}
+.pg main .mc-sabia > span:last-child {
+  color: #cfd5e2;
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 0 18px;
+}
+.pg main .mc-folha {
+  display: none;
+}
+@media (max-width: 900px) {
+  .pg main .mc-desafios,
+  .pg main .mc-sabias {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pg main .mc-opcoes {
+    gap: 8px;
+  }
+  .pg main .mc-opcao {
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .pg main .mc-opcao span {
+    font-size: 22px;
+  }
+  .pg main .mc-ou {
+    font-size: 22px;
+  }
+  .pg main .mc-intro {
+    font-size: 18px;
+  }
+  .pg main .mc-carta-nome {
+    font-size: 17px;
+  }
+}
+@media print {
+  .pg-criancas {
+    background: #fff !important;
+  }
+  .pg-criancas > *:not(main),
+  .pg-criancas main > *:not(#imprimir),
+  .pg-criancas #imprimir > *:not(.mc-folha) {
+    display: none !important;
+  }
+  .pg main .mc-folha {
+    display: block;
+    color: #000;
+    font:
+      12pt/1.4 Inter,
+      "Inter Reserva",
+      Arial,
+      sans-serif;
+  }
+  .pg main .mc-folha h2 {
+    font-size: 28pt;
+    color: #000;
+    margin: 0 0 4pt;
+  }
+  .pg main .mc-folha h3 {
+    font:
+      600 14pt/1.3 Inter,
+      "Inter Reserva",
+      Arial,
+      sans-serif;
+    color: #000;
+    margin: 18pt 0 8pt;
+  }
+  .pg main .mc-folha p {
+    color: #000;
+    margin: 0 0 10pt;
+    max-width: none;
+  }
+  .pg main .mc-noites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8pt;
+  }
+  .pg main .mc-noites li {
+    display: grid;
+    justify-items: center;
+    gap: 4pt;
+    padding: 8pt;
+    border: 1px solid #000;
+    border-radius: 8pt;
+    font-size: 10pt;
+  }
+  .pg main .mc-lua-circ {
+    display: block;
+    width: 70pt;
+    height: 70pt;
+    border: 1px dashed #000;
+    border-radius: 50%;
+  }
+  .pg main .mc-recortar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .pg main .mc-recortar li {
+    padding: 16pt 4pt;
+    border: 1px dashed #000;
+    text-align: center;
+    font-size: 15pt;
+  }
+  .pg main .mc-folha .mc-folha-rod {
+    margin: 16pt 0 0;
+    font-size: 9pt;
+  }
+}
+.pg main .pg-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.pg main .pg-selos .nv-s {
+  font-size: 12.5px;
+  padding: 3px 11px;
+}
+.pg main .lead-curto {
+  max-width: 64ch;
+  color: #cfd5e2;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 12px 0 22px;
+}
+.pg main .pg-nota-curta {
+  max-width: 64ch;
+  color: var(--mute);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 18px 0 0;
+}
+.pg main .mt-painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  margin: 22px 0 18px;
+}
+.pg main .mt-data {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 14em;
+}
+.pg main .mt-data .kick {
+  margin: 0;
+  font-size: 12.5px;
+}
+.pg main .mt-data output {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.pg main .mt-fuso {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.pg main .mt-botoes,
+.pg main .mt-tocar,
+.pg main .jh-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pg main .mt-botoes .btn,
+.pg main .mt-tocar .btn,
+.pg main .jh-controles .btn {
+  padding: 9px 15px;
+  font-size: 14px;
+}
+.pg main .btn[aria-pressed=true] {
+  border-color: var(--ice);
+  color: var(--ice);
+}
+.pg main .mt-campo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .mt-campo select,
+.pg main .mt-campo input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  padding: 7px 10px;
+  color-scheme: dark;
+  min-height: 36px;
+}
+.pg main .mt-cena {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #020307;
+}
+.pg main .mt-3d {
+  height: min(72vh, 640px);
+  min-height: 360px;
+  touch-action: none;
+  cursor: grab;
+}
+.pg main .mt-3d:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: -4px;
+}
+.pg main .mt-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg main .mt-rotulos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: min(72vh, 640px);
+  min-height: 360px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pg main .mt-rot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 12.5px;
+  color: #e6ebf5;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+  white-space: nowrap;
+}
+.pg main .mt-seguir {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(8, 10, 16, .82);
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.pg main .mt-cena figcaption {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--bg2);
+}
+.pg main .mt-sem3d {
+  margin: 0;
+  padding: 48px 24px;
+  text-align: center;
+  color: #cfd5e2;
+}
+.pg main .mt-cena.no3d .mt-3d,
+.pg main .mt-cena.no3d .mt-seguir,
+.pg main .mt-cena.no3d .mt-rotulos {
+  display: none;
+}
+.pg main .mt-tabela {
+  margin-top: 22px;
+  overflow-x: auto;
+}
+.pg main .mt-tabela:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+.pg main .mt-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 560px;
+}
+.pg main .mt-tabela caption {
+  text-align: left;
+  color: var(--mute);
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+.pg main .mt-tabela th,
+.pg main .mt-tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pg main .mt-tabela th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.pg main .mt-tabela thead th {
+  color: var(--mute);
+  font-weight: 500;
+  font-size: 13px;
+}
+.pg main .mt-tabela tfoot th,
+.pg main .mt-tabela tfoot td {
+  border-bottom: 0;
+  color: var(--ice);
+}
+.pg main .mt-nd {
+  color: var(--mute);
+  font-size: 13px;
+}
+.pg main .mt-lua {
+  color: #cfd5e2;
+  font-size: 15px;
+  margin: 14px 0 0;
+}
+.pg main .mt-cartoes {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg main .mt-cartoes li {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg main .mt-cartoes strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.pg main .mt-cartoes span {
+  color: #cfd5e2;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pg main .lu-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.pg main .lu-cartao {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pg main .lu-foto {
+  margin: 0;
+  background: #000;
+}
+.pg main .lu-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #000;
+}
+.pg main .lu-foto figcaption {
+  padding: 10px 18px 0;
+  background: var(--card);
+}
+.pg main .lu-semfoto {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      #171c28 0,
+      #07080d 64%);
+}
+.pg main .lu-semfoto span {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px dashed var(--line2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 44px;
+  color: var(--mute);
+}
+.pg main .lu-semfoto p {
+  color: var(--mute);
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 30ch;
+  margin: 0;
+}
+.pg main .lu-txt {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pg main .lu-txt h3 {
+  font-size: 31px;
+  line-height: 1;
+  margin: 0;
+}
+.pg main .lu-txt p {
+  margin: 0;
+  line-height: 1.6;
+  color: #dfe4ee;
+}
+.pg main .lu-txt .ss-ficha {
+  margin: 0;
+}
+.pg main .lu-tam {
+  overflow-x: auto;
+  padding: 8px 0 4px;
+}
+.pg main .lu-tam:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+.pg main .lu-tam svg {
+  display: block;
+  max-width: none;
+}
+.pg main .lu-tam circle {
+  fill: rgba(166, 216, 255, .16);
+  stroke: var(--ice);
+  stroke-width: 1;
+}
+.pg main .lu-tam .lu-ref circle {
+  fill: rgba(255, 143, 112, .14);
+  stroke: var(--coral);
+  stroke-dasharray: 3 3;
+}
+.pg main .lu-tam text {
+  fill: #dfe4ee;
+  font-size: 11px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .lu-tam .lu-km {
+  fill: var(--mute);
+  font-size: 10px;
+}
+.pg main .lu-listas {
+  max-width: 70ch;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  color: #dfe4ee;
+  line-height: 1.6;
+}
+.pg main .lu-par {
+  margin-top: 36px;
+  max-width: 720px;
+}
+.pg main .lu-par h3 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 0 0 14px;
+}
+.pg main .lu-par .lu-cartao {
+  flex-direction: row;
+}
+.pg main .lu-par .lu-foto,
+.pg main .lu-par .lu-semfoto {
+  flex: 0 0 42%;
+}
+.pg main .jh-painel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #0f1420 0,
+      #05060a 70%);
+  padding: 22px clamp(14px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.pg main .jh-ceu {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  overflow: visible;
+}
+.pg main .jh-eixo {
+  stroke: var(--mute);
+  stroke-width: .08;
+  fill: none;
+}
+.pg main .jh-jup {
+  fill: #e3c9a2;
+  stroke: #f5e3c6;
+  stroke-width: .05;
+}
+.pg main .jh-lua circle {
+  fill: #eef0f5;
+}
+.pg main .jh-lua text {
+  fill: #cfd5e2;
+  font-size: .9px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .jh-lua.jh-atras circle {
+  fill: none;
+  stroke: #9aa3b5;
+  stroke-width: .08;
+  stroke-dasharray: .15 .12;
+}
+.pg main .jh-lua.jh-atras text {
+  fill: var(--mute);
+}
+.pg main .jh-rosa {
+  fill: var(--mute);
+  font-size: .85px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .jh-dir {
+  text-anchor: end;
+}
+.pg main .jh-data {
+  margin: 0;
+  text-align: center;
+}
+.pg main .jh-data output {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 24px;
+}
+.pg main .jh-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 28px;
+  font-size: 14.5px;
+  color: #cfd5e2;
+  max-width: 720px;
+  width: 100%;
+}
+.pg main .jh-como {
+  margin-top: 18px;
+}
+.pg main .jh-como li {
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.pg main .pa-astro .lu-foto img {
+  border-radius: 22px;
+  aspect-ratio: auto;
+  max-height: 560px;
+}
+.pg main .pa-astro .lu-foto figcaption {
+  background: none;
+  padding: 10px 4px 0;
+}
+.pg main .pa-astro .lu-semfoto {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+.pg main .ss-inv .ss-grade > .lu-foto,
+.pg main .ss-inv .ss-grade > .lu-semfoto {
+  order: 2;
+}
+.pg main .pa-crit {
+  list-style: none;
+  counter-reset: c;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg main .pa-crit li {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg main .pa-crit li:nth-child(2) {
+  border-color: rgba(166, 216, 255, .45);
+}
+.pg main .pa-crit strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.pg main .pa-crit span {
+  color: #cfd5e2;
+  line-height: 1.6;
+}
+.pg main .pa-crit b {
+  color: var(--ice);
+  font-weight: 500;
+}
+.pg main .pa-orig p {
+  margin: 10px 0;
+  line-height: 1.6;
+  font-style: italic;
+  color: #cfd5e2;
+}
+.pg main .pa-linha {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  border-left: 1px solid var(--line2);
+  max-width: 760px;
+}
+.pg main .pa-linha li {
+  position: relative;
+  padding: 0 0 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pg main .pa-linha li:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ice);
+}
+.pg main .pa-linha b {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--ice);
+}
+.pg main .pa-linha span {
+  color: #dfe4ee;
+  line-height: 1.6;
+}
+.pg main .pa-sub {
+  font-size: 26px;
+  margin: 30px 0 6px;
+}
+.pg main .pa-regua line {
+  stroke: var(--line2);
+  stroke-width: 1;
+}
+.pg main .pa-regua .pa-sol circle {
+  fill: #ffcf7a;
+  stroke: none;
+}
+@media (max-width: 900px) {
+  .pg main .mt-cartoes,
+  .pg main .pa-crit {
+    grid-template-columns: 1fr;
+  }
+  .pg main .ss-inv .ss-grade > .lu-foto,
+  .pg main .ss-inv .ss-grade > .lu-semfoto {
+    order: 0;
+  }
+  .pg main .lu-par .lu-cartao {
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .pg main .mt-3d,
+  .pg main .mt-rotulos {
+    height: 62vh;
+    min-height: 320px;
+  }
+  .pg main .mt-seguir {
+    position: static;
+    margin: 10px;
+    display: flex;
+  }
+  .pg main .jh-lista {
+    grid-template-columns: 1fr;
+  }
+  .pg main .mt-data output {
+    font-size: 25px;
+  }
+}
+@media (min-width: 1200px) {
+  .pg main .lu-grade.lu-n4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pg main .lu-n4 .ss-ficha {
+    grid-template-columns: 1fr;
+  }
+}
+.pg main .jh-lua[hidden] {
+  display: none;
+}
+.pg main .ob-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+.pg main .ob-fig {
+  margin: 0;
+}
+.pg main .ob-fig-larga {
+  margin-top: 22px;
+}
+.pg main .ob-cena {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(166, 216, 255, .05),
+      transparent 70%),
+    var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.pg main .ob-elipse {
+  fill: none;
+  stroke: rgba(166, 216, 255, .55);
+  stroke-width: .7;
+}
+.pg main .ob-raio {
+  stroke: rgba(255, 143, 112, .6);
+  stroke-width: .5;
+  stroke-dasharray: 1.5 1.5;
+}
+.pg main .ob-sol {
+  fill: #ffd27a;
+  stroke: none;
+}
+.pg main .ob-astro,
+.pg main .cm-nucleo {
+  fill: var(--ice);
+  stroke: #fff;
+  stroke-width: .4;
+}
+.pg main .ob-marca circle {
+  fill: var(--coral);
+}
+.pg main .ob-marca text {
+  fill: var(--mute);
+  font-size: 7.5px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .ob-fatia {
+  fill: rgba(166, 216, 255, .2);
+  stroke: none;
+}
+.pg main .ob-fatia2 {
+  fill: rgba(255, 143, 112, .2);
+}
+.pg main .ob-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pg main .ob-resumo,
+.pg main .oz-agora {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+}
+.pg main .ob-dados {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pg main .ob-leis {
+  counter-reset: none;
+}
+.pg main .ob-rolar {
+  overflow-x: auto;
+  padding: 8px 0 4px;
+}
+.pg main .ob-rolar:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+.pg main .ob-mapa {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  min-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+.pg main .mt-cartoes.ob-c4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .pg main .mt-cartoes.ob-c4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .pg main .mt-cartoes.ob-c4 {
+    grid-template-columns: 1fr;
+  }
+}
+.pg main .ob-o path {
+  fill: none;
+  stroke-width: 1.1;
+}
+.pg main .ob-o text {
+  font-size: 11px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .ob-pl path {
+  stroke: rgba(166, 216, 255, .6);
+}
+.pg main .ob-pl text {
+  fill: var(--ice);
+}
+.pg main .ob-an path {
+  stroke: rgba(238, 240, 245, .55);
+  stroke-dasharray: 5 3;
+}
+.pg main .ob-an text {
+  fill: #dfe4ee;
+}
+.pg main .ob-as path {
+  stroke: var(--coral);
+}
+.pg main .ob-as text {
+  fill: var(--coral);
+}
+.pg main .ob-co path {
+  stroke: #9fe3c4;
+  stroke-dasharray: 2 3;
+}
+.pg main .ob-co text {
+  fill: #9fe3c4;
+}
+.pg main path.ob-o {
+  fill: none;
+  stroke-width: .5;
+}
+.pg main path.ob-pl {
+  stroke: rgba(166, 216, 255, .6);
+}
+.pg main path.ob-an {
+  stroke: rgba(238, 240, 245, .55);
+  stroke-dasharray: 2 1.5;
+}
+.pg main .ob-esc path {
+  stroke: var(--mute);
+  stroke-width: 1.5;
+}
+.pg main .ob-esc text {
+  fill: var(--mute);
+  font-size: 11px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .kp-anel {
+  fill: rgba(166, 216, 255, .07);
+}
+.pg main .kp-anel-t {
+  fill: var(--mute);
+  font-size: 11px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .kp-nep {
+  fill: var(--ice);
+}
+.pg main .kp-plu {
+  fill: #f1e6d6;
+}
+.pg main .k3 {
+  display: block;
+  max-width: none;
+}
+.pg main .k3-g path {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.pg main .k3-g text,
+.pg main .k3-eixo {
+  fill: var(--mute);
+  font-size: 11px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+  text-anchor: middle;
+}
+.pg main .k3-l {
+  stroke: var(--coral);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  fill: none;
+}
+.pg main .k3-p circle {
+  fill: var(--ice);
+}
+.pg main .k3-an circle {
+  fill: #f1e6d6;
+}
+.pg main .k3-p text {
+  fill: #dfe4ee;
+  font-size: 11px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .cm-ref circle {
+  fill: none;
+  stroke: rgba(166, 216, 255, .25);
+  stroke-width: .5;
+  stroke-dasharray: 2 2;
+}
+.pg main .cm-ref text {
+  fill: var(--mute);
+  font-size: 5.5px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .cm-ions {
+  stroke: #8fc6ff;
+  stroke-width: 1.2;
+  fill: none;
+  stroke-linecap: round;
+}
+.pg main .cm-poeira {
+  stroke: #ffe0b0;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linecap: round;
+  opacity: .75;
+}
+.pg main .cp-esc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+.pg main .cp-esc select {
+  max-width: 60vw;
+}
+.pg main .cp-pares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.pg main .cp-pares .ss-chip {
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.pg main .cp-res {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 20px;
+}
+.pg main .cp-cena {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.pg main .cp-cena circle {
+  fill: rgba(166, 216, 255, .18);
+  stroke: var(--ice);
+  stroke-width: 1;
+}
+.pg main .cp-cena .cp-menor circle {
+  fill: rgba(255, 143, 112, .22);
+  stroke: var(--coral);
+}
+.pg main .cp-cena text {
+  fill: #dfe4ee;
+  font-size: 12px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .cp-frase {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+.pg main .cp-lista {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+.pg main .cp-fichas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pg main .cp-fichas h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+.pg main .cp-fichas p {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0;
+  line-height: 1.5;
+}
+.pg main .oz-painel {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.pg main .oz-regua {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.pg main .oz-eixo,
+.pg main .oz-tic {
+  stroke: var(--line2);
+  stroke-width: 1.5;
+}
+.pg main .oz-num {
+  fill: var(--mute);
+  font-size: 10px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .oz-rot {
+  fill: #dfe4ee;
+  font-size: 10.5px;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .oz-ponto {
+  fill: var(--ice);
+}
+.pg main .oz-faixa {
+  fill: rgba(166, 216, 255, .22);
+  stroke: var(--ice);
+  stroke-width: .8;
+}
+.pg main .oz-frente {
+  fill: rgba(255, 210, 122, .16);
+  stroke: none;
+}
+.pg main .oz-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+.pg main .oz-campo {
+  flex: 1 1 320px;
+}
+.pg main .oz-campo input {
+  flex: 1;
+  min-width: 160px;
+  accent-color: #ffd27a;
+}
+.pg main .oz-agora {
+  flex-basis: 100%;
+}
+.pg main .oz-marcos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.pg main .oz-marcos li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.pg main .oz-marcos li.oz-ok {
+  border-color: rgba(255, 210, 122, .55);
+  background: linear-gradient(rgba(255, 210, 122, .06), rgba(255, 210, 122, .06)), var(--card);
+}
+.pg main .oz-ua {
+  color: var(--ice);
+  font-size: 14px;
+}
+.pg main .oz-t {
+  font-size: 13px;
+  color: #ffd27a;
+}
+.pg main .oz-txt {
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.pg main .pg-hipotese {
+  display: inline-block;
+  border: 1px dashed rgba(238, 240, 245, .45);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #dfe4ee;
+}
+@media (max-width: 860px) {
+  .pg main .ob-painel,
+  .pg main .cp-res {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pg main .ob-dados,
+  .pg main .cp-fichas {
+    grid-template-columns: 1fr;
+  }
+  .pg main .oz-rot {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg main .oz-marcos li {
+    transition: none;
+  }
+}
+.pg main .lb-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+.pg main .lb-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg main .lb-duas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.pg main .lb-duas figcaption {
+  grid-column: 1/-1;
+}
+.pg main .lb-cena,
+.pg main .lb-vista,
+.pg main .lb-ceu,
+.pg main .lb-solo,
+.pg main .lb-lib {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(166, 216, 255, .05),
+      transparent 70%),
+    var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.pg main .lb-vista {
+  max-width: 240px;
+  justify-self: center;
+  background: #020306;
+}
+.pg main .lb-ceu {
+  max-width: 360px;
+  margin: 0 auto;
+  background:
+    radial-gradient(
+      circle at center,
+      #0b1a33,
+      #020306 70%);
+}
+.pg main .lb-solo {
+  max-width: 300px;
+}
+.pg main .lb-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pg main .lb-campo input[type=range] {
+  width: 100%;
+}
+.pg main .lb-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg main .lb-atalhos .btn {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.pg main .lb-status {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+}
+.pg main .lb-dados {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pg main .lb-hem {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .lb-hem legend {
+  padding: 0 6px;
+  font-size: 13px;
+}
+.pg main .lb-hem label,
+.pg main .lb-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  min-height: 24px;
+}
+.pg main .lb-hem input,
+.pg main .lb-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ice);
+}
+.pg main .lb-raios path {
+  stroke: rgba(255, 210, 122, .55);
+  stroke-width: 1.2;
+}
+.pg main .lb-raios text,
+.pg main .lb-leg text,
+.pg main .lb-meses text,
+.pg main .lb-faixa text,
+.pg main .lb-graf text,
+.pg main .lb-lib text,
+.pg main .lb-sombra text {
+  fill: var(--mute);
+  font-size: 9px;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .lb-graf text,
+.pg main .lb-faixa text,
+.pg main .lb-sombra text {
+  font-size: 11px;
+}
+.pg main .lb-meses text {
+  text-anchor: middle;
+}
+.pg main .lb-orb {
+  fill: none;
+  stroke: rgba(166, 216, 255, .35);
+  stroke-width: .8;
+  stroke-dasharray: 3 3;
+}
+.pg main .lb-terra {
+  fill: #3b6fb3;
+  stroke: #a6d8ff;
+  stroke-width: .6;
+}
+.pg main .lb-noite {
+  fill: rgba(2, 3, 6, .72);
+}
+.pg main .lb-raio {
+  stroke: rgba(255, 143, 112, .55);
+  stroke-width: .6;
+  stroke-dasharray: 2 2;
+}
+.pg main .lb-lua-esc {
+  fill: #1c2130;
+  stroke: rgba(238, 240, 245, .35);
+  stroke-width: .5;
+}
+.pg main .lb-lua-clara {
+  fill: #dfe2ea;
+}
+.pg main .lb-face {
+  fill: rgba(166, 216, 255, .45);
+}
+.pg main .lb-marca {
+  fill: var(--coral);
+}
+.pg main .lb-disco {
+  fill: #151925;
+}
+.pg main .lb-ilum {
+  fill: #e9ebf1;
+}
+.pg main .lb-sol {
+  fill: #ffd27a;
+}
+.pg main .lb-sol-p {
+  fill: #ffd27a;
+}
+.pg main .lb-lua-ecl {
+  fill: #05060a;
+  stroke: rgba(238, 240, 245, .25);
+  stroke-width: .4;
+}
+.pg main .lb-coroa {
+  fill: rgba(220, 235, 255, .16);
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+.pg main .lb-ceu.lb-total .lb-coroa {
+  opacity: 1;
+}
+.pg main .lb-lua-p {
+  fill: #dfe2ea;
+}
+.pg main .lb-acima {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.4;
+}
+.pg main .lb-abaixo {
+  fill: none;
+  stroke: rgba(166, 216, 255, .4);
+  stroke-width: 1.1;
+  stroke-dasharray: 2 2;
+}
+.pg main .lb-nos {
+  stroke: var(--coral);
+  stroke-width: .7;
+  stroke-dasharray: 3 2;
+}
+.pg main .lb-leg path {
+  stroke-width: 1.4;
+}
+.pg main .lb-leg text {
+  font-size: 7px;
+}
+.pg main .lb-faixa {
+  display: block;
+  min-width: 600px;
+  width: 100%;
+  height: auto;
+}
+.pg main .lb-m {
+  fill: #1c2130;
+  stroke: rgba(238, 240, 245, .4);
+  stroke-width: 1;
+}
+.pg main .lb-m-sol {
+  fill: var(--coral);
+  stroke: #ffd27a;
+  stroke-width: 1.5;
+}
+.pg main .lb-m-lua {
+  fill: #c2412d;
+  stroke: #ff8f70;
+  stroke-width: 1.5;
+}
+.pg main .lb-cursor {
+  stroke: var(--ice);
+  stroke-width: 1.5;
+}
+.pg main .lb-eixo {
+  stroke: var(--coral);
+  stroke-width: 1.6;
+}
+.pg main .lb-polo {
+  fill: var(--coral);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+  font-family:
+    Inter,
+    "Inter Reserva",
+    Arial,
+    sans-serif;
+}
+.pg main .lb-feixe {
+  fill: rgba(255, 210, 122, .35);
+  stroke: rgba(255, 210, 122, .7);
+  stroke-width: .8;
+}
+.pg main .lb-chao {
+  stroke: var(--mute);
+  stroke-width: 1.5;
+}
+.pg main .lb-solo-t {
+  fill: var(--ink) !important;
+  font-size: 9.5px !important;
+  text-anchor: middle;
+}
+.pg main .lb-graf-fig {
+  margin: 22px 0 0;
+}
+.pg main .lb-graf {
+  display: block;
+  min-width: 600px;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+}
+.pg main .lb-grade {
+  stroke: rgba(166, 216, 255, .12);
+  stroke-width: 1;
+}
+.pg main .lb-eixo-g {
+  stroke: rgba(166, 216, 255, .35);
+  stroke-width: 1;
+}
+.pg main .lb-graf-l {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2;
+}
+.pg main .lb-lib-l {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.2;
+  opacity: .8;
+}
+.pg main .lb-graf-p {
+  fill: var(--coral);
+  stroke: #fff;
+  stroke-width: 1;
+}
+.pg main .lb-lib {
+  max-width: 380px;
+}
+.pg main .lb-mapa {
+  font-size: 12px;
+  color: var(--mute);
+}
+.pg main .lb-mapa-faixa {
+  position: relative;
+  display: flex;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.pg main .lb-mapa-faixa > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pg main .lb-mapa-perto {
+  flex: 0 0 50%;
+  background: rgba(166, 216, 255, .2);
+  color: var(--ink);
+}
+.pg main .lb-mapa-longe {
+  flex: 0 0 25%;
+}
+.pg main .lb-mapa-janela {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: 2px solid var(--ice);
+  border-radius: 10px;
+  box-shadow: 0 0 0 999px rgba(2, 3, 6, .35);
+  pointer-events: none;
+}
+.pg main .lb-mapa-esc {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.pg main .lb-exp {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 20px;
+  background: var(--card);
+}
+.pg main .lb-exp h3 {
+  margin: 0 0 8px;
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 22px;
+}
+.pg main .lb-exp ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pg main .lb-exp summary {
+  cursor: pointer;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.pg main .lb-exp summary:focus-visible,
+.pg main .lb-simpl summary:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.pg main .lb-exp details p {
+  margin: 8px 0 4px 18px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.pg main .lb-simpl {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .lb-simpl summary {
+  cursor: pointer;
+}
+.pg main .lb-simpl ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+.pg main .lb-aviso {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--coral);
+  background: rgba(255, 143, 112, .08);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.pg main .lb-cartoes li p {
+  margin: 8px 0 0;
+}
+.pg main .lb-esquema {
+  margin: 16px 0;
+}
+.pg main .lb-sombra {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.pg main .lb-penumbra {
+  fill: rgba(60, 70, 95, .35);
+}
+.pg main .lb-umbra {
+  fill: rgba(2, 3, 6, .85);
+}
+.pg main .lb-fantasma {
+  opacity: .35;
+}
+.pg main .lb-seta {
+  stroke: var(--mute);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+.pg main .lb-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .pg main .lb-painel,
+  .pg main .lb-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pg main .lb-duas {
+    grid-template-columns: 1fr;
+  }
+  .pg main .lb-dados {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg main .lb-coroa {
+    transition: none;
+  }
+}
+.pg main .lb .mt-tabela table {
+  min-width: 0;
+}
+.pg main .lb .mt-tabela td {
+  text-align: left;
+}
+.pg main .lb .mt-tabela th {
+  text-align: left;
+}
+.pg main .lb-lan {
+  max-width: 560px;
+  margin: 0 auto;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(166, 216, 255, .06),
+      transparent 70%),
+    var(--bg2);
+}
+.pg main .lb-planeta {
+  fill: #2f5e9e;
+  stroke: var(--ice);
+  stroke-width: .8;
+}
+.pg main .lb-traj {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pg main .lb-traj-antes {
+  fill: none;
+  stroke: rgba(166, 216, 255, .45);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+.pg main .lb-lancador {
+  fill: var(--ice);
+}
+.pg main .lb-proj {
+  fill: #fff;
+  stroke: var(--coral);
+  stroke-width: 1.2;
+}
+body.pg[data-lv=c] main .lb-nc {
+  display: none;
+}
+.pg main .lb-estrela {
+  max-width: 260px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .lb-est {
+  transition: r .35s var(--ease);
+}
+.pg main .lb-est-v {
+  fill: #ff7a52;
+}
+.pg main .lb-est-a {
+  fill: #ffd27a;
+}
+.pg main .lb-est-b {
+  fill: #f4f6ff;
+}
+.pg main .lb-est-z {
+  fill: #9fc8ff;
+}
+.pg main .lb-sol-ref {
+  fill: #ffd27a;
+}
+.pg main .lb-est-t,
+.pg main .lb-regua text {
+  fill: var(--mute);
+  font-size: 11px;
+}
+.pg main .lb-regua-faixa {
+  fill: rgba(166, 216, 255, .08);
+  stroke: var(--line2);
+}
+.pg main .lb-marca-u {
+  stroke: var(--coral);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+.pg main .lb-regua .lb-marca-u-t {
+  fill: var(--coral);
+}
+.pg main .lb-etapas {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: .8rem;
+}
+.pg main .lb-etapa {
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  padding: .9rem 1rem;
+  background: var(--card);
+  transition: opacity .3s;
+}
+.pg main .lb-etapa strong {
+  display: block;
+  margin-bottom: .3rem;
+  color: var(--ice);
+}
+.pg main .lb-etapa p {
+  margin: .2rem 0;
+  font-size: .92rem;
+}
+.pg main .lb-etapa.lb-fora {
+  border-style: dashed;
+  background: transparent;
+}
+.pg main .lb-etapa.lb-fora img {
+  opacity: .35;
+}
+.pg main .lb-etapa.lb-fora strong,
+.pg main .lb-etapa.lb-fora p {
+  color: var(--mute);
+}
+.pg main .lb-etapa:not(.lb-fora) {
+  border-color: rgba(166, 216, 255, .45);
+}
+.pg main .lb-etapa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 10px;
+  margin-bottom: .6rem;
+}
+.pg main .lb-etapa .cred {
+  display: block;
+  margin-top: .4rem;
+  font-size: .72rem;
+  color: var(--mute);
+}
+.pg main .lb-fx {
+  stroke: var(--bg);
+  stroke-width: 1;
+}
+.pg main .lb-fx-gama {
+  fill: #5b3f8f;
+}
+.pg main .lb-fx-x {
+  fill: #4b56a8;
+}
+.pg main .lb-fx-uv {
+  fill: #5d7bd1;
+}
+.pg main .lb-fx-visivel {
+  fill: #a6d8ff;
+}
+.pg main .lb-fx-iv {
+  fill: #b8574a;
+}
+.pg main .lb-fx-micro {
+  fill: #8a5a3c;
+}
+.pg main .lb-fx-radio {
+  fill: #5f5446;
+}
+.pg main .lb-fx-t,
+.pg main .lb-tel-t {
+  fill: var(--mute);
+  font-size: 10.5px;
+}
+.pg main .lb-tel-f {
+  stroke: var(--ice);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pg main .lb-tel-p {
+  fill: var(--ice);
+}
+.pg main .lb-esp-cursor {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.pg main .lb-pilar {
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.pg main .lb-pilar img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #000;
+}
+.pg main .lb-pilar figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.pg main .lb-pilar figcaption strong {
+  font-family: var(--serif,inherit);
+  font-size: 1.4rem;
+  color: var(--ice);
+}
+.pg main .lb-pil-fil {
+  color: var(--mute);
+  font-size: .9rem;
+}
+.pg main .lb-atalhos [aria-pressed=true] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pg main .lb-painel-1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 44rem;
+}
+@media (max-width: 760px) {
+  .pg main .lb-pilar {
+    grid-template-columns: 1fr;
+  }
+}
+.pg main .lb-ani-ctl {
+  max-width: 44rem;
+  margin: 1rem 0;
+}
+.pg main .lb-ani-ctl input[type=date] {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  padding: .5rem .7rem;
+  font: inherit;
+  color-scheme: dark;
+}
+.pg main .lb-privado {
+  font-size: .88rem;
+  color: var(--mute);
+  margin: .5rem 0 0;
+}
+.pg main .lb .mt-tabela .lb-ani {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 560px) {
+  .pg main .lb-ani td:last-child,
+  .pg main .lb-ani th:last-child {
+    display: none;
+  }
+  .pg main .lb-ani td,
+  .pg main .lb-ani th {
+    padding-left: .35rem;
+    padding-right: .35rem;
+    font-size: .88rem;
+  }
+}
+.pg main .lb-barra {
+  display: inline-block;
+  width: 5rem;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line2);
+  overflow: hidden;
+  vertical-align: middle;
+}
+.pg main .lb-barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ice);
+}
+.pg main .lb-lua-ani {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+.pg main .lb-lua-ani svg {
+  width: 120px;
+  height: 120px;
+  flex: none;
+}
+.pg main .lb-lua-esc {
+  fill: #1a1d26;
+  stroke: var(--line2);
+}
+.pg main .lb-lua-luz {
+  fill: #e9e6dc;
+}
+.pg main .lb-tra {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  margin: 0 auto;
+  background: var(--bg2);
+  border-radius: 14px;
+}
+.pg main .lb-tra-estrela {
+  fill: #ffd27a;
+}
+.pg main .lb-tra-planeta {
+  fill: #0b0d14;
+  stroke: #3a4156;
+  stroke-width: .6;
+}
+.pg main .lb-curva {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  margin: .6rem auto 0;
+}
+.pg main .lb-curva text {
+  fill: var(--mute);
+  font-size: 10px;
+}
+.pg main .lb-curva-l {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.6;
+}
+.pg main .lb-zh {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+  background: var(--bg2);
+  border-radius: 14px;
+}
+.pg main .lb-zh-fora {
+  fill: rgba(120, 160, 220, .08);
+}
+.pg main .lb-zh-zona {
+  fill: none;
+  stroke: rgba(120, 210, 140, .75);
+}
+.pg main .lb-zh-dentro {
+  fill: rgba(255, 143, 112, .14);
+}
+.pg main .lb-zh-grade {
+  fill: none;
+  stroke: rgba(255, 255, 255, .12);
+}
+.pg main .lb-zh-t {
+  fill: var(--ink);
+  font-size: 8.5px;
+  paint-order: stroke;
+  stroke: #05060a;
+  stroke-width: 3px;
+}
+.pg main .lb-zh-orb {
+  fill: none;
+  stroke: rgba(255, 255, 255, .35);
+  stroke-dasharray: 3 3;
+}
+.pg main .lb-zh-estrela {
+  fill: #ffd27a;
+}
+.pg main .lb-zh-planeta {
+  fill: #fff;
+  stroke: #0b0d14;
+}
+.pg main .lb-zh-s-zona {
+  fill: #9be3a8;
+}
+.pg main .lb-zh-s-quente {
+  fill: var(--coral);
+}
+.pg main .lb-zh-s-frio {
+  fill: var(--ice);
+}
+.pg main .ce-cupula {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .ce-ceu {
+  fill: #070a14;
+  stroke: rgba(255, 255, 255, .35);
+  transition: fill .4s var(--ease);
+}
+.pg main .ce-ceu.ce-dia {
+  fill: #1d3f66;
+}
+.pg main .ce-ceu.ce-crep {
+  fill: #141c38;
+}
+.pg main .ce-grade {
+  fill: none;
+  stroke: rgba(255, 255, 255, .14);
+}
+.pg main .ce-card {
+  fill: var(--ice);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pg main .ce-astro text {
+  fill: var(--ink);
+  font-size: 9px;
+  paint-order: stroke;
+  stroke: #05060a;
+  stroke-width: 3px;
+}
+.pg main .ce-astro circle {
+  fill: #d9dde8;
+}
+.pg main .ce-sol circle {
+  fill: #ffd27a;
+}
+.pg main .ce-lua circle {
+  fill: #f1f1ea;
+}
+.pg main .ce-marte circle {
+  fill: var(--coral);
+}
+.pg main .ce-jupiter circle,
+.pg main .ce-saturno circle {
+  fill: #f0d9a8;
+}
+.pg main .ce-tab {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.pg main .ce-tab th,
+.pg main .ce-tab td {
+  padding: .5rem .6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.pg main .ce-tab thead th {
+  color: var(--mute);
+  font-weight: 500;
+}
+.pg main .ce-lista {
+  margin: 14px 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
+.pg main .ce-lista li {
+  margin: .3rem 0;
+}
+.pg main .ce-cal-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+  margin: 18px 0 10px;
+}
+.pg main .ce-grade-mes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+.pg main .ce-sem {
+  color: var(--mute);
+  font-size: 12.5px;
+  text-align: center;
+  padding: 4px 0;
+}
+.pg main .ce-dia {
+  min-height: 58px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pg main .ce-dia b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--mute);
+}
+.pg main .ce-vazio {
+  background: none;
+  border-color: transparent;
+}
+.pg main .ce-hoje {
+  border-color: var(--ice);
+}
+.pg main .ce-hoje b {
+  color: var(--ice);
+}
+.pg main .ce-m {
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+}
+.pg main .ce-m.ce-estacao {
+  color: var(--ice);
+}
+.pg main .ce-m.ce-eclipse-sol,
+.pg main .ce-m.ce-eclipse-lua {
+  color: var(--coral);
+}
+.pg main .ce-eventos time {
+  color: var(--ice);
+}
+@media (max-width: 560px) {
+  .pg main .ce-dia {
+    min-height: 46px;
+    padding: 3px;
+  }
+  .pg main .ce-m {
+    font-size: 16px;
+  }
+  .pg main .ce-tab {
+    font-size: 14px;
+  }
+  .pg main .ce-tab th,
+  .pg main .ce-tab td {
+    padding: .45rem .3rem;
+  }
+}
+.pg main .ce-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+.pg main .ce-campo {
+  width: 100%;
+  max-width: 380px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .ce-campo-f {
+  fill: #070a14;
+  stroke: var(--line2);
+}
+.pg main .ce-lua-escala {
+  fill: none;
+  stroke: rgba(241, 241, 234, .55);
+  stroke-dasharray: 3 3;
+}
+.pg main .ce-campo-t {
+  fill: var(--mute);
+  font-size: 9px;
+}
+.pg main .ce-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--ink);
+  min-height: 40px;
+}
+.pg main .ce-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ice);
+}
+.pg main .ce-escolha {
+  list-style: none;
+  padding: 0;
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+}
+.pg main .ce-escolha li {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.pg main .ce-item {
+  background: none;
+  border: 0;
+  color: var(--ice);
+  font: inherit;
+  text-align: left;
+  padding: 4px 0;
+  cursor: pointer;
+  min-height: 28px;
+}
+.pg main .ce-item[aria-pressed=true] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pg main .ce-item:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.pg main .ce-info {
+  display: block;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .ce-m.ce-oposicao,
+.pg main .ce-m.ce-encontro {
+  color: #f0d9a8;
+}
+.pg main .me-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.pg main .me-tab th,
+.pg main .me-tab td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.pg main .me-tab thead th {
+  color: var(--mute);
+  font-weight: 500;
+  font-size: 13px;
+}
+.pg main .me-tab td.me-zhr {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pg main .me-tab td.me-ori {
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .me-graf {
+  width: 100%;
+  max-width: 760px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .me-f {
+  fill: #070a14;
+  stroke: var(--line2);
+}
+.pg main .me-esc {
+  fill: rgba(166, 216, 255, .07);
+}
+.pg main .me-g {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.pg main .me-hor {
+  stroke: rgba(255, 143, 112, .6);
+  stroke-width: 1.2;
+}
+.pg main .me-t {
+  fill: var(--mute);
+  font-size: 12px;
+}
+.pg main .me-rad {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2.4;
+}
+.pg main .me-lua {
+  fill: none;
+  stroke: rgba(241, 241, 234, .6);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.pg main .me-pico {
+  fill: var(--coral);
+}
+.pg main .me-l-rad {
+  color: var(--ice);
+}
+.pg main .me-l-esc {
+  color: #7f9bb8;
+}
+.pg main .lb .mt-tabela .me-tab {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 560px) {
+  .pg main .me-tab .me-ori,
+  .pg main .me-tab .me-per,
+  .pg main .me-tab thead th:nth-child(2),
+  .pg main .me-tab thead th:last-child {
+    display: none;
+  }
+  .pg main .me-tab {
+    font-size: 14px;
+  }
+  .pg main .me-tab th,
+  .pg main .me-tab td {
+    padding: 7px 5px;
+  }
+}
+@media (max-width: 560px) {
+  .pg main .lb .mt-tabela .me-tab {
+    font-size: 13px;
+  }
+  .pg main .lb .mt-tabela .me-tab th,
+  .pg main .lb .mt-tabela .me-tab td {
+    padding: 6px 4px;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+.pg main .up-escala {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 14px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.pg main .up-escala legend {
+  color: var(--mute);
+  font-size: 13px;
+  padding: 0 6px;
+}
+.pg main .up-escala label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.pg main .up-escala input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ice);
+}
+.pg main .up-regua,
+.pg main .up-curva {
+  width: 100%;
+  max-width: 820px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .up-f {
+  fill: #070a14;
+  stroke: var(--line2);
+}
+.pg main .up-eixo {
+  stroke: var(--line2);
+  stroke-width: 2;
+}
+.pg main .up-tick {
+  stroke: var(--mute);
+}
+.pg main .up-t {
+  fill: var(--mute);
+  font-size: 12px;
+}
+.pg main .up-p circle {
+  fill: var(--ice);
+  opacity: .75;
+}
+.pg main .up-p text {
+  fill: var(--ink);
+  font-size: 12px;
+}
+.pg main .up-p-sel circle {
+  fill: var(--coral);
+  opacity: 1;
+}
+.pg main .up-p-sel text {
+  fill: var(--coral);
+  font-weight: 600;
+}
+.pg main .up-marcos {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.pg main .up-marco {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--card);
+}
+.pg main .up-marco p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.pg main .up-quando {
+  display: block;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .up-cls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pg main .up-c {
+  font-size: 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 2px 9px;
+  color: var(--mute);
+}
+.pg main .up-c-em_investigacao {
+  color: var(--coral);
+  border-color: rgba(255, 143, 112, .5);
+}
+.pg main .up-c-estimativa {
+  color: #f0d9a8;
+  border-color: rgba(240, 217, 168, .4);
+}
+.pg main .up-ano {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0 18px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.pg main .up-ano span {
+  padding: 10px 0;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.pg main .up-ano span:last-of-type {
+  border-right: 0;
+}
+.pg main .up-ano-m {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--coral);
+}
+.pg main .up-barra {
+  display: flex;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0 8px;
+  border: 1px solid var(--line2);
+}
+.pg main .up-b-normal {
+  background: #f0d9a8;
+}
+.pg main .up-b-escura {
+  background: #5b6b8c;
+}
+.pg main .up-b-energia {
+  background: #22304d;
+}
+.pg main .up-legenda {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .up-l-normal {
+  color: #f0d9a8;
+}
+.pg main .up-l-escura {
+  color: #9fb0d0;
+}
+.pg main .up-l-energia {
+  color: #7f9bb8;
+}
+.pg main .up-tab td {
+  text-align: right;
+}
+.pg main .lb .mt-tabela .up-tab {
+  min-width: 0;
+  width: 100%;
+}
+.pg main .up-halo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pg main .up-halo input {
+  flex: 1;
+  min-width: 180px;
+  accent-color: var(--ice);
+}
+.pg main .up-g {
+  stroke: var(--line);
+}
+.pg main .up-c-vis {
+  fill: none;
+  stroke: #f0d9a8;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.pg main .up-c-halo {
+  fill: none;
+  stroke: #7f9bb8;
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+.pg main .up-c-tot {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2.6;
+}
+.pg main .up-l-tot {
+  color: var(--ice);
+}
+.pg main .up-l-vis {
+  color: #f0d9a8;
+}
+.pg main .up-l-halo {
+  color: #7f9bb8;
+}
+.pg main .up-nome {
+  fill: var(--coral);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pg main .up-p text {
+  font-size: 11px;
+  fill: var(--mute);
+}
+.pg main .up-n {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  font-size: 12px;
+  color: var(--mute);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+@media (max-width: 560px) {
+  .pg main .up-regua .up-t,
+  .pg main .up-regua .up-p text {
+    font-size: 19px;
+  }
+  .pg main .up-regua .up-nome {
+    font-size: 24px;
+  }
+  .pg main .up-curva .up-t {
+    font-size: 24px;
+  }
+}
+.pg main .exo-total {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.pg main .exo-total strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ice);
+}
+.pg main .exo-total small {
+  color: var(--mute);
+}
+.pg main .exo-lista {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 6px;
+}
+.pg main .exo-b {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(120px, 15em) 1fr 4.5em;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  min-height: 32px;
+}
+.pg main .exo-b:hover,
+.pg main .exo-b[aria-pressed=true] {
+  background: var(--card);
+}
+.pg main .exo-b:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.pg main .exo-nome {
+  font-size: 14px;
+}
+.pg main .exo-barra {
+  height: 12px;
+  background: rgba(255, 255, 255, .05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pg main .exo-barra i {
+  display: block;
+  height: 100%;
+  background: var(--ice);
+  border-radius: 6px;
+  transition: width .4s var(--ease);
+}
+.pg main .exo-b[aria-pressed=true] .exo-barra i {
+  background: var(--coral);
+}
+.pg main .exo-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .exo-desc {
+  margin: 4px 10px 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .exo-atalhos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pg main .exo-atalhos button {
+  cursor: pointer;
+  font: inherit;
+}
+.pg main .exo-ack {
+  font-size: 13px;
+  color: var(--mute);
+}
+@media (max-width: 560px) {
+  .pg main .exo-b {
+    grid-template-columns: 1fr 3.8em;
+    grid-template-areas: "n c" "b b";
+  }
+  .pg main .exo-nome {
+    grid-area: n;
+  }
+  .pg main .exo-n {
+    grid-area: c;
+  }
+  .pg main .exo-barra {
+    grid-area: b;
+  }
+  .pg main .exo-total strong {
+    font-size: 48px;
+  }
+  .pg main #exoCurva .up-t {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg main .exo-barra i {
+    transition: none;
+  }
+}
+.pg main .ms-d-orbita {
+  --cor:#a6d8ff;
+}
+.pg main .ms-d-lua {
+  --cor:#cfd4de;
+}
+.pg main .ms-d-sol {
+  --cor:#ffe066;
+}
+.pg main .ms-d-venus {
+  --cor:#f5c89a;
+}
+.pg main .ms-d-marte {
+  --cor:#ff7a5c;
+}
+.pg main .ms-d-jupiter {
+  --cor:#c9a2ff;
+}
+.pg main .ms-d-saturno {
+  --cor:#f0d9a8;
+}
+.pg main .ms-d-pequenos {
+  --cor:#8fe3b0;
+}
+.pg main .ms-d-alem {
+  --cor:#7fb2ff;
+}
+.pg main .ms-d-universo {
+  --cor:#ff9ad5;
+}
+.pg main .ms-ctl {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.pg main .ms-ctl select {
+  min-height: 36px;
+}
+.pg main .ms-chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.pg main .ms-chk input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ice);
+}
+.pg main .ms-linha,
+.pg main .ms-dec,
+.pg main .ms-raios {
+  width: 100%;
+  max-width: 820px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .ms-orb {
+  width: 100%;
+  max-width: 360px;
+  display: block;
+  margin: 0 auto;
+}
+.pg main .ms-p circle {
+  fill: var(--cor);
+  opacity: .85;
+  cursor: pointer;
+  stroke: #05060a;
+  stroke-width: 1.5;
+}
+.pg main .ms-p-sel circle {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pg main .ms-leg {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--mute);
+}
+.pg main .ms-leg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor);
+  margin-right: 6px;
+  vertical-align: 0;
+}
+.pg main .ms-lista {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  gap: 6px;
+}
+.pg main .ms-m {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cor);
+  border-radius: 12px;
+  background: var(--card);
+}
+.pg main .ms-b {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  min-height: 40px;
+  border-radius: 12px;
+}
+.pg main .ms-b:hover {
+  background: rgba(255, 255, 255, .03);
+}
+.pg main .ms-b:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.pg main .ms-ano {
+  font-variant-numeric: tabular-nums;
+  color: var(--cor);
+  font-weight: 600;
+  min-width: 3em;
+}
+.pg main .ms-nome {
+  font-size: 15px;
+}
+.pg main .ms-trip {
+  font-size: 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: var(--mute);
+}
+.pg main .ms-det {
+  padding: 0 14px 12px;
+  font-size: 15px;
+}
+.pg main .ms-det p {
+  margin: 6px 0 0;
+}
+.pg main .ms-quando,
+.pg main .ms-fonte {
+  color: var(--mute);
+  font-size: 13px;
+}
+.pg main .ms-aberto {
+  border-color: var(--line2);
+}
+.pg main .ms-bar {
+  fill: var(--cor);
+}
+.pg main .ms-n {
+  fill: var(--ink);
+}
+.pg main .ms-faixa {
+  position: relative;
+  height: 34px;
+  margin: 18px 2.6em 8px;
+  border-bottom: 2px solid var(--line2);
+}
+.pg main .ms-faixa i {
+  position: absolute;
+  bottom: -11px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--ice);
+  color: var(--ice);
+  font-size: 11px;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+}
+.pg main .ms-faixa-a,
+.pg main .ms-faixa-b {
+  position: absolute;
+  bottom: -26px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.pg main .ms-faixa-a {
+  left: -2.4em;
+}
+.pg main .ms-faixa-b {
+  right: -2.4em;
+}
+.pg main .ms-ev {
+  padding-left: 1.6em;
+  margin: 30px 0 10px;
+  display: grid;
+  gap: 6px;
+}
+.pg main .ms-ev summary {
+  cursor: pointer;
+  min-height: 32px;
+  padding: 4px 0;
+}
+.pg main .ms-ev-d {
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .ms-ev p {
+  margin: 4px 0 10px;
+}
+.pg main .ms-espelho {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.pg main .ms-raio {
+  stroke: #f0d9a8;
+  stroke-width: 1.3;
+  opacity: .8;
+}
+.pg main .ms-borda {
+  stroke: var(--coral);
+  opacity: 1;
+}
+.pg main .ms-plano {
+  stroke: var(--ice);
+  stroke-dasharray: 4 4;
+}
+.pg main .ms-terra {
+  fill: #17325a;
+  stroke: var(--ice);
+  stroke-width: 1;
+}
+.pg main .ms-orb-c {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.5;
+}
+.pg main .ms-hst {
+  fill: var(--coral);
+}
+.pg main .ms-ir a {
+  color: var(--ice);
+}
+@media (max-width: 560px) {
+  .pg main .ms-linha .up-t,
+  .pg main .ms-dec .up-t,
+  .pg main .ms-raios .up-t,
+  .pg main #casCurva .up-t {
+    font-size: 24px;
+  }
+  .pg main .ms-linha .up-nome {
+    font-size: 24px;
+  }
 }
