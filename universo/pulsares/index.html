@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsares e estrelas de nêutrons: o farol e o som · Celestia</title>
+<meta name="description" content="Gire o farol de um pulsar, ouça o ritmo real de quatro deles e descubra de que tamanho a Terra ficaria se fosse tão densa.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Pulsares e estrelas de nêutrons: o farol e o som · Celestia">
+<meta property="og:description" content="Gire o farol de um pulsar, ouça o ritmo real de quatro deles e descubra de que tamanho a Terra ficaria se fosse tão densa.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Pulsares e estrelas de nêutrons","description":"Gire o farol de um pulsar, ouça o ritmo real de quatro deles e descubra de que tamanho a Terra ficaria se fosse tão densa.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Universo"},{"@type":"ListItem","position":3,"name":"Pulsares e estrelas de nêutrons"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=bf14a90fb3">
+</head>
+<body class="pg pg-pulsares" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="pulsares" data-crianca="c359a77d44">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li><a href="../../universo/constelacoes/">Constelações em 3D</a></li><li><a href="../../universo/pulsares/">Pulsares e estrelas de nêutrons</a></li><li><a href="../../universo/aglomerados/">Aglomerados estelares</a></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li><a href="../../universo/nebulosas/">Nebulosas</a></li><li><a href="../../universo/galaxias/">Galáxias</a></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li><a href="../../ceu/planetario/">Planetário virtual</a></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/james-webb/">James Webb</a></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li><a href="../../missoes/voyager/">Voyager</a></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li><a href="../../laboratorio/diagrama-hr/">Diagrama H-R</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_crab.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-universo">Universo</a></li><li aria-current="page">Pulsares e estrelas de nêutrons</li></ol></nav>
+ <span class="kick">Universo · Estrelas</span>
+  <h1>Pulsares e estrelas <em>de nêutrons</em></h1>
+  <p class="lead">Uma estrela do tamanho de uma cidade, mais pesada que o Sol, girando centenas de vezes por segundo. Veja o farol e ouça o ritmo.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#farol">O farol</a></li><li><a class="ss-chip" href="#ritmo">Ouça o ritmo</a></li><li><a class="ss-chip" href="#denso">Matéria espremida</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb up" id="farol" aria-labelledby="t-farol">
+ <h2 id="t-farol">Um farol <em>no espaço</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">modelo em câmera lenta, fora de escala</span></p>
+ <p class="b">Quando uma estrela de muita massa fica sem combustível, o centro dela desaba. Pode sobrar uma estrela de nêutrons: a massa de um sol espremida numa bola de uns 20 km, do tamanho de uma cidade.</p><p class="a">O colapso para quando os nêutrons resistem à compressão, se o núcleo tiver de 1 a 3 massas solares, aproximadamente; acima disso, segue até virar buraco negro. São os objetos mais densos que se conhecem fora dos buracos negros.</p>
+ <p class="b">Muitas estrelas de nêutrons lançam dois feixes de luz e rádio pelos polos magnéticos. Como elas giram, os feixes varrem o espaço, igual a um farol. Se um deles passa pela Terra, vemos um pulso por volta: é um pulsar.</p><p class="a">O eixo magnético é inclinado em relação ao de rotação. O pulso só aparece se o ângulo entre o feixe e a nossa direção ficar, em algum momento, menor que a meia largura do feixe. Por isso existem pulsares que nunca veremos daqui.</p>
+ <figure class="lb-fig up-farol">
+  <svg viewBox="0 0 640 400" role="img" aria-labelledby="puT puDesc"><title id="puT">Estrela de nêutrons com dois feixes, o eixo de rotação e a Terra</title><desc id="puDesc">—</desc>
+   <defs><radialGradient id="puG" gradientUnits="userSpaceOnUse" cx="300" cy="200" r="195"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#a6d8ff" stop-opacity="0"/></radialGradient></defs>
+   <rect class="up-f" width="640" height="400" rx="14"/>
+   <line class="up-eixo-r" x1="300" x2="300" y1="20" y2="380"/><text class="up-t" x="308" y="32">eixo de rotação</text>
+   <path id="puF1" d="" fill="url(#puG)"/><path id="puF2" d="" fill="url(#puG)"/>
+   <circle cx="300" cy="200" r="13" fill="#f3f8ff"/>
+   <circle id="puHalo" r="20" fill="#ffd27a" opacity="0"/><circle id="puTerra" r="7" fill="#6fb7ff"/><text class="up-t" id="puTerraT">Terra</text>
+  </svg>
+  <svg class="up-curva" viewBox="0 0 640 130" role="img" aria-label="Brilho visto da Terra durante uma volta; o ponto marca o instante do desenho acima"><rect class="up-f" width="640" height="130" rx="14"/><path class="up-c-tot" id="puOnda" d=""/><circle id="puPino" r="6" fill="#ff8f70"/><text class="up-t" x="40" y="122">uma volta: o brilho que chega aqui</text></svg>
+ </figure>
+ <p class="lb-status" id="puRes" role="status">—</p>
+ <div class="es-ctl">
+  <label class="mt-campo lb-campo up-halo">Inclinação do feixe <input type="range" id="puAlfa" min="0" max="90" step="1" value="50"><output id="puAlfaV" for="puAlfa">—</output></label>
+  <label class="mt-campo lb-campo up-halo">Posição da Terra <input type="range" id="puZeta" min="10" max="90" step="1" value="55"><output id="puZetaV" for="puZeta">—</output></label>
+  <label class="mt-campo lb-campo up-halo">Momento da volta <input type="range" id="puFase" min="0" max="360" step="0.1" value="40"><output id="puFaseV" for="puFase">—</output></label>
+ </div>
+ <div class="lb-botoes"><button class="btn pri" type="button" id="puGirar" aria-pressed="false">Girar</button><button class="btn" type="button" data-alfa="50" data-zeta="55">Um pulso</button><button class="btn" type="button" data-alfa="85" data-zeta="88">Dois pulsos</button><button class="btn" type="button" data-alfa="20" data-zeta="80">Nenhum</button></div>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Deixe o feixe passar longe da Terra. O pulsar parou de existir?</summary><p>Não: ele continua girando e brilhando, só que para outro lado. Daqui, ele fica escondido.</p></details></li><li><details><summary>Quando dá para ver dois pulsos por volta?</summary><p>Quando o eixo magnético fica quase deitado (perto de 90°) e a Terra está perto do plano do equador da estrela: os dois feixes passam por nós.</p></details></li></ul></div>
+</section>
+<section class="wrap pg-sec lb up" id="ritmo" aria-labelledby="t-ritmo">
+ <h2 id="t-ritmo">Ouça <em>o ritmo</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">períodos medidos, do catálogo do ATNF</span><span class="nv-s sim">som criado a partir do período</span></p>
+ <p class="b">O primeiro pulsar foi achado em 1967 por Jocelyn Bell, então estudante de doutorado: um sinal que se repetia a cada 1,3 segundo, tão certinho que pareceu defeito do telescópio. Compare o ritmo dele com o dos mais rápidos.</p><p class="a">Aqui o som é uma tradução: um estalo por volta, no período real medido. Abaixo de umas 20 voltas por segundo ouvimos batidas; acima, o ouvido junta os estalos num tom. A 716 voltas por segundo, o pulsar canta uma nota.</p>
+ <div class="lb-atalhos up-puls" role="group" aria-label="Pulsar"><button class="btn" type="button" data-periodo="1.3373021601895" data-nome="O primeiro pulsar" data-catalogo="PSR B1919+21" aria-pressed="true">O primeiro pulsar</button><button class="btn" type="button" data-periodo="0.089328385024" data-nome="Pulsar da Vela" data-catalogo="PSR B0833-45" aria-pressed="false">Pulsar da Vela</button><button class="btn" type="button" data-periodo="0.0333924123" data-nome="Pulsar do Caranguejo" data-catalogo="PSR B0531+21" aria-pressed="false">Pulsar do Caranguejo</button><button class="btn" type="button" data-periodo="0.00139595482" data-nome="O mais rápido conhecido em 2006" data-catalogo="PSR J1748-2446ad" aria-pressed="false">O mais rápido conhecido em 2006</button></div>
+ <figure class="lb-fig"><svg class="up-curva" viewBox="0 0 640 110" role="img" aria-labelledby="puSegT puSegD"><title id="puSegT">As voltas dadas em um segundo: um traço por volta</title><desc id="puSegD">—</desc><rect class="up-f" width="640" height="110" rx="14"/><path id="puSeg" class="up-seg" d=""/><text class="up-t" x="20" y="101">0</text><text class="up-t" x="620" y="101" text-anchor="end">1 segundo</text></svg></figure>
+ <p class="lb-status" id="puRitmo" role="status">—</p>
+ <div class="lb-botoes"><button class="btn pri" type="button" id="puOuvir" aria-pressed="false">Ouvir 4 segundos</button></div>
+ <p class="lb-aviso" id="puSemSom" hidden role="alert">Este navegador não consegue criar o som. O gráfico acima mostra o mesmo ritmo.</p>
+ <ul class="up-lista"><li><strong>O primeiro pulsar</strong> (PSR B1919+21): Achado em 1967 por Jocelyn Bell. Uma volta a cada 1,3 segundo.</li><li><strong>Pulsar da Vela</strong> (PSR B0833-45): Dá mais de 11 voltas por segundo, a cerca de 1.000 anos-luz.</li><li><strong>Pulsar do Caranguejo</strong> (PSR B0531+21): Fica no centro da Nebulosa do Caranguejo e dá cerca de 30 voltas por segundo.</li><li><strong>O mais rápido conhecido em 2006</strong> (PSR J1748-2446ad): Dá 716 voltas por segundo. Fica no aglomerado globular Terzan 5.</li></ul>
+</section>
+<section class="wrap pg-sec lb up" id="denso" aria-labelledby="t-denso">
+ <h2 id="t-denso">Matéria <em>espremida</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">conta com a densidade média</span></p>
+ <p class="b">Um cubinho de açúcar feito de estrela de nêutrons pesaria na Terra cerca de 1 trilhão de quilos, tanto quanto uma montanha. E se um astro conhecido fosse espremido desse jeito?</p><p class="a">A conta usa uma densidade média: 1 massa solar numa esfera de 20 km de diâmetro, ou 4,7 × 10¹⁷ kg/m³. Dá cerca de 0,5 trilhão de quilos por centímetro cúbico, a mesma ordem de grandeza que a NASA arredonda para 1 trilhão. O interior real é mais denso no centro.</p>
+ <div class="lb-atalhos" role="group" aria-label="Espremer"><button class="btn" type="button" data-nome="Terra" data-massa="5.97217e+24" data-diametro="12742" aria-pressed="true">Terra</button><button class="btn" type="button" data-nome="Lua" data-massa="7.346e+22" data-diametro="3475" aria-pressed="false">Lua</button><button class="btn" type="button" data-nome="Júpiter" data-massa="1.898125e+27" data-diametro="139822" aria-pressed="false">Júpiter</button></div>
+ <p class="lb-status" id="puEspremido" role="status">—</p>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>O farol é um desenho: feixes retos, iguais e opostos, com 12° de meia largura; os reais têm formas complicadas. O tamanho da estrela, dos feixes e a posição da Terra estão fora de escala.</li><li>A volta na tela dura 4 segundos, para nada piscar rápido; os ritmos reais estão no gráfico de um segundo e no som.</li><li>O som não é uma gravação: é um estalo por volta, feito no seu aparelho com o período medido.</li><li>Velocidade do equador: 2π × 10 km ÷ período, para todos; o raio verdadeiro de cada um é incerto.</li><li>Densidade: 1 massa solar numa esfera de 20 km de diâmetro, igual por dentro. Nenhum planeta vira estrela de nêutrons: é só uma comparação de tamanho.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (8)</summary><ul><li><a href="https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" target="_blank" rel="noopener">Neutron Stars<span class="sr"> (abre em nova aba)</span></a> · NASA Imagine the Universe, consultada em 19/12/2026</li><li><a href="https://imagine.gsfc.nasa.gov/science/objects/neutron_stars2.html" target="_blank" rel="noopener">Neutron Stars, Pulsars, and Magnetars: advanced<span class="sr"> (abre em nova aba)</span></a> · NASA (Imagine the Universe), consultada em 26/12/2026</li><li><a href="https://www.atnf.csiro.au/research/pulsar/psrcat/" target="_blank" rel="noopener">ATNF Pulsar Catalogue (v2.7.0)<span class="sr"> (abre em nova aba)</span></a> · CSIRO / Australia Telescope National Facility, consultada em 26/12/2026</li><li><a href="https://arxiv.org/abs/astro-ph/0601337" target="_blank" rel="noopener">A Radio Pulsar Spinning at 716 Hz<span class="sr"> (abre em nova aba)</span></a> · Hessels et al., Science (2006), consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">Planetary Satellite Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://chandra.si.edu/photo/2013/vela/" target="_blank" rel="noopener">Vela Pulsar<span class="sr"> (abre em nova aba)</span></a> · NASA / Chandra X-ray Center, consultada em 26/12/2026</li><li><a href="https://esahubble.org/news/heic1614/" target="_blank" rel="noopener">Hubble captures the beating heart of the Crab Nebula<span class="sr"> (abre em nova aba)</span></a> · ESA/Hubble, consultada em 26/12/2026</li></ul></details>
+ <noscript><p>O farol, o som e a conta precisam de JavaScript; os textos e a lista dos pulsares não.</p></noscript>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../laboratorio/evolucao-estelar/"><span class="pg-cartao-img"><img src="../../img/m/p_orion.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Evolução estelar</strong><span>Que estrelas terminam assim.</span></span></a></li><li><a class="pg-cartao" href="../../universo/nebulosas/"><span class="pg-cartao-img"><img src="../../img/m/p_crab.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Nebulosas</strong><span>A nuvem em volta do pulsar do Caranguejo.</span></span></a></li><li><a class="pg-cartao" href="../../#buracos"><span class="pg-cartao-img"><img src="../../img/m/p_m87.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Buracos negros</strong><span>Quando nem os nêutrons resistem.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script type="module" src="../../js/paginas/pulsares.js?v=2fdadee17f"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

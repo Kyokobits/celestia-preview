@@ -41,7 +41,7 @@ export function eventosDoMes(E, ini, fim, ob, chuvas = []) {
   }
   return ev.sort((a, b) => a.data - b.data);
 }
-import { instanteLocal, deslocamentoMin, nomeUTC } from "./hora-local.js";
+import { instanteLocal, deslocamentoMin, nomeUTC } from "./hora-local.js?v=49e22c62d6";
 const $ = (id) => document.getElementById(id);
 const CHUVAS = [...document.querySelectorAll("#caChuvas li")].map((li) => ({ id: li.dataset.chuva, nome: li.textContent, lambda: +li.dataset.lambda, zhr: +li.dataset.zhr }));
 const sec = $("mes");

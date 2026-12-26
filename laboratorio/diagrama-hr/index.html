@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrama H-R interativo com estrelas reais · Celestia</title>
+<meta name="description" content="Milhares de estrelas visíveis a olho nu num gráfico de cor e brilho: sequência principal, gigantes e onde o Sol fica entre elas.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Diagrama H-R interativo com estrelas reais · Celestia">
+<meta property="og:description" content="Milhares de estrelas visíveis a olho nu num gráfico de cor e brilho: sequência principal, gigantes e onde o Sol fica entre elas.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Diagrama H-R","description":"Milhares de estrelas visíveis a olho nu num gráfico de cor e brilho: sequência principal, gigantes e onde o Sol fica entre elas.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Laboratório"},{"@type":"ListItem","position":3,"name":"Diagrama H-R"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=bf14a90fb3">
+</head>
+<body class="pg pg-diagrama-hr" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="diagrama-hr" data-crianca="c359a77d44">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li><a href="../../universo/constelacoes/">Constelações em 3D</a></li><li><a href="../../universo/pulsares/">Pulsares e estrelas de nêutrons</a></li><li><a href="../../universo/aglomerados/">Aglomerados estelares</a></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li><a href="../../universo/nebulosas/">Nebulosas</a></li><li><a href="../../universo/galaxias/">Galáxias</a></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li><a href="../../ceu/planetario/">Planetário virtual</a></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/james-webb/">James Webb</a></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li><a href="../../missoes/voyager/">Voyager</a></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li><a href="../../laboratorio/diagrama-hr/">Diagrama H-R</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_omegacen.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-laboratorio">Laboratório</a></li><li aria-current="page">Diagrama H-R</li></ol></nav>
+ <span class="kick">Laboratório · Física do céu</span>
+  <h1>Diagrama <em>H-R</em></h1>
+  <p class="lead">Milhares de estrelas de verdade num só gráfico: a cor conta a temperatura, a altura conta o brilho, e o conjunto conta a vida delas.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#diagrama">O gráfico</a></li><li><a class="ss-chip" href="#vies">O que ele esconde</a></li><li><a class="ss-chip" href="#dados">Os dados</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb es" id="diagrama" aria-labelledby="t-diagrama">
+ <h2 id="t-diagrama">Cor e brilho <em>de verdade</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">estrelas medidas pelo Hipparcos</span><span class="nv-s calc">brilho e temperatura calculados</span></p>
+ <p class="b">Cada ponto é uma estrela de verdade, dessas que dá para ver sem telescópio. Quanto mais à esquerda, mais quente; quanto mais em cima, mais ela brilha de verdade. As estrelas não se espalham ao acaso: formam grupos, que contam em que fase da vida cada uma está.</p><p class="a">Horizontal: índice de cor B−V, com a temperatura estimada pela aproximação de corpo negro de Ballesteros (2012). Vertical: magnitude absoluta visual, M = V + 5 + 5 log₁₀(paralaxe em segundos de arco), sem correção da poeira interestelar. Entram as estrelas do recorte do Hipparcos com incerteza de até 20% na paralaxe e cor medida.</p>
+ <figure class="es-cena">
+  <canvas id="hrCena" class="es-tela es-hr" data-sol-bv="0.652" role="img" aria-label="Diagrama H-R: temperatura na horizontal, da mais quente à esquerda à mais fria à direita; brilho verdadeiro na vertical. A maioria das estrelas forma uma faixa diagonal, a sequência principal; as gigantes ficam acima e à direita. O Sol fica no meio da faixa."></canvas>
+  <figcaption>Números à esquerda: magnitude absoluta (quanto menor, mais brilhante). Embaixo: temperatura da superfície estimada pela cor.</figcaption>
+ </figure>
+ <p class="lb-aviso" id="hrFalha" hidden role="alert">Não foi possível baixar o catálogo de estrelas. Confira a conexão e recarregue a página.</p>
+ <fieldset class="lb-hem"><legend>Estrelas</legend><label><input type="radio" name="hrPerto" value="0" checked> Todas as que dá para ver a olho nu</label><label><input type="radio" name="hrPerto" value="80"> Só as vizinhas, a até 80 anos-luz</label></fieldset>
+ <label class="lb-check"><input type="checkbox" id="hrRegioes" checked> Mostrar o nome dos grupos</label>
+ <p class="lb-status" id="hrConta" role="status">—</p>
+ <div class="lb-atalhos" role="group" aria-label="Estrelas conhecidas"><button class="btn" type="button" data-hip="32349">Sirius</button><button class="btn" type="button" data-hip="91262">Vega</button><button class="btn" type="button" data-hip="71683">Rigil Kentaurus</button><button class="btn" type="button" data-hip="21421">Aldebaran</button><button class="btn" type="button" data-hip="69673">Arcturus</button><button class="btn" type="button" data-hip="24436">Rigel</button><button class="btn" type="button" data-hip="65474">Spica</button><button class="btn" type="button" data-hip="37826">Pollux</button><button class="btn" type="button" data-hip="16537">Ran</button></div>
+ <div class="es-info" id="hrInfo" role="status"><strong>Toque num ponto</strong> <span>Ou escolha uma estrela conhecida.</span></div>
+ <p class="b">A faixa diagonal é a sequência principal: estrelas adultas, que transformam hidrogênio em hélio, como o Sol. À direita e acima ficam as gigantes, que já gastaram o hidrogênio do centro e incharam. As anãs brancas, restos quentes e pequenos, ficariam embaixo, à esquerda; nenhuma dá para ver a olho nu.</p><p class="a">A sequência principal reúne as estrelas que fundem hidrogênio no núcleo: as de maior massa, no alto à esquerda; as de menor massa, embaixo à direita. O ramo das gigantes sai dela para a direita. As supergigantes ficam no alto do diagrama. Este recorte vai só até a magnitude 6,5, por isso não traz nenhuma anã branca.</p>
+ <noscript><p>O gráfico é desenhado no seu aparelho e precisa de JavaScript.</p></noscript>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>O Sol é uma estrela grande, pequena ou comum?</summary><p>Ele fica no meio da sequência principal: nem das mais quentes nem das mais frias. Neste gráfico, quase todos os pontos estão acima dele, mas é ilusão: só vemos a olho nu as estrelas que brilham mais. Troque para “a até 80 anos-luz” e compare.</p></details></li><li><details><summary>Rigel e Betelgeuse são da mesma constelação. Por que têm cores tão diferentes?</summary><p>Pela temperatura da superfície. Rigel é azulada e muito quente; Betelgeuse é alaranjada e bem mais fria. Betelgeuse não aparece no gráfico porque o Hipparcos mediu a distância dela com incerteza de 21%, um pouco acima do nosso limite. Para ver uma gigante fria, toque em Aldebaran.</p></details></li></ul></div>
+ <p>Quer acompanhar uma estrela do nascimento ao fim? <a href="../../laboratorio/evolucao-estelar/">Abra a Evolução estelar</a>.</p>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>A temperatura é uma estimativa pela cor, como se a estrela fosse um corpo negro; nas estrelas mais quentes e mais frias, o erro é maior.</li><li>A poeira entre as estrelas deixa as distantes mais fracas e avermelhadas; o gráfico não corrige isso.</li><li>Betelgeuse, Antares e Deneb ficaram de fora: a distância delas foi medida com incerteza acima de 20%.</li><li>O brilho é só o da luz visível.</li></ul></details>
+ <details class="ss-fontes"><summary>Fontes (4)</summary><ul><li><a href="https://www.cosmos.esa.int/web/hipparcos" target="_blank" rel="noopener">The Hipparcos and Tycho Catalogues (ESA SP-1200, 1997)<span class="sr"> (abre em nova aba)</span></a> · ESA (Agência Espacial Europeia), consultada em 26/12/2026</li><li><a href="https://arxiv.org/abs/1201.1809" target="_blank" rel="noopener">New insights into black bodies (EPL 97, 34008)<span class="sr"> (abre em nova aba)</span></a> · F. J. Ballesteros, Universidade de Valência, consultada em 26/12/2026</li><li><a href="https://sci.esa.int/web/gaia/-/60198-gaia-hertzsprung-russell-diagram" target="_blank" rel="noopener">Gaia's Hertzsprung-Russell diagram<span class="sr"> (abre em nova aba)</span></a> · ESA (Agência Espacial Europeia), consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/universe/stars/types/" target="_blank" rel="noopener">Star Types<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li></ul></details>
+</section>
+<section class="wrap pg-sec lb es" id="vies" aria-labelledby="t-vies">
+ <h2 id="t-vies">O que o gráfico <em>esconde</em></h2>
+ <p class="b">Cuidado com o que o gráfico esconde: a olho nu, vemos sobretudo estrelas que brilham muito, mesmo longe. Mostre só as vizinhas, a até 80 anos-luz, e as gigantes quase somem. As estrelas mais comuns, as anãs vermelhas, são fracas demais para aparecer.</p><p class="a">É um viés de seleção: num catálogo limitado pelo brilho aparente, as estrelas luminosas são vistas num volume muito maior e ficam super-representadas. Uma amostra limitada pela distância se aproxima mais da população real, mas o corte na magnitude 6,5 ainda elimina quase todas as anãs vermelhas.</p>
+</section>
+<section class="wrap pg-sec es-atr" id="dados" aria-labelledby="t-dados">
+ <h2 id="t-dados">De onde vêm <em>as estrelas</em></h2>
+ <ul><li><b><a href="https://www.cosmos.esa.int/web/hipparcos" target="_blank" rel="noopener">Recorte do catálogo Hipparcos: estrelas até a magnitude 6,5</a></b>, de ESA (Agência Espacial Europeia) (ESA, 1997, The Hipparcos and Tycho Catalogues, ESA SP-1200). Credit: ESA. Licença: <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noopener">CC BY-NC 3.0 IGO</a>. Mudanças feitas: Recorte (magnitude V até 6,5, mais HIP 30665 e 33165), posições levadas da época J1991,25 a J2000 pelo movimento próprio, colunas escolhidas e arredondadas. Não é o catálogo completo nem tem o endosso da ESA. <a href="../../data/terceiros/estrelas-hipparcos.json">Ver o arquivo</a>.</li><li><b><a href="https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt" target="_blank" rel="noopener">Nomes próprios de estrelas aprovados pela IAU (só as do recorte do Hipparcos)</a></b>, de União Astronômica Internacional, Grupo de Trabalho sobre Nomes de Estrelas (WGSN). IAU Catalog of Star Names (IAU-CSN), edição de 04/04/2022. Licença: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution</a>. Mudanças feitas: Recorte (só número HIP e nome). <a href="../../data/terceiros/nomes-estrelas-iau.json">Ver o arquivo</a>.</li></ul>
+ <p class="cred">São arquivos separados, cada um com a própria licença. O resto da página é do Celestia.</p>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../laboratorio/evolucao-estelar/"><span class="pg-cartao-img"><img src="../../img/m/p_ring.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Evolução estelar</strong><span>Escolha a massa e acompanhe uma estrela até o fim.</span></span></a></li><li><a class="pg-cartao" href="../../universo/constelacoes/"><span class="pg-cartao-img"><img src="../../img/m/p_orion.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Constelações em 3D</strong><span>A distância real de cada estrela do desenho.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/telescopios-e-espectro/"><span class="pg-cartao-img"><img src="../../img/m/p_webb_goddard.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Telescópios e espectro</strong><span>O que a luz de cada cor revela.</span></span></a></li></ul>
+</section>
+
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script type="module" src="../../js/paginas/diagrama-hr.js?v=14680031a2"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>

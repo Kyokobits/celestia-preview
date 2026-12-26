@@ -10,7 +10,7 @@ export function lerData(texto) {
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 15));
   return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? d : null;
 }
-import { iluminada, nomeDaFase } from "./fases-da-lua.js";
+import { iluminada, nomeDaFase } from "./fases-da-lua.js?v=d8c2e96b95";
 const $ = (id) => document.getElementById(id);
 const sec = $("idade");
 if (sec) {

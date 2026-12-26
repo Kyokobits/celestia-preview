@@ -1,15 +1,17 @@
 {
- "atualizado_em": "2026-12-26T20:14:52.010Z",
- "conteudo": "27194c598da8790f",
+ "atualizado_em": "2026-12-26T22:11:58.553Z",
+ "conteudo": "06ee44a93df395cf",
  "paginas": [
   "ceu/calendario/",
   "ceu/ceu-da-sua-cidade/",
   "ceu/chuvas-de-meteoros/",
   "ceu/conjuncoes/",
+  "ceu/planetario/",
   "creditos.html",
   "criancas/",
   "",
   "laboratorio/aniversario/",
+  "laboratorio/diagrama-hr/",
   "laboratorio/eclipses/",
   "laboratorio/estacoes/",
   "laboratorio/evolucao-estelar/",
@@ -22,7 +24,9 @@
   "mapa-do-site/",
   "missoes/cassini/",
   "missoes/hubble/",
+  "missoes/james-webb/",
   "missoes/linha-do-tempo/",
+  "missoes/voyager/",
   "privacidade.html",
   "referencias/",
   "sistema-solar/asteroides-cometas/",
@@ -35,8 +39,13 @@
   "sistema-solar/orbitas/",
   "sistema-solar/planetas-anoes/",
   "sobre/",
+  "universo/aglomerados/",
+  "universo/constelacoes/",
   "universo/evolucao-do-universo/",
   "universo/exoplanetas/",
-  "universo/materia-e-energia-escuras/"
+  "universo/galaxias/",
+  "universo/materia-e-energia-escuras/",
+  "universo/nebulosas/",
+  "universo/pulsares/"
  ]
 }

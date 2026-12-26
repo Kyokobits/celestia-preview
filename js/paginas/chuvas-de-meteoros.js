@@ -20,7 +20,7 @@ export function melhorMomento(lista) {
   for (const a of lista) if (a.sol < SOL_ESCURO && (!m || a.radiante > m.radiante)) m = a;
   return m;
 }
-import { instanteLocal } from "./hora-local.js";
+import { instanteLocal } from "./hora-local.js?v=49e22c62d6";
 const $ = (id) => document.getElementById(id);
 const sec = $("chuvas");
 if (sec) {

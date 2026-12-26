@@ -31,6 +31,8 @@
     longitudeSolar: { modelo: VERSAO + " (vetor geocêntrico aparente do Sol girado para a eclíptica J2000)", referencia: "NASA/JPL Horizons (vetores do Sol vistos do centro da Terra, eclíptica J2000, LT+S, 20 datas de 1901 a 2096)", tolerancia: "60″ (1′)" },
     instanteLongitudeSolar: { modelo: VERSAO + " (bissecção da longitude solar J2000 até 1 s)", referencia: "idem; e as datas dos máximos do IMO Meteor Shower Calendar 2026 (26 chuvas, dia em UT)", tolerancia: "a longitude no instante encontrado a até 60″ do pedido; o dia UT igual ao da IMO" },
     horizonteJ2000: { modelo: VERSAO + " (Rotation_EQJ_HOR: precessão, nutação e rotação da Terra; sem aberração nem refração)", referencia: "NASA/JPL Horizons (Netuno visto de 3 capitais em 8 datas de 1902 a 2098: direção astrométrica J2000 × azimute e altura aparentes sem atmosfera)", tolerancia: "60″ (1′) na altura e no azimute (× cos da altura)" },
+    matrizHorizonteJ2000: { modelo: VERSAO + " (a mesma rotação da horizonteJ2000, para muitas direções de uma vez)", referencia: "a mesma da horizonteJ2000", tolerancia: "60″ (1′) na altura e no azimute (× cos da altura)" },
+    constelacao: { modelo: VERSAO + " (limites oficiais de 1930 em coordenadas de 1875, tabela de N. Roman, 1987)", referencia: 'IAU Catalog of Star Names (coluna "Con", 451 estrelas)', tolerancia: "a mesma sigla em todas as estrelas" },
     eclipses: { modelo: VERSAO, referencia: "NASA, catálogos de Fred Espenak (instante do máximo, em TD)", tolerancia: "60 s no instante do máximo; tipo igual (híbrido = total no máximo)" }
   };
   function data(d, nome) {
@@ -246,6 +248,14 @@
     var h = A.HorizonFromVector(v, null);
     return { altura_graus: h.lat, azimute_graus: h.lon };
   }
+  function matrizHorizonteJ2000(d, o) {
+    var r = A.Rotation_EQJ_HOR(A.MakeTime(data(d)), obs(o)).rot;
+    return [[r[0][0], r[1][0], r[2][0]], [-r[0][1], -r[1][1], -r[2][1]], [r[0][2], r[1][2], r[2][2]]];
+  }
+  function constelacao(raHoras, decGraus) {
+    if (!(isFinite(raHoras) && isFinite(decGraus) && Math.abs(decGraus) <= 90)) throw new RangeError("constelacao: coordenadas inválidas");
+    return A.Constellation(raHoras, decGraus).symbol;
+  }
   function deTempoTerrestre(diaJuliano) {
     return A.AstroTime.FromTerrestrialTime(numero(diaJuliano, 2415020, 2488070, "dia juliano") - 2451545).date;
   }
@@ -279,6 +289,8 @@
     longitudeSolar,
     instanteLongitudeSolar,
     horizonteJ2000,
+    matrizHorizonteJ2000,
+    constelacao,
     deTempoTerrestre
   };
   return Object.freeze(api);

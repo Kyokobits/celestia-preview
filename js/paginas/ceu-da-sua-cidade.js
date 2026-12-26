@@ -10,7 +10,7 @@ export function janela(amostras, altMin = 10, solMax = -6) {
   const melhor = ok.reduce((m, s) => s.alt > m.alt ? s : m);
   return { de: ok[0].t, ate: ok[ok.length - 1].t, melhor: melhor.t, altura: melhor.alt };
 }
-import { deslocamentoMin, instanteLocal, nomeUTC } from "./hora-local.js";
+import { deslocamentoMin, instanteLocal, nomeUTC } from "./hora-local.js?v=49e22c62d6";
 const $ = (id) => document.getElementById(id);
 const sec = $("cidade");
 if (sec) {

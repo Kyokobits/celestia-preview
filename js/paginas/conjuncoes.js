@@ -40,7 +40,7 @@ export function deslocamento(ra1h, dec1, ra2h, dec2) {
 export function quandoVer(E, ob, a, b, horas, altMin = 10) {
   return horas.filter(([, t]) => t && E.posicao(a, t, ob).altura_com_refracao_graus >= altMin && E.posicao(b, t, ob).altura_com_refracao_graus >= altMin).map(([n]) => n);
 }
-import { instanteLocal } from "./hora-local.js";
+import { instanteLocal } from "./hora-local.js?v=49e22c62d6";
 const $ = (id) => document.getElementById(id);
 const sec = $("encontros");
 if (sec) {

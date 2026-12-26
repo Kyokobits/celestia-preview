@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telescópio James Webb: abertura em 3D, espelho e órbita · Celestia</title>
+<meta name="description" content="Veja o telescópio James Webb se abrir em 3D, passo a passo, compare o espelho dele com o do Hubble e descubra por que ele acompanha a Terra em volta do Sol.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Telescópio James Webb: abertura em 3D, espelho e órbita · Celestia">
+<meta property="og:description" content="Veja o telescópio James Webb se abrir em 3D, passo a passo, compare o espelho dele com o do Hubble e descubra por que ele acompanha a Terra em volta do Sol.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"James Webb","description":"Veja o telescópio James Webb se abrir em 3D, passo a passo, compare o espelho dele com o do Hubble e descubra por que ele acompanha a Terra em volta do Sol.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Missões"},{"@type":"ListItem","position":3,"name":"James Webb"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=bf14a90fb3">
+</head>
+<body class="pg pg-james-webb" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="james-webb" data-crianca="c359a77d44">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li><a href="../../universo/constelacoes/">Constelações em 3D</a></li><li><a href="../../universo/pulsares/">Pulsares e estrelas de nêutrons</a></li><li><a href="../../universo/aglomerados/">Aglomerados estelares</a></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li><a href="../../universo/nebulosas/">Nebulosas</a></li><li><a href="../../universo/galaxias/">Galáxias</a></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li><a href="../../ceu/planetario/">Planetário virtual</a></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li class="nv-plan"><span>Sputnik</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Apollo</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Ônibus espaciais</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li class="nv-plan"><span>Estação Espacial</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../missoes/james-webb/">James Webb</a></li><li><a href="../../missoes/hubble/">Hubble</a></li><li class="nv-plan"><span>Exploração de Marte</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Artemis</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li><a href="../../missoes/voyager/">Voyager</a></li><li><a href="../../missoes/cassini/">Cassini</a></li><li class="nv-plan"><span>Brasil no espaço</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li><a href="../../laboratorio/diagrama-hr/">Diagrama H-R</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li class="nv-plan"><span>Enciclopédia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Glossário</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li class="nv-plan"><span>Quizzes</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Para professores</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Relação com a BNCC</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Modo apresentação</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li class="nv-plan"><span>Minhas medalhas</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Favoritos</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Continuar de onde parei</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li class="nv-plan"><span>Desafio do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Curiosidade do dia</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Imagem do dia</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-dest nv-dest-prep" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Em preparação</span><strong>Minha Jornada pelo Universo</strong><span>Esta área está em preparação.</span></div>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_webb_goddard.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-missoes">Missões</a></li><li aria-current="page">James Webb</li></ol></nav>
+ <span class="kick">Missões · Em operação</span>
+  <h1>James <em>Webb</em></h1>
+  <p class="lead">O maior telescópio já mandado ao espaço viajou dobrado, abriu-se sozinho e hoje enxerga o calor das primeiras galáxias.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#abertura">A abertura</a></li><li><a class="ss-chip" href="#escudo">O escudo</a></li><li><a class="ss-chip" href="#espelho">O espelho</a></li><li><a class="ss-chip" href="#lugar">O lugar</a></li><li><a class="ss-chip" href="#imagens">Imagens</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb ms" id="abertura" aria-labelledby="t-abertura">
+ <h2 id="t-abertura">Um telescópio <em>dobrado</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">movimento simulado, na ordem real da missão</span></p>
+ <p class="b">O Webb é grande demais para caber num foguete. A solução foi viajar dobrado e se abrir sozinho no espaço, peça por peça, durante duas semanas. Aperte o botão ou escolha um passo.</p><p class="a">Modelo 3D da NASA, com a mesma sequência da página inicial do Celestia, na ordem real de 25 de dezembro de 2021 a 8 de janeiro de 2022. Os tempos foram encurtados para cerca de 26 segundos, e o movimento de cada peça é uma simulação.</p>
+ <figure class="mt-cena ms-nave" id="nvCena">
+  <div class="mt-3d" id="nv3d" data-three="../../vendor/three-r188/nucleo-N2BFD2Q5.js" data-naves="../../vendor/three-r188/naves-SJO5FHRZ.js" data-draco="../../vendor/three-r188/libs/draco/" data-modelo="../../models/celestia_webb.glb" tabindex="0" role="img" aria-label="Modelo 3D do telescópio James Webb, com o espelho dourado e o escudo solar. Arraste ou use as setas para girar, + e − para aproximar e Home para voltar à vista inicial."></div>
+  <p class="ms-carga" id="nvMsg" role="status"></p>
+  <div class="ms-zoom" id="nvZoom" hidden><button type="button" class="ib" data-z="1" aria-label="Aproximar">+</button><button type="button" class="ib" data-z="-1" aria-label="Afastar">−</button><button type="button" class="ib" data-z="0" aria-label="Voltar à vista inicial">⟲</button></div>
+  <p class="mt-sem3d" id="nvSem3d" hidden>Este navegador não mostra o modelo 3D (ele precisa de WebGL 2). Os passos da abertura estão escritos abaixo.</p>
+  <figcaption class="cred">Modelo 3D: NASA (cores aproximadas pelo Celestia). Arraste para girar.</figcaption>
+ </figure>
+ <div class="ce-cal-ctl ms-ctl">
+  <button type="button" class="btn pri" id="webTocar">Ver o Webb abrir</button>
+  <label class="mt-campo lb-campo up-halo">Abertura <input type="range" id="webT" min="0" max="1000" step="1" value="1000" aria-valuetext="aberto"></label>
+ </div>
+ <p class="lb-status" id="webPasso" role="status">Pronto: o Webb está aberto, como está no espaço hoje</p>
+ <ol class="ms-passos" id="webPassos"><li><button type="button" class="ms-passo" data-dura="1.4">Dobrado, do jeito que saiu no foguete em 25/12/2021</button></li><li><button type="button" class="ms-passo" data-dura="2.2">25/12: o painel solar se abre, meia hora depois do lançamento</button></li><li><button type="button" class="ms-passo" data-dura="1.3">26/12: a antena principal se solta</button></li><li><button type="button" class="ms-passo" data-dura="3.2">28/12: as paletes do escudo solar descem</button></li><li><button type="button" class="ms-passo" data-dura="1.8">29/12: a torre se estende e afasta os espelhos do corpo da nave</button></li><li><button type="button" class="ms-passo" data-dura="1.4">30/12: a aba traseira do escudo se abre</button></li><li><button type="button" class="ms-passo" data-dura="3.2">31/12 e 1/1: os braços laterais puxam o escudo para os lados</button></li><li><button type="button" class="ms-passo" data-dura="2.6">3 e 4/1: as cinco camadas do escudo são esticadas</button></li><li><button type="button" class="ms-passo" data-dura="2.6">5/1: o tripé do espelho secundário se abre</button></li><li><button type="button" class="ms-passo" data-dura="1.4">6/1: o radiador se abre</button></li><li><button type="button" class="ms-passo" data-dura="3.2">7 e 8/1: as duas asas do espelho principal se abrem e travam</button></li><li><button type="button" class="ms-passo" data-dura="1.6">Pronto: o Webb está aberto, como está no espaço hoje</button></li></ol>
+</section>
+<section class="wrap pg-sec lb ms" id="escudo" aria-labelledby="t-escudo">
+ <h2 id="t-escudo">Cinco camadas <em>de sombra</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">valores do modelo da NASA</span></p>
+ <p class="b">O Webb enxerga o calor, uma luz que os nossos olhos não veem. Para o próprio calor não atrapalhar, ele fica na sombra de um guarda-sol de cinco camadas, do tamanho de uma quadra de tênis. De um lado, mais de 100 °C; do outro, mais de 230 °C abaixo de zero.</p><p class="a">Modelo da NASA: até 383 K (110 °C) na camada virada para o Sol e até 36 K (−237 °C) na mais fria. O telescópio precisa ficar abaixo de 50 K (−223 °C). Cada camada, mais fina que um fio de cabelo, é de Kapton; o vácuo entre elas isola, e o calor escapa pelos lados.</p>
+</section>
+<section class="wrap pg-sec lb ms" id="espelho" aria-labelledby="t-espelho">
+ <h2 id="t-espelho">Um favo de mel <em>de ouro</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">desenho em escala</span></p>
+ <p class="b">O espelho do Webb é um quebra-cabeça de 18 peças de seis lados, cobertas por uma camada finíssima de ouro, que reflete muito bem a luz infravermelha. Dobre as asas e compare com o espelho do Hubble.</p><p class="a">Cada segmento de berílio tem 1,32 m de um lado reto ao outro. A área que coleta luz é de 25 m²; um disco de 2,4 m, como o do Hubble, tem 4,5 m². A camada de ouro tem 100 nanômetros.</p>
+ <div class="ce-cal-ctl ms-ctl">
+  <label class="ms-chk"><input type="checkbox" id="webDobra"> Asas dobradas (para caber no foguete)</label>
+  <label class="ms-chk"><input type="checkbox" id="webHubble"> Comparar com o espelho do Hubble</label>
+ </div>
+ <figure class="lb-fig ms-fig">
+  <svg class="ms-raios" id="webEsp" viewBox="0 0 640 360" role="img" aria-labelledby="webEspT webEspD"><title id="webEspT">Espelho principal do Webb, visto de frente, com 18 segmentos hexagonais</title><desc id="webEspD">—</desc><rect class="up-f" x="0" y="0" width="640" height="360" rx="12"/><g id="webHex"></g></svg>
+ </figure>
+ <p class="lb-status" id="webEspR" role="status">—</p>
+</section>
+<section class="wrap pg-sec lb ms" id="lugar" aria-labelledby="t-lugar">
+ <h2 id="t-lugar">Um ano <em>igual ao nosso</em></h2>
+ <p class="pg-selos"><span class="nv-s calc">gravidade do Sol e da Terra, com dados do JPL</span></p>
+ <p class="b">O Webb não gira em volta da Terra. Ele dá a volta no Sol junto com ela, 1,5 milhão de quilômetros mais longe. Mais longe do Sol, o ano dele deveria ser mais comprido. Mude a distância e descubra por que ele não fica para trás.</p><p class="a">Órbita circular com o puxão do Sol e o da Terra somados: ω²r = GM(Sol)/r² + GM(Terra)/d². Onde o período dá um ano, fica o ponto de Lagrange L2. O cálculo ignora a Lua e a forma oval da órbita da Terra; de verdade, o Webb dá voltas em torno do L2, sem parar nele, e corrige o caminho com pequenos empurrões.</p>
+ <div class="ce-cal-ctl ms-ctl">
+  <label class="mt-campo lb-campo up-halo">Distância da Terra <input type="range" id="webD" min="500" max="3000" step="10" value="1500" aria-valuetext="1,5 milhão de quilômetros"><output id="webDV" for="webD">—</output></label>
+  <label class="ms-chk"><input type="checkbox" id="webTerra" checked> Com a gravidade da Terra</label>
+ </div>
+ <figure class="lb-fig ms-fig">
+  <svg class="ms-linha" id="webL2" viewBox="0 0 720 200" role="img" aria-labelledby="webL2T webL2D"><title id="webL2T">A Terra, a órbita da Lua e o Webb, em escala, com o Sol longe, à esquerda</title><desc id="webL2D">—</desc><rect class="up-f" x="0" y="0" width="720" height="200" rx="12"/><g id="webL2G"></g></svg>
+  <figcaption class="cred">Distâncias em escala; a Terra e o Webb foram aumentados para aparecer. O Sol fica à esquerda, cem vezes mais longe que o Webb.</figcaption>
+ </figure>
+ <p class="lb-status" id="webAno" role="status">—</p>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Se a Terra sumisse, quanto tempo o Webb levaria para dar uma volta no Sol?</summary><p>Quase 371 dias, 5 dias e meio a mais que a Terra. É o puxãozinho da Terra, somado ao do Sol, que faz o Webb andar um pouco mais rápido e fechar a volta junto com ela.</p></details></li><li><details><summary>Os astronautas consertaram o Hubble cinco vezes. Por que não dá para fazer o mesmo com o Webb?</summary><p>O Hubble está a umas centenas de quilômetros do chão. O Webb está a 1,5 milhão, quase quatro vezes mais longe que a Lua, onde nenhuma pessoa jamais foi. Por isso, tudo precisava dar certo de primeira.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>Órbitas redondas e só dois puxões, o do Sol e o da Terra; a Lua ficou de fora.</li><li>O Webb não fica parado no L2: dá voltas largas em torno dele, o que o mantém fora da sombra da Terra e com luz nos painéis.</li></ul></details>
+</section>
+<section class="wrap pg-sec lb ms" id="imagens" aria-labelledby="t-imagens">
+ <h2 id="t-imagens">O que o olho <em>não vê</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">imagens oficiais, com crédito</span></p>
+ <p class="b">Os mesmos Pilares da Criação, vistos pelos dois telescópios. O Hubble vê a luz visível, e a poeira parece uma parede. O Webb vê o infravermelho, que atravessa boa parte da poeira, e as estrelas escondidas aparecem.</p><p class="a">Imagens processadas: cada filtro ganhou uma cor. As do Webb são de luz que não enxergamos, traduzida em cores que vemos. Os recortes não são iguais.</p>
+ <div class="lu-grade lu-n2 ms-galeria"><figure class="lu-foto"><img src="../../img/m/p_pilares_hubble.jpg?v=20261218b" width="800" height="834" alt="Pilares da Criação em luz visível, pelo Hubble: colunas escuras e opacas de poeira" loading="lazy" decoding="async"><figcaption class="cred">Imagem científica processada. Crédito: NASA, ESA/Hubble and the Hubble Heritage Team · <a href="https://esahubble.org/images/heic1501a/" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure><figure class="lu-foto"><img src="../../img/m/p_pillars.jpg?v=20261218b" width="800" height="800" alt="Pilares da Criação em infravermelho, pelo Webb: a poeira fica transparente e surgem muitas estrelas" loading="lazy" decoding="async"><figcaption class="cred">Imagem científica processada. Crédito: NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI) · <a href="https://esawebb.org/images/weic2216a/" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure></div>
+ <div class="lu-grade lu-n3 ms-galeria"><figure class="lu-foto"><img src="../../img/m/p_cliffs.jpg?v=20261218b" width="800" height="463" alt="Penhascos Cósmicos, berçário de estrelas na Nebulosa Carina" loading="lazy" decoding="async"><figcaption class="cred">Imagem científica processada. Crédito: NASA, ESA, CSA, and STScI · <a href="https://esawebb.org/images/weic2205a/" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure><figure class="lu-foto"><img src="../../img/m/p_deep.jpg?v=20261218b" width="800" height="816" alt="Primeiro campo profundo do Webb, com milhares de galáxias" loading="lazy" decoding="async"><figcaption class="cred">Imagem científica processada. Crédito: NASA, ESA, CSA, and STScI · <a href="https://esawebb.org/images/weic2209a/" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure><figure class="lu-foto"><img src="../../img/m/p_stephan.jpg?v=20261218b" width="800" height="767" alt="Quinteto de Stephan, grupo de cinco galáxias" loading="lazy" decoding="async"><figcaption class="cred">Imagem científica processada. Crédito: NASA, ESA, CSA, and STScI · <a href="https://esawebb.org/images/weic2208a/" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure></div>
+ <details class="ss-fontes"><summary>Fontes (10)</summary><ul><li><a href="https://science.nasa.gov/mission/webb/fact-sheet/" target="_blank" rel="noopener">Webb Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 19/12/2026</li><li><a href="https://science.nasa.gov/mission/webb/" target="_blank" rel="noopener">James Webb Space Telescope<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 19/12/2026</li><li><a href="https://science.nasa.gov/mission/webb/webbs-sunshield/" target="_blank" rel="noopener">Webb's Sunshield<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/mission/webb/webbs-mirrors/" target="_blank" rel="noopener">Webb's Mirrors<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/mission/hubble/observatory/design/optics/" target="_blank" rel="noopener">Hubble Optics<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://science.nasa.gov/mission/webb/orbit/" target="_blank" rel="noopener">Webb Orbit<span class="sr"> (abre em nova aba)</span></a> · NASA Science, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">Astrodynamic Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://esawebb.org/images/weic2216a/" target="_blank" rel="noopener">Pillars of Creation (NIRCam)<span class="sr"> (abre em nova aba)</span></a> · ESA/Webb, consultada em 19/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">Planetary Satellite Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li></ul></details>
+ <noscript><p>O modelo 3D, o espelho e a conta do ano precisam de JavaScript; os textos, os passos e as imagens, não.</p></noscript>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../missoes/hubble/"><span class="pg-cartao-img"><img src="../../img/m/p_hubble_sts82.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Telescópio Hubble</strong><span>O telescópio que precisou de óculos.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/telescopios-e-espectro/"><span class="pg-cartao-img"><img src="../../img/m/p_cliffs.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Telescópios e espectro</strong><span>As cores de luz que cada telescópio vê.</span></span></a></li><li><a class="pg-cartao" href="../../missoes/voyager/"><span class="pg-cartao-img"><img src="../../img/m/p_voyager2_1977.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>As Voyager</strong><span>As naves que foram mais longe.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script type="module" src="../../js/paginas/james-webb.js?v=3e26977d22"></script>
+<script src="../../js/navegacao.js?v=78e96a58d2" defer></script>
+</body>
+</html>
