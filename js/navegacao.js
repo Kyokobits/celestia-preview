@@ -54,7 +54,7 @@
     }
   }
   var navegacao = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-  if (naInicial && /^#[a-z][a-z0-9-]*$/.test(location.hash) && (!navegacao || navegacao.type === "navigate")) {
+  if (/^#[a-z][a-z0-9-]*$/.test(location.hash) && (!navegacao || navegacao.type === "navigate")) {
     var alvo = document.getElementById(location.hash.slice(1)), mexeu = false;
     var parar = function() {
       mexeu = true;
@@ -315,5 +315,22 @@
   if (nivelSalvo === "c") {
     document.body.setAttribute("data-lv", "c");
     carregarCrianca();
+  }
+  var usaJornada = !!document.querySelector("[data-usa-jornada]");
+  try {
+    usaJornada = usaJornada || localStorage.getItem("celestia-jornada") !== null;
+  } catch (e) {
+  }
+  if (usaJornada) {
+    var vj = "?v=" + (nav.getAttribute("data-jornada") || "0"), cj = document.createElement("link");
+    cj.rel = "stylesheet";
+    cj.href = pre + "css/jornada.css" + vj;
+    document.head.appendChild(cj);
+    ["js/jornada-dados.js", "js/jornada.js"].forEach(function(f) {
+      var sj = document.createElement("script");
+      sj.src = pre + f + vj;
+      sj.async = false;
+      document.body.appendChild(sj);
+    });
   }
 })();

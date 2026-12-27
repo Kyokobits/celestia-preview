@@ -48,7 +48,7 @@ if (sec) {
     $("trPonto").setAttribute("cy", ys(brilho(x, est.rsKm, est.rpKm)).toFixed(2));
   }, passo = function(t) {
     if (!tocando) return;
-    const dt = Math.min(0.05, (t - ultimo) / 1e3);
+    const dt = Math.min(0.25, (t - ultimo) / 1e3);
     ultimo = t;
     prog = Math.min(1, prog + dt / 6);
     desenhar();

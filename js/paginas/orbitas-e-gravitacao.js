@@ -134,7 +134,7 @@ if (sec && $("lgCena")) {
       ultimo = 0;
       return;
     }
-    if (ultimo) prog = Math.min(1, prog + Math.min(0.1, (t - ultimo) / 1e3) / DUR);
+    if (ultimo) prog = Math.min(1, prog + Math.min(0.25, (t - ultimo) / 1e3) / DUR);
     ultimo = t;
     desenhar();
     if (prog >= 1) {

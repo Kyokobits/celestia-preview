@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artemis: a volta à Lua, o recorde e a volta livre · Celestia</title>
+<meta name="description" content="Artemis I e II, o recorde de distância de 2026, uma simulação da volta livre em torno da Lua, duas fotos da Terra e os próximos planos da NASA.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Celestia">
+<meta property="og:title" content="Artemis: a volta à Lua, o recorde e a volta livre · Celestia">
+<meta property="og:description" content="Artemis I e II, o recorde de distância de 2026, uma simulação da volta livre em torno da Lua, duas fotos da Terra e os próximos planos da NASA.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Artemis","description":"Artemis I e II, o recorde de distância de 2026, uma simulação da volta livre em torno da Lua, duas fotos da Terra e os próximos planos da NASA.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Celestia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início"},{"@type":"ListItem","position":2,"name":"Missões"},{"@type":"ListItem","position":3,"name":"Artemis"}]}]}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../css/celestia.css?v=10">
+<link rel="stylesheet" href="../../css/navegacao.css?v=71e94bfa13">
+<link rel="stylesheet" href="../../css/paginas.css?v=4d2ccec8d0">
+</head>
+<body class="pg pg-artemis" data-lv="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="sr" id="avisos" role="status"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="top nv" aria-label="Principal" data-pagina="artemis" data-crianca="9c39a779bf" data-jornada="eb2cd0fd68">
+ <a class="logo" href="../../"><i></i>Celestia</a>
+ <div class="links" id="navLinks">
+  <div class="nv-g nv-so-gaveta"><a class="nv-b" href="../../mapa-do-site/#inicio" data-painel="nvp-inicio" data-aberto>Página inicial<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-inicio"><ul class="nv-lista"><li><a href="../../#viagem">Viagem</a></li><li><a href="../../#mapa">Sistema Solar</a></li><li><a href="../../#universo">Via Láctea</a></li><li><a href="../../#galeria">Galeria</a></li><li><a href="../../#estrelas">Estrelas</a></li><li><a href="../../#buracos">Buracos negros</a></li><li><a href="../../#naves">Naves</a></li><li><a href="../../#escala">Escala</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-sistema-solar" data-painel="nvp-sistema-solar" data-grupo="sistema-solar">Sistema Solar<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-sistema-solar" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#mapa">Sistema Solar em 3D</a></li><li><a href="../../#escala">Escala e calculadora de peso</a></li></ul></div>
+    <div class="nv-col"><h3>Mundos</h3><span class="nv-sub">Um por um</span><ul><li><a href="../../sistema-solar/">O Sol, os planetas e a Lua</a></li><li><a href="../../sistema-solar/#sol">O Sol</a></li><li><a href="../../sistema-solar/#mercurio">Planetas</a></li><li><a href="../../sistema-solar/luas/">Explorador de luas</a></li><li><a href="../../sistema-solar/planetas-anoes/">Planetas anões</a></li></ul></div>
+    <div class="nv-col"><h3>Explorar</h3><span class="nv-sub">Em 3D e no tempo</span><ul><li><a href="../../sistema-solar/maquina-do-tempo/">Máquina do tempo</a></li><li><a href="../../sistema-solar/orbitas/">Órbitas e movimentos</a></li><li><a href="../../sistema-solar/comparador/">Comparador de astros</a></li></ul></div>
+    <div class="nv-col"><h3>Pequenos corpos</h3><span class="nv-sub">Além dos planetas</span><ul><li><a href="../../sistema-solar/asteroides-cometas/">Asteroides e cinturão</a></li><li><a href="../../sistema-solar/asteroides-cometas/#cometas">Cometas</a></li><li><a href="../../sistema-solar/cinturao-de-kuiper/">Cinturão de Kuiper</a></li><li><a href="../../sistema-solar/nuvem-de-oort/">Nuvem de Oort</a></li></ul></div>
+    <a class="nv-dest" href="../../sistema-solar/" style="background-image:url(../../img/m/p_saturn.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>O Sol, os planetas e a Lua</strong><span>Fotos reais, fichas e textos revisados de cada mundo.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-universo" data-painel="nvp-universo" data-grupo="universo">Universo<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-universo" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#viagem">Viagem pelo universo</a></li><li><a href="../../#universo">Via Láctea em 3D e galáxias</a></li><li><a href="../../#estrelas">Ciclo de vida das estrelas</a></li><li><a href="../../#buracos">Buraco negro interativo</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas</h3><span class="nv-sub">Nascimento, vida e morte</span><ul><li><a href="../../universo/constelacoes/">Constelações em 3D</a></li><li><a href="../../universo/pulsares/">Pulsares e estrelas de nêutrons</a></li><li><a href="../../universo/aglomerados/">Aglomerados estelares</a></li></ul></div>
+    <div class="nv-col"><h3>Galáxias e além</h3><span class="nv-sub">O que ainda se investiga</span><ul><li><a href="../../universo/nebulosas/">Nebulosas</a></li><li><a href="../../universo/galaxias/">Galáxias</a></li><li><a href="../../universo/exoplanetas/">Exoplanetas</a></li><li><a href="../../universo/materia-e-energia-escuras/">Matéria e energia escuras</a></li><li><a href="../../universo/evolucao-do-universo/">Evolução do universo</a></li></ul></div>
+    <a class="nv-dest" href="../../#buracos" style="background-image:url(../../img/m/p_m87.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Buraco negro interativo</strong><span>Uma simulação da luz se curvando em volta de um buraco negro.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-ceu" data-painel="nvp-ceu" data-grupo="ceu">Céu<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-ceu" hidden>
+    <div class="nv-col"><h3>Observar</h3><span class="nv-sub">Planeje a noite</span><ul><li><a href="../../ceu/planetario/">Planetário virtual</a></li><li><a href="../../ceu/ceu-da-sua-cidade/">Céu da sua cidade</a></li><li><a href="../../ceu/calendario/">Calendário astronômico</a></li><li><a href="../../ceu/chuvas-de-meteoros/">Chuvas de meteoros</a></li></ul></div>
+    <div class="nv-col"><h3>Eventos</h3><span class="nv-sub">Encontros no céu</span><ul><li class="nv-plan"><span>Eclipses visíveis no Brasil</span><span class="nv-s nv-prep">em preparação</span></li><li><a href="../../ceu/conjuncoes/">Conjunções e oposições</a></li><li class="nv-plan"><span>A Lua hoje</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <div class="nv-col"><h3>Agora</h3><span class="nv-sub">Acompanhe</span><ul><li class="nv-plan"><span>Onde está a ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Passagens visíveis da ISS</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Observatório solar</span><span class="nv-s nv-prep">em preparação</span></li><li class="nv-plan"><span>Atividade solar e auroras</span><span class="nv-s nv-prep">em preparação</span></li></ul></div>
+    <a class="nv-dest" href="../../ceu/ceu-da-sua-cidade/" style="background-image:url(../../img/m/p_orion.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Céu da sua cidade</strong><span>Escolha a sua capital e veja a que horas o Sol e a Lua nascem e quais planetas dá para ver hoje à noite.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-missoes" data-painel="nvp-missoes" data-grupo="missoes">Missões<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-missoes" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#naves">Voyager e James Webb em 3D</a></li></ul></div>
+    <div class="nv-col"><h3>Pioneiras</h3><span class="nv-sub">O começo</span><ul><li><a href="../../missoes/linha-do-tempo/">Linha do tempo</a></li><li><a href="../../missoes/sputnik/">Sputnik</a></li><li><a href="../../missoes/apollo/">Apollo</a></li><li><a href="../../missoes/onibus-espaciais/">Ônibus espaciais</a></li></ul></div>
+    <div class="nv-col"><h3>Em operação</h3><span class="nv-sub">Hoje</span><ul><li><a href="../../missoes/estacao-espacial/">Estação Espacial</a></li><li><a href="../../missoes/james-webb/">James Webb</a></li><li><a href="../../missoes/hubble/">Hubble</a></li><li><a href="../../missoes/marte/">Exploração de Marte</a></li><li><a href="../../missoes/artemis/">Artemis</a></li></ul></div>
+    <div class="nv-col"><h3>Longe de casa</h3><span class="nv-sub">Sondas</span><ul><li><a href="../../missoes/voyager/">Voyager</a></li><li><a href="../../missoes/cassini/">Cassini</a></li><li><a href="../../missoes/brasil-no-espaco/">Brasil no espaço</a></li></ul></div>
+    <a class="nv-dest" href="../../#naves" style="background-image:url(../../img/m/p_webb_goddard.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Voyager e James Webb em 3D</strong><span>As duas naves em 3D e a abertura do telescópio Webb, etapa por etapa.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-laboratorio" data-painel="nvp-laboratorio" data-grupo="laboratorio">Laboratório<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-laboratorio" hidden>
+    <div class="nv-col"><h3>Sol, Terra e Lua</h3><span class="nv-sub">Por que acontece</span><ul><li><a href="../../laboratorio/fases-da-lua/">Fases da Lua</a></li><li><a href="../../laboratorio/eclipses/">Eclipses</a></li><li><a href="../../laboratorio/estacoes/">Estações do ano</a></li><li><a href="../../laboratorio/rotacao-sincronizada/">Rotação sincronizada</a></li></ul></div>
+    <div class="nv-col"><h3>Física do céu</h3><span class="nv-sub">Forças e luz</span><ul><li><a href="../../laboratorio/orbitas-e-gravitacao/">Órbitas e gravitação</a></li><li><a href="../../laboratorio/telescopios-e-espectro/">Telescópios e espectro</a></li><li><a href="../../laboratorio/diagrama-hr/">Diagrama H-R</a></li></ul></div>
+    <div class="nv-col"><h3>Estrelas e planetas</h3><span class="nv-sub">Monte o seu</span><ul><li><a href="../../laboratorio/evolucao-estelar/">Evolução estelar</a></li><li><a href="../../laboratorio/transito/">Trânsito de exoplanetas</a></li><li><a href="../../laboratorio/habitabilidade/">Simulador de habitabilidade</a></li><li><a href="../../laboratorio/aniversario/">Seu aniversário nos planetas</a></li></ul></div>
+    <a class="nv-dest" href="../../laboratorio/fases-da-lua/" style="background-image:url(../../img/m/p_moonfull.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Fases da Lua</strong><span>Mova a Lua em volta da Terra e veja como ela aparece no céu do Brasil.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-aprender" data-painel="nvp-aprender" data-grupo="aprender">Aprender<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-aprender" hidden>
+    <div class="nv-col nv-casa"><h3>Na página inicial</h3><span class="nv-sub">Seções da abertura</span><ul><li><a href="../../#galeria">Galeria astronômica</a></li><li><a href="../../#curiosidades">Curiosidades</a></li></ul></div>
+    <div class="nv-col"><h3>Consultar</h3><span class="nv-sub">Tudo em um lugar</span><ul><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../aprender/enciclopedia/">Enciclopédia</a></li><li><a href="../../aprender/glossario/">Glossário</a></li></ul></div>
+    <div class="nv-col"><h3>Praticar e ensinar</h3><span class="nv-sub">Crianças, estudantes e professores</span><ul><li><a href="../../criancas/">Celestia para crianças</a></li><li><a href="../../jornada/perguntas/">Quizzes</a></li><li><a href="../../aprender/professores/">Para professores</a></li><li><a href="../../aprender/bncc/">Relação com a BNCC</a></li><li><a href="../../aprender/apresentacoes/">Modo apresentação</a></li></ul></div>
+    <div class="nv-col"><h3>O Celestia</h3><span class="nv-sub">Quem faz e como</span><ul><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></div>
+    <a class="nv-dest" href="../../referencias/" style="background-image:url(../../img/m/p_earth.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Referências científicas</strong><span>Todas as fontes oficiais usadas nos textos e números do site.</span></a>
+   </div></div>
+  <div class="nv-g"><a class="nv-b" href="../../mapa-do-site/#g-jornada" data-painel="nvp-jornada" data-grupo="jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Minha Jornada<svg class="nv-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+   <div class="nv-p" id="nvp-jornada" hidden>
+    <div class="nv-col"><h3>Minha jornada</h3><span class="nv-sub">Opcional</span><ul><li><a href="../../jornada/#medalhas">Minhas medalhas</a></li><li><a href="../../jornada/#favoritos">Favoritos</a></li><li><a href="../../jornada/#continuar">Continuar de onde parei</a></li><li><a href="../../jornada/perguntas/">Perguntas do universo</a></li></ul></div>
+    <div class="nv-col"><h3>Todo dia</h3><span class="nv-sub">Escolhidos pela data</span><ul><li><a href="../../jornada/hoje/">Desafio do dia</a></li><li><a href="../../jornada/hoje/#curiosidade">Curiosidade do dia</a></li><li><a href="../../jornada/hoje/#imagem">Imagem do dia</a></li></ul></div>
+    <a class="nv-dest" href="../../jornada/" style="background-image:url(../../img/m/p_pale.jpg?v=20261218b)"><span class="nv-rot">Destaque</span><strong>Minha Jornada pelo Universo</strong><span>Medalhas, favoritos e o que você já explorou, guardados só no seu aparelho.</span></a>
+   </div></div>
+  <button type="button" class="nv-b nv-so-gaveta nv-busca-g" data-abre-busca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar no Celestia</button>
+ </div>
+ <button type="button" class="nv-busca" data-abre-busca aria-keyshortcuts="Control+K" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nv-busca-txt">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+ <div class="lv" role="group" aria-label="Nível dos textos">
+  <button id="lvB" aria-pressed="true">Iniciante</button><button id="lvA" aria-pressed="false">Avançado</button>
+ </div>
+ <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nv-buscador" id="nvBuscador" hidden data-raiz="../../" data-inicial="0">
+ <div class="nv-caixa" role="dialog" aria-modal="true" aria-labelledby="nvBuscaTit">
+  <h2 class="sr" id="nvBuscaTit">Buscar no Celestia</h2>
+  <div class="nv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="nvCampo" placeholder="Planetas, seções, páginas…" aria-label="O que você procura?" autocomplete="off" aria-controls="nvRes"><button type="button" class="nv-fechar" id="nvFechar" aria-keyshortcuts="Escape">Fechar<kbd aria-hidden="true">Esc</kbd></button></div>
+  <div class="nv-filtros" role="group" aria-label="Filtrar resultados"><button type="button" aria-pressed="true" data-f="">Tudo</button><button type="button" aria-pressed="false" data-f="Na página inicial">Página inicial</button><button type="button" aria-pressed="false" data-f="Página">Páginas</button><button type="button" aria-pressed="false" data-f="Astro">Astros</button></div>
+  <ul class="nv-res" id="nvRes" aria-label="Resultados"></ul>
+  <div class="nv-rodape"><span>↑↓ escolher · Enter abrir</span><span>A busca acontece no seu aparelho: nada é enviado.</span></div>
+ </div>
+</div>
+<main id="conteudo" tabindex="-1">
+<header class="pg-hero ss-hero">
+ <div class="ss-hero-fundo" aria-hidden="true"><img src="../../img/m/p_earthset.jpg?v=20261218b" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><ol><li><a href="../../">Início</a></li><li><a href="../../mapa-do-site/#g-missoes">Missões</a></li><li aria-current="page">Artemis</li></ol></nav>
+ <span class="kick">Missões · Em operação</span>
+  <h1>Programa <em>Artemis</em></h1>
+  <p class="lead">A volta à Lua: em abril de 2026, quatro pessoas foram mais longe da Terra do que qualquer outra na história.</p>
+  <nav class="ss-ind" aria-label="Nesta página"><ul><li><a class="ss-chip" href="#missoes">As missões</a></li><li><a class="ss-chip" href="#voo">A volta livre</a></li><li><a class="ss-chip" href="#fotos">Duas fotos da Terra</a></li><li><a class="ss-chip" href="#planos">Os planos</a></li></ul></nav>
+ </div>
+</header>
+<section class="wrap pg-sec lb ms" id="missoes" aria-labelledby="t-missoes">
+ <h2 id="t-missoes">O que já <em>aconteceu</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">datas da NASA</span></p>
+ <p class="b">Artemis é o programa da NASA para voltar à Lua. Em abril de 2026, quatro astronautas deram a volta por trás dela e foram mais longe da Terra do que qualquer pessoa antes.</p><p class="a">A Artemis II levou a primeira tripulação da nave Orion e do foguete SLS, numa trajetória de retorno livre: 9 dias, 1 hora e 32 minutos, com passagem a cerca de 6.545 km da superfície da Lua.</p>
+ <div class="ms-faixa" aria-hidden="true"><span class="ms-faixa-a">2022</span><i style="left:17.49%" title="Artemis I">1</i><i style="left:85.00%" title="Artemis II">2</i><i style="left:85.27%;bottom:13px" title="O recorde de distância">3</i><span class="ms-faixa-b">2027</span></div>
+ <ol class="ms-ev" id="artEventos"><li data-evento="art-1" data-data="2022-11-16" data-fim="2022-12-11"><details><summary><span class="ms-ev-d">16 de novembro de 2022 a 11 de dezembro de 2022</span> <strong>Artemis I</strong></summary><p class="b so-b">O foguete SLS e a nave Orion voam pela primeira vez, sem ninguém a bordo: 25 dias e meio, passando além da Lua.</p></details></li><li data-evento="art-2" data-data="2026-04-01" data-fim="2026-04-10"><details><summary><span class="ms-ev-d">1º a 10 de abril de 2026</span> <strong>Artemis II</strong></summary><p class="b so-b">Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen dão a volta por trás da Lua, sem pousar. São as primeiras pessoas a ir até lá em mais de 50 anos.</p></details></li><li data-evento="art-2-recorde" data-data="2026-04-06"><details><summary><span class="ms-ev-d">6 de abril de 2026</span> <strong>O recorde de distância</strong></summary><p class="b so-b">Atrás da Lua, a tripulação chega a 406.771 quilômetros da Terra. O recorde anterior era da Apollo 13, de 1970.</p></details></li></ol>
+</section>
+<section class="wrap pg-sec lb ms" id="voo" aria-labelledby="t-voo">
+ <h2 id="t-voo">A volta <em>livre</em></h2>
+ <p class="pg-selos"><span class="nv-s sim">simulação do Celestia, não é a rota real</span></p>
+ <p class="b">A Artemis II não precisava ligar o motor principal para voltar: depois de passar por trás da Lua, a gravidade trazia a nave para casa. Escolha a velocidade da partida e veja o que acontece.</p><p class="a">Três corpos no plano: a nave sente a gravidade da Terra e da Lua, que giram em volta do centro de massa comum. A partida é a 185 km de altura, com a direção fixada pelo Celestia. A conta anda passo a passo (Runge-Kutta de quarta ordem) e para depois de 20 dias de voo.</p>
+ <div class="ce-cal-ctl ms-ctl">
+  <label class="mt-campo lb-campo up-halo">Velocidade da partida <input type="range" id="artV" min="10860" max="11020" step="1" value="10900" aria-valuetext="—"><output id="artVV" for="artV">—</output></label>
+  <button type="button" class="btn" id="artMenos" aria-label="Diminuir 1 metro por segundo">−1</button><button type="button" class="btn" id="artMais" aria-label="Aumentar 1 metro por segundo">+1</button>
+  <button type="button" class="btn pri" id="artSoltar">Partir</button>
+ </div>
+ <figure class="lb-fig ms-fig">
+  <svg class="ms-orb ms-art" id="artDes" viewBox="0 0 480 480" role="img" aria-labelledby="artDesT artDesD"><title id="artDesT">Caminho da nave entre a Terra e a Lua</title><desc id="artDesD">—</desc><rect class="up-f" x="0" y="0" width="480" height="480" rx="12"/><circle class="up-eixo-r" cx="240" cy="240" r="192.2" fill="none"/><circle class="ms-art-perto" id="artPerto" cx="432.2" cy="240" r="6" opacity="0"/><path class="ms-rota" id="artRota" d=""/><circle class="ms-terra" cx="240" cy="240" r="9"/><circle class="ms-art-lua" id="artLua" cx="432.2" cy="240" r="6"/><circle class="ms-hst" id="artNave" cx="240" cy="240" r="4"/></svg>
+  <figcaption class="cred">A Terra fica parada no centro; o tracejado é o caminho da Lua, e o contorno mostra onde ela estava quando a nave passou mais perto. Distâncias em escala; Terra, Lua e nave desenhadas maiores.</figcaption>
+ </figure>
+ <p class="lb-status" id="artRes" role="status">—</p>
+ <div class="lb-exp"><h3>Experimente</h3><ul><li><details><summary>Procure a velocidade em que a nave dá a volta na Lua e chega à Terra em cerca de 8 dias. Depois mude só 10 metros por segundo. O que acontece?</summary><p>Perto de 10.951 metros por segundo, a nave volta em 8 dias. Com 10 a menos, ela bate na Lua! Por isso as naves de verdade fazem pequenas correções no caminho.</p></details></li><li><details><summary>A Artemis II foi mais longe que a Apollo 13. A Lua se afastou?</summary><p>Não foi por isso. A distância da Lua chega a variar 42 mil quilômetros, porque a órbita dela é oval. O recorde depende do dia da viagem e de quão longe atrás da Lua a nave passa.</p></details></li></ul></div>
+ <details class="lb-simpl"><summary>O que foi simplificado</summary><ul><li>A Lua anda num círculo, sempre à mesma distância, e tudo acontece no mesmo plano. Na realidade, a órbita dela é oval e inclinada.</li><li>A direção da partida foi escolhida para que uma das velocidades imite a viagem da Artemis II: 8 dias da partida até a chegada e passagem a mais de 6 mil km da Lua.</li><li>A simulação para quando a nave encontra o ar da Terra; se ela chegaria no ângulo certo para pousar é outra conta. As naves de verdade corrigem o caminho com os motores.</li><li>O Sol, que também puxa um pouco, ficou de fora.</li></ul></details>
+</section>
+<section class="wrap pg-sec lb ms" id="fotos" aria-labelledby="t-fotos">
+ <h2 id="t-fotos">Duas fotos <em>de casa</em></h2>
+ <p class="pg-selos"><span class="nv-s obs">fotos da NASA</span></p>
+ <p class="b">Duas fotos, 57 anos de diferença. Em 1968, a tripulação da Apollo 8 viu a Terra nascer sobre a Lua. Em 2026, a da Artemis II viu a Terra se pôr atrás dela.</p><p class="a">Na Lua, a Terra quase não sai do lugar no céu; ela só nasce e se põe para quem está em órbita ou passando por trás. A foto da Artemis II foi feita às 18h41 de 6 de abril de 2026, no horário da costa leste dos Estados Unidos.</p>
+ <div class="lu-grade lu-n2"><figure class="lu-foto"><img src="../../img/m/p_earthrise.jpg?v=20261218b" width="800" height="800" alt="1968, Apollo 8: a Terra nasce sobre a Lua" loading="lazy" decoding="async"><figcaption class="cred">Fotografia. Crédito: NASA · <a href="https://images.nasa.gov/details/as08-14-2383" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure><figure class="lu-foto"><img src="../../img/m/p_earthset.jpg?v=20261218b" width="800" height="533" alt="2026, Artemis II: a Terra, em fatia crescente, some atrás da borda da Lua" loading="lazy" decoding="async"><figcaption class="cred">Fotografia. Crédito: NASA · <a href="https://images.nasa.gov/details/art002e009288" target="_blank" rel="noopener">fonte oficial ↗<span class="sr"> (abre em nova aba)</span></a></figcaption></figure></div>
+</section>
+<section class="wrap pg-sec lb ms" id="planos" aria-labelledby="t-planos">
+ <h2 id="t-planos">O que vem <em>depois</em></h2>
+ <p class="pg-selos"><span class="nv-s prev">previsão da NASA, lida em 26/12/2026</span></p>
+ <p class="b">Os próximos passos são planos, e planos mudam. Em dezembro de 2026, a NASA previa testar os módulos de pouso perto da Terra em 2027 e pousar na Lua em 2028.</p><p class="a">Previsão lida nas páginas da NASA em 26 de dezembro de 2026. As datas da Artemis já mudaram várias vezes; confira a página oficial.</p>
+ <ul class="ms-planos"><li><strong>Artemis III</strong> <span class="ms-ev-d">prevista para 2027</span><br>Quatro astronautas testam, em volta da Terra, o encontro da nave Orion com os módulos de pouso.</li><li><strong>Artemis IV</strong> <span class="ms-ev-d">prevista para 2028</span><br>O primeiro pouso com pessoas na Lua desde 1972.</li><li><strong>Artemis V</strong> <span class="ms-ev-d">prevista para 2028</span><br>O segundo pouso do programa.</li></ul>
+ <details class="ss-fontes"><summary>Fontes (12)</summary><ul><li><a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank" rel="noopener">Artemis II<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" target="_blank" rel="noopener">NASA Welcomes Record-Setting Artemis II Moonfarers Back to Earth<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/" target="_blank" rel="noopener">NASA's Artemis II Crew Eclipses Record for Farthest Human Spaceflight<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/missions/artemis/nasas-first-flight-with-crew-important-step-on-long-term-return-to-the-moon-missions-to-mars/" target="_blank" rel="noopener">NASA's First Flight With Crew Important Step on Long-term Return to the Moon, Missions to Mars<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">Moon Fact Sheet<span class="sr"> (abre em nova aba)</span></a> · NASA NSSDCA, consultada em 26/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">Planetary Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">Planetary Satellite Physical Parameters<span class="sr"> (abre em nova aba)</span></a> · NASA JPL Solar System Dynamics, consultada em 19/12/2026</li><li><a href="https://images.nasa.gov/details/as08-14-2383" target="_blank" rel="noopener">AS08-14-2383: Earthrise<span class="sr"> (abre em nova aba)</span></a> · NASA Image and Video Library, consultada em 26/12/2026</li><li><a href="https://images.nasa.gov/details/art002e009288" target="_blank" rel="noopener">art002e009288: Earthset<span class="sr"> (abre em nova aba)</span></a> · NASA Image and Video Library, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener">Artemis<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/mission/artemis-iii/" target="_blank" rel="noopener">Artemis III<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li><li><a href="https://www.nasa.gov/mission/artemis-i/" target="_blank" rel="noopener">Artemis I<span class="sr"> (abre em nova aba)</span></a> · NASA, consultada em 26/12/2026</li></ul></details>
+ <noscript><p>A simulação é feita no seu aparelho e precisa de JavaScript; o resto da página não precisa.</p></noscript>
+</section>
+<section class="wrap pg-sec pg-cont" aria-labelledby="t-continuar">
+ <h2 id="t-continuar">Continue <em>explorando</em></h2>
+ <ul class="pg-cartoes"><li><a class="pg-cartao" href="../../missoes/apollo/"><span class="pg-cartao-img"><img src="../../img/m/p_jipe_lunar.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Apollo</strong><span>As doze pessoas que andaram na Lua.</span></span></a></li><li><a class="pg-cartao" href="../../laboratorio/orbitas-e-gravitacao/"><span class="pg-cartao-img"><img src="../../img/m/p_earth.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Órbitas e gravitação</strong><span>Por que uma nave cai em volta de um planeta.</span></span></a></li><li><a class="pg-cartao" href="../../missoes/linha-do-tempo/"><span class="pg-cartao-img"><img src="../../img/m/p_voyager2_1977.jpg?v=20261218b" alt="" width="400" height="225" loading="lazy" decoding="async"></span><span class="pg-cartao-txt"><strong>Linha do tempo das missões</strong><span>De 1957 a hoje.</span></span></a></li></ul>
+</section>
+</main>
+<footer class="pg-rod">
+ <div class="wrap">
+  <a class="logo" href="../../"><i></i>Celestia</a>
+  <nav aria-label="Rodapé"><ul><li><a href="../../">Página inicial</a></li><li><a href="../../sobre/">Sobre o Celestia</a></li><li><a href="../../mapa-do-site/">Mapa do site</a></li><li><a href="../../referencias/">Referências científicas</a></li><li><a href="../../creditos.html">Créditos e licenças</a></li><li><a href="../../privacidade.html">Privacidade</a></li></ul></nav>
+  <p class="cred">Sem cookies, sem rastreadores, sem cadastro. Código, textos e identidade visual do Celestia: todos os direitos reservados. Imagens e recursos de terceiros seguem as próprias licenças, indicadas em <a href="../../creditos.html">Créditos e licenças</a>.</p>
+ </div>
+</footer>
+<script type="module" src="../../js/paginas/artemis.js?v=9e0dcd1f08"></script>
+<script src="../../js/navegacao.js?v=84ca1eede9" defer></script>
+</body>
+</html>

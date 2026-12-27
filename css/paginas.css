@@ -4525,3 +4525,1200 @@ body.pg[data-lv=c] main .lb-nc {
     font-size: 24px;
   }
 }
+.pg .nv-s.prev {
+  color: #ffe066;
+  border-color: rgba(255, 224, 102, .45);
+}
+.pg main .ms-orb-2 {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.5;
+}
+.pg main .ms-lua {
+  margin: 16px auto;
+  max-width: 620px;
+}
+.pg main .ms-lua-q {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.pg main .ms-lua-q img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pg main .ms-lua-q svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pg main #apoPontos g {
+  cursor: pointer;
+}
+.pg main .ms-apo-area {
+  fill: transparent;
+}
+.pg main .ms-apo-p {
+  fill: var(--ice);
+  stroke: #05060a;
+  stroke-width: 4;
+}
+.pg main .ms-apo-t {
+  fill: #fff;
+  font-size: 34px;
+  font-weight: 700;
+  stroke: #05060a;
+  stroke-width: 7;
+  paint-order: stroke;
+}
+.pg main .ms-apo-sel .ms-apo-p {
+  fill: var(--coral);
+  r: 16px;
+}
+.pg main .ms-tr-sel {
+  background: rgba(255, 143, 112, .12);
+}
+.pg main .ms-apo-bar {
+  fill: var(--ice);
+}
+.pg main .ms-apo-v {
+  fill: var(--ink);
+  font-size: 13px;
+}
+.pg main .ms-chao {
+  stroke: var(--mute);
+  stroke-width: 2;
+}
+.pg main .ms-cabo {
+  fill: #c98d4e;
+}
+.pg main .ms-ferro {
+  fill: #c9d3e0;
+}
+.pg main .ms-pena {
+  fill: #e9d9c0;
+}
+.pg main .ms-pena-e {
+  stroke: #8a6d4a;
+  stroke-width: 1.5;
+  fill: none;
+}
+.pg main .ms-art {
+  max-width: 480px;
+}
+.pg main .ms-rota {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.pg main .ms-art-lua {
+  fill: #cfd4de;
+}
+.pg main .ms-art-perto {
+  fill: none;
+  stroke: #cfd4de;
+  stroke-width: 1.5;
+}
+.pg main .ms-tab-n td:nth-child(n+5),
+.pg main .ms-tab-n th[scope=row] {
+  white-space: nowrap;
+}
+.pg main .ms-planos {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  gap: 10px;
+}
+.pg main .ms-planos li {
+  border: 1px dashed var(--line2);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+@media (max-width: 560px) {
+  .pg main .ms-apo-g .up-t,
+  .pg main .ms-apo-v {
+    font-size: 21px;
+  }
+  .pg main .ms-apo-t {
+    font-size: 44px;
+  }
+}
+.pg main .ms-mapa {
+  margin: 16px 0;
+}
+.pg main .ms-mapa-q {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pg main .ms-mapa-q img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pg main .ms-mapa-q svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pg main #marPontos g {
+  cursor: pointer;
+}
+.pg main .ms-mar-p {
+  stroke-width: 2.5;
+}
+.pg main .ms-apo-sel .ms-mar-p {
+  fill: #fff;
+  r: 11px;
+}
+.pg main .ms-mar-t {
+  font-size: 22px;
+  stroke-width: 5;
+}
+.pg main .ms-mar-c,
+.pg main .ms-mar-q {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.pg main .ms-mar-q {
+  stroke: var(--coral);
+}
+.pg main .ms-mar-pc {
+  fill: var(--ice);
+}
+.pg main .ms-mar-pq {
+  fill: var(--coral);
+}
+.pg main .ms-mar-l {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.pg main .ms-mar-bm {
+  fill: var(--coral);
+}
+.pg main .ms-mar-bt {
+  fill: var(--ice);
+}
+.pg main .ms-mar-est {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-weight: 600;
+}
+.pg main #marTab td:nth-child(-n+5) {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .pg main .ms-mar-t {
+    font-size: 34px;
+  }
+  .pg main .ms-mar-p {
+    r: 11px;
+  }
+}
+.pg main .ms-iss-mar {
+  fill: #1d4f80;
+}
+.pg main .ms-iss-esc {
+  fill: rgba(3, 5, 10, .72);
+}
+.pg main .ms-iss-sombra {
+  fill: rgba(255, 255, 255, .05);
+}
+.pg main .ms-iss-p {
+  fill: #ffd98a;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.pg main .ms-iss-noite {
+  fill: #5b6b85;
+}
+.pg main .ms-iss-fundo {
+  fill: rgba(255, 255, 255, .08);
+}
+.pg main .ms-oni-nave {
+  fill: #eef0f5;
+  stroke: #0a0c13;
+  stroke-width: 1;
+}
+.pg main .ms-oni-tan {
+  fill: #d9803f;
+}
+.pg main .ms-oni-fog {
+  fill: #cfd4de;
+}
+.pg main .ms-bra-eq {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.pg main .ms-bra-foto canvas {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 2/1;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+.pg main .ms-f-livre {
+  max-width: 620px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pg main .ms-f-livre .lu-foto {
+  background: none;
+}
+.pg main .ms-f-livre .lu-foto img {
+  aspect-ratio: auto;
+  max-height: 560px;
+  border-radius: 14px;
+  object-position: left;
+  background: none;
+}
+.pg main .ms-f-livre .lu-foto figcaption {
+  background: none;
+  padding: 10px 4px 0;
+}
+.pg main .jo > p {
+  max-width: 62ch;
+}
+.pg main .jo h3 {
+  margin: 28px 0 12px;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+}
+.pg main .jo-crianca {
+  color: var(--mute);
+  font-size: 15px;
+}
+.pg main .jo-meds,
+.pg main .jo-obs,
+.pg main .jo-areas,
+.pg main .jo-favs,
+.pg main .jo-ops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg main .jo-meds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .pg main .jo-meds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pg main .jo-med {
+    padding: 16px 10px;
+  }
+}
+.pg main .jo-med {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 22px 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+}
+.pg main .jo-med-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--line2);
+  margin-bottom: 6px;
+}
+.pg main .jo-med-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(.6);
+}
+.pg main .jo-med strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.pg main .jo-med .b {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pg main .jo-med-st {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg main .jo-tem {
+  border-color: rgba(166, 216, 255, .5);
+}
+.pg main .jo-tem .jo-med-img {
+  border-color: var(--ice);
+}
+.pg main .jo-tem .jo-med-img img {
+  filter: none;
+}
+.pg main .jo-tem .jo-med-st {
+  color: var(--ice);
+  font-weight: 600;
+}
+.pg main .jo-area {
+  border-top: 1px solid var(--line);
+}
+.pg main .jo-area:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pg main .jo-area summary {
+  cursor: pointer;
+  padding: 16px 4px;
+}
+.pg main .jo-area summary strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 24px;
+  margin-right: 12px;
+}
+.pg main .jo-conta,
+.pg main .jo-ok {
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .jo-ok {
+  color: var(--ice);
+}
+.pg main .jo-area ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 18px;
+  columns: 3 240px;
+  column-gap: 28px;
+}
+.pg main .jo-area li {
+  break-inside: avoid;
+  padding: 5px 0;
+}
+.pg main .jo-favs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  max-width: 640px;
+}
+.pg main .jo-obs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px 28px;
+  margin-top: 20px;
+}
+.pg main .jo-obs li {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.pg main .jo-obs label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.pg main .jo-obs p {
+  margin: 6px 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.pg main .jo input[type=checkbox] {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--ice);
+}
+.pg main .jo-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  min-height: 32px;
+}
+.pg main .jo-acoes .btn {
+  margin: 0 10px 12px 0;
+}
+.pg main .jo-certeza {
+  border: 1px solid var(--coral);
+  border-radius: 18px;
+  padding: 16px 18px 6px;
+  margin: 6px 0 18px;
+  max-width: 480px;
+}
+.pg main .jo-certeza p {
+  margin: 0 0 12px;
+}
+.pg main .jo .btn,
+.pg main .jo-dia .btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+.pg main .jo-dia .btn:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.pg main .jo-dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+.pg main .jo-dia p {
+  margin: 0;
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+}
+.pg main .jo-q,
+.pg main .jo-cur {
+  max-width: 760px;
+  margin: 18px 0 26px;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+}
+.pg main .jo-q h3,
+.pg main .jo-cur h3 {
+  margin: 4px 0 18px;
+  font-size: clamp(24px, 3.4vw, 32px);
+}
+.pg main .jo-tema {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .jo-ops {
+  display: grid;
+  gap: 10px;
+}
+.pg main .jo-op {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.pg main .jo-op:hover {
+  border-color: var(--ice);
+}
+.pg main .jo-op[aria-disabled=true] {
+  cursor: default;
+  border-color: var(--line);
+}
+.pg main .jo-op.jo-boa {
+  border-color: var(--ice);
+  color: var(--ice);
+  font-weight: 600;
+}
+.pg main .jo-op.jo-ruim {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.pg main .jo-ver {
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+.pg main .jo-ver:empty {
+  display: none;
+}
+.pg main .jo-exp {
+  margin-top: 10px;
+}
+.pg main .jo-exp summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--ice);
+}
+.pg main .jo-temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.pg main .jo-temas .btn[aria-pressed=true] {
+  border-color: var(--ice);
+  color: var(--ice);
+}
+.pg main .jo-anda {
+  color: var(--mute);
+  margin: 18px 0 0;
+}
+.pg main .jo-img {
+  margin: 18px 0;
+  max-width: 900px;
+}
+.pg main .jo-img img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 18px;
+  background: #000;
+}
+.pg main .jo-img figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.pg main .jo-img figcaption strong {
+  font-family:
+    "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  font-weight: 400;
+  font-size: 24px;
+}
+.pg main #issHoraV {
+  display: inline-block;
+  min-width: 6.2em;
+  font-variant-numeric: tabular-nums;
+}
+.pg main #puFaseV {
+  display: inline-block;
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+}
+.pg main #issPassar {
+  min-width: 150px;
+  justify-content: center;
+}
+body.pg[data-lv=a] main .so-b {
+  display: revert;
+}
+.pg main .ap-topo {
+  padding-top: 34px;
+}
+.pg main .ap-procura {
+  max-width: 560px;
+}
+.pg main .ap-procura label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.pg main .ap-procura input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 18px;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  color-scheme: dark;
+}
+.pg main .ap-conta {
+  margin: 10px 0 0;
+  min-height: 1.5em;
+  color: var(--ice);
+  font-size: 15px;
+}
+.pg main .gl-letras ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.pg main .gl-letras .ss-chip {
+  padding: 5px 14px;
+  min-width: 44px;
+  justify-content: center;
+}
+.pg main .en-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 14px;
+}
+.pg main .en-item {
+  display: flex;
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+  min-width: 0;
+}
+.pg main .en-foto {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+.pg main .en-sem {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+  font:
+    400 34px/1 "Instrument Serif",
+    "Instrument Reserva",
+    Georgia,
+    serif;
+  color: var(--ice);
+}
+.pg main .en-txt {
+  min-width: 0;
+  flex: 1;
+}
+.pg main .en-txt h3 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.1;
+}
+.pg main .en-tipo {
+  margin: 2px 0 10px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .en-txt .b,
+.pg main .en-txt .a,
+.pg main .gl-item .b,
+.pg main .gl-item .a {
+  margin: 0 0 12px;
+  color: #cfd5e2;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.pg main .en-ficha summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--ice);
+  font-size: 15px;
+  min-height: 24px;
+}
+.pg main .en-ficha .ss-ficha {
+  margin: 8px 0 14px;
+}
+.pg main .en-txt .ss-fontes,
+.pg main .gl-item .ss-fontes {
+  border: 0;
+  padding: 0;
+}
+.pg main .en-txt .ss-fontes summary,
+.pg main .gl-item .ss-fontes summary {
+  padding: 8px 0;
+}
+.pg main .en-ver,
+.pg main .gl-ver {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.pg main .gl-grupo {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 0 24px;
+  padding-top: 34px;
+  padding-bottom: 0;
+}
+.pg main .gl-grupo h2 {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 92px);
+  line-height: .9;
+  color: var(--ice);
+}
+.pg main .gl-item {
+  padding: 6px 0 26px;
+  scroll-margin-top: 100px;
+  max-width: 760px;
+}
+.pg main .gl-item + .gl-item {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.pg main .gl-item h3 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.pg main .gl-item:target h3,
+.pg main .en-item:target h3,
+.pg main .ap-hb:target h3 {
+  color: var(--ice);
+}
+.pg main .ap-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.pg main .ap-links a,
+.pg main .en-ver a,
+.pg main .gl-ver a,
+.pg main .ap-rot a {
+  display: inline-block;
+  padding: 4px 0;
+}
+.pg main .ap-roteiro {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+.pg main .ap-roteiro:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.pg main .ap-roteiro > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.pg main .ap-roteiro > details > summary::-webkit-details-marker {
+  display: none;
+}
+.pg main .ap-roteiro > details > summary::after {
+  content: "+";
+  margin-left: auto;
+  font:
+    300 32px/1 Inter,
+    "Inter Reserva",
+    sans-serif;
+  color: var(--ice);
+}
+.pg main .ap-roteiro > details[open] > summary::after {
+  content: "−";
+}
+.pg main .ap-rot-foto {
+  flex: none;
+}
+.pg main .ap-rot-foto img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.pg main .ap-roteiro h3 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+}
+.pg main .ap-roteiro h3 span,
+.pg main .ap-hb h3 span {
+  display: block;
+  margin-top: 6px;
+  font:
+    400 15px/1.4 Inter,
+    "Inter Reserva",
+    sans-serif;
+  color: var(--mute);
+}
+.pg main .ap-corpo {
+  max-width: 760px;
+  padding: 4px 4px 34px 96px;
+  color: #cfd5e2;
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.pg main .ap-corpo h4 {
+  margin: 28px 0 10px;
+  font:
+    600 17px/1.4 Inter,
+    "Inter Reserva",
+    sans-serif;
+  color: var(--ink);
+}
+.pg main .ap-corpo ol,
+.pg main .ap-perg,
+.pg main .ap-hab {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+}
+.pg main .ap-perg strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+.pg main .ap-mat {
+  margin: 0 0 12px;
+}
+.pg main .ap-corpo .mc-aviso {
+  margin: 26px 0;
+}
+.pg main .ap-corpo .ss-fontes {
+  margin-top: 26px;
+}
+.pg main .ap-imprimir {
+  margin-top: 20px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+.pg main .ap-escala {
+  margin-top: 18px;
+  border-collapse: collapse;
+  min-width: min(100%, 420px);
+}
+.pg main .ap-escala th,
+.pg main .ap-escala td {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.pg main .ap-hbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+.pg main .ap-hb {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+  color: #cfd5e2;
+  line-height: 1.6;
+}
+.pg main .ap-hb h3 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.pg main .ap-hb blockquote {
+  margin: 0 0 14px;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--line2);
+  font-size: 16px;
+}
+.pg main .ap-hb blockquote p {
+  margin: 0;
+}
+.pg main .ap-hb .ap-pag {
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.pg main .ap-hb .ap-rot {
+  margin: 4px 0 0;
+}
+.pg main .ap-alc {
+  font-weight: 600;
+  color: var(--ink);
+}
+.pg main .ap-direto {
+  color: var(--ice);
+}
+.pg main .ap-decks {
+  display: grid;
+  gap: 34px;
+  margin-top: 8px;
+}
+.pg main .ap-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 18px 34px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 34px;
+  scroll-margin-top: 100px;
+}
+.pg main .ap-capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.pg main .ap-dt h3 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.05;
+}
+.pg main .ap-dt > p {
+  color: #cfd5e2;
+  line-height: 1.6;
+}
+.pg main .ap-dt .btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.pg main .ap-lista > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--ice);
+  min-height: 24px;
+}
+.pg main .ap-quadros {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.pg main .ap-q {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.pg main .ap-q > img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.pg main .ap-q h4 {
+  margin: 0 0 6px;
+  font:
+    600 17px/1.35 Inter,
+    "Inter Reserva",
+    sans-serif;
+}
+.pg main .ap-q p {
+  margin: 0 0 6px;
+  line-height: 1.55;
+  color: #cfd5e2;
+}
+.pg main .ap-q .cred {
+  color: var(--mute);
+}
+.pg main .ap-ops {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+.pg main .ap-resp summary {
+  cursor: pointer;
+  color: var(--ice);
+  padding: 6px 0;
+  min-height: 24px;
+}
+.pg main .ap-palco {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #05060a;
+  color: var(--ink);
+  overflow: hidden;
+}
+.pg main .ap-palco[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.pg main .ap-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pg main .ap-palco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(5, 6, 10, .97) 12%,
+      rgba(5, 6, 10, .86) 48%,
+      rgba(5, 6, 10, .12) 92%);
+  pointer-events: none;
+}
+.pg main .ap-meio {
+  position: relative;
+  z-index: 1;
+  overflow: auto;
+  display: flex;
+  padding: clamp(20px, 5vw, 90px) clamp(20px, 6vw, 110px) clamp(12px, 2vw, 30px);
+}
+.pg main .ap-meio .ap-qt {
+  margin-top: auto;
+  max-width: 1300px;
+}
+.pg main .ap-meio h2 {
+  margin: 0 0 .3em;
+  font-size: clamp(38px, 6.6vw, 120px);
+  line-height: 1;
+  outline: 0;
+}
+.pg main .ap-meio p,
+.pg main .ap-meio li {
+  font-size: clamp(20px, 2.7vw, 46px);
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 .4em;
+  max-width: none;
+}
+.pg main .ap-meio .cred {
+  font-size: clamp(12px, 1vw, 16px);
+  color: #c3cad8;
+  margin: .8em 0 0;
+}
+.pg main .ap-meio .ap-ops {
+  padding-left: clamp(28px, 3.8vw, 66px);
+}
+.pg main .ap-meio .ap-qt {
+  text-shadow: 0 0 .6em rgba(5, 6, 10, .9);
+}
+.pg main .ap-palco.ap-pergunta::after {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(5, 6, 10, .97) 30%,
+      rgba(5, 6, 10, .72) 100%);
+}
+.pg main .ap-meio summary {
+  font-size: clamp(18px, 2vw, 32px);
+}
+.pg main .ap-barra {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px clamp(16px, 6vw, 110px) 18px;
+}
+.pg main .ap-barra p {
+  margin: 0 6px;
+  min-width: 5.5em;
+  text-align: center;
+  color: #c3cad8;
+  font-variant-numeric: tabular-nums;
+}
+.pg main .ap-barra .btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 9px 16px;
+  background: rgba(8, 10, 16, .7);
+}
+.pg main .ap-barra .btn[aria-disabled=true] {
+  opacity: .55;
+  cursor: default;
+}
+.pg main #apSair {
+  margin-left: auto;
+}
+@media (max-width: 860px) {
+  .pg main .en-lista,
+  .pg main .ap-hbs,
+  .pg main .ap-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg main .gl-grupo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg main .gl-grupo h2 {
+    margin-bottom: 12px;
+  }
+  .pg main .ap-corpo {
+    padding-left: 4px;
+  }
+  .pg main .ap-rot-foto img {
+    width: 56px;
+    height: 56px;
+  }
+  .pg main .ap-barra {
+    gap: 8px;
+    padding: 10px 14px 14px;
+  }
+  .pg main .ap-barra p {
+    margin: 0;
+    min-width: 4.6em;
+    font-size: 14px;
+  }
+  .pg main .ap-barra .btn {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+@media print {
+  .pg-professores.ap-um {
+    background: #fff !important;
+  }
+  .pg-professores.ap-um > *:not(main),
+  .pg-professores.ap-um main > *:not(#roteiros),
+  .pg-professores.ap-um #roteiros > *:not([data-imprimir]),
+  .pg-professores.ap-um .ap-imprimir,
+  .pg-professores.ap-um .ap-rot-foto,
+  .pg-professores.ap-um .ss-fontes {
+    display: none !important;
+  }
+  .pg-professores.ap-um main * {
+    color: #000 !important;
+    border-color: #999 !important;
+    background: none !important;
+  }
+  .pg-professores.ap-um main .ap-corpo {
+    padding: 0;
+    max-width: none;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .pg-professores.ap-um main .ap-roteiro > details > summary::after {
+    display: none;
+  }
+  .pg-professores.ap-um main a {
+    text-decoration: none;
+  }
+  .pg-professores.ap-um main .ap-escala {
+    break-inside: avoid;
+  }
+}
