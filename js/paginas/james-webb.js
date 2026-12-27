@@ -38,7 +38,7 @@ export function fimDoPasso(i, dura) {
   const tot = dura.reduce((a, b) => a + b, 0);
   return dura.slice(0, i + 1).reduce((a, b) => a + b, 0) / tot;
 }
-import { prepararNave } from "./nave-3d.js?v=0e55bf6865";
+import { prepararNave } from "./nave-3d.js?v=1913e50eac";
 const $ = (id) => document.getElementById(id);
 const nf = (x, n = 0) => x.toLocaleString("pt-BR", { maximumFractionDigits: n, minimumFractionDigits: n });
 if ($("webT")) {

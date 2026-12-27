@@ -9,6 +9,31 @@ export function luz(x, y, lado, fase) {
   const z = Math.sqrt(Math.max(0, 1 - x * x - y * y)), a = lado * RAD, i = fase * RAD;
   return (-x * Math.sin(a) + y * Math.cos(a)) * Math.sin(i) + z * Math.cos(i);
 }
+export function pintarDisco(px, N, v, mapa) {
+  const R = N / 2 - 6, a = v.polo * RAD, ca = Math.cos(a), sa = Math.sin(a), b = v.lib.latitude * RAD, cb = Math.cos(b), sb = Math.sin(b), lon0 = v.lib.longitude + 540;
+  const l = v.lado * RAD, i = v.fase * RAD, lx = -Math.sin(l) * Math.sin(i), ly = Math.cos(l) * Math.sin(i), lz = Math.cos(i), W = mapa && mapa.width, H = mapa && mapa.height;
+  for (let j = 0, q = 0; j < N; j++) {
+    const y = (N / 2 - j - 0.5) / R;
+    for (let k = 0; k < N; k++, q += 4) {
+      const x = (k + 0.5 - N / 2) / R, r2 = x * x + y * y;
+      if (r2 > 1) continue;
+      const z = Math.sqrt(1 - r2);
+      let c0 = 176, c1 = 172, c2 = 166;
+      if (mapa) {
+        const u = x * ca + y * sa, w = -x * sa + y * ca, lon = (lon0 + Math.atan2(u, z * cb - w * sb) / RAD) % 360 - 180, lat = Math.asin(Math.max(-1, Math.min(1, w * cb + z * sb))) / RAD;
+        const m = (Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.floor((lon + 180) / 360 * W) % W) * 4;
+        c0 = mapa.data[m];
+        c1 = mapa.data[m + 1];
+        c2 = mapa.data[m + 2];
+      }
+      const f = x * lx + y * ly + z * lz, br = 0.07 + 1.02 * Math.min(1, Math.max(0, f * 5 + 0.1)) * (0.72 + 0.28 * Math.max(0, f));
+      px[q] = c0 * br;
+      px[q + 1] = c1 * br;
+      px[q + 2] = c2 * br;
+      px[q + 3] = 255 * Math.min(1, (1 - Math.sqrt(r2)) * R);
+    }
+  }
+}
 import { instanteLocal } from "./hora-local.js?v=49e22c62d6";
 import { iluminada, nomeDaFase } from "./fases-da-lua.js?v=d8c2e96b95";
 import { rumo } from "./ceu-da-sua-cidade.js?v=52d7f640d7";
@@ -22,25 +47,12 @@ if ($("lhTela")) {
     marcada = 0;
     const v = ultimaVista;
     if (!v) return;
-    const im = g.createImageData(N, N), R = N / 2 - 6;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const x = (i + 0.5 - N / 2) / R, y = (N / 2 - j - 0.5) / R, s = naSuperficie(x, y, v.polo, v.lib);
-      if (!s) continue;
-      let c = [176, 172, 166];
-      if (mapa) {
-        const k = (Math.min(mapa.height - 1, Math.floor((90 - s.lat) / 180 * mapa.height)) * mapa.width + Math.floor((s.lon + 180) / 360 * mapa.width) % mapa.width) * 4;
-        c = [mapa.data[k], mapa.data[k + 1], mapa.data[k + 2]];
-      }
-      const f = luz(x, y, v.lado, v.fase), b = 0.07 + 1.02 * Math.min(1, Math.max(0, f * 5 + 0.1)) * (0.72 + 0.28 * Math.max(0, f)), borda = Math.min(1, (1 - Math.hypot(x, y)) * R), q = (j * N + i) * 4;
-      im.data[q] = c[0] * b;
-      im.data[q + 1] = c[1] * b;
-      im.data[q + 2] = c[2] * b;
-      im.data[q + 3] = 255 * borda;
-    }
+    const im = g.createImageData(N, N);
+    pintarDisco(im.data, N, v, mapa);
     g.putImageData(im, 0, 0);
     tela.dataset.pintada = mapa ? "mapa" : "lisa";
   };
-  const E = window.CelestiaEfemerides, sel = $("lhCidade"), inD = $("lhData"), inH = $("lhHora"), tela = $("lhTela"), N = tela.width, g = tela.getContext("2d");
+  const E = window.CelestiaEfemerides, sel = $("lhCidade"), inD = $("lhData"), inH = $("lhHora"), tela = $("lhTela"), N = tela.width, g = tela.getContext("2d", { willReadFrequently: true });
   const pad = (n) => String(n).padStart(2, "0"), n0 = (v) => Math.round(v).toLocaleString("pt-BR");
   const cid = () => {
     const o = sel.selectedOptions[0];
@@ -48,7 +60,10 @@ if ($("lhTela")) {
   };
   const fmt = (op, d, fuso) => new Intl.DateTimeFormat("pt-BR", { timeZone: fuso, ...op }).format(d);
   const NOME = { nova: "Lua nova", quarto_crescente: "Quarto crescente", cheia: "Lua cheia", quarto_minguante: "Quarto minguante" };
-  let mapa = null, marcada = 0, ultimaVista = null;
+  let mapa = null, marcada = 0, ultimaVista = null, esperando = true;
+  const marcar = () => {
+    if (!marcada && !esperando) marcada = requestAnimationFrame(pintar);
+  };
   if (!E) $("lhRes").textContent = "O motor de cálculo não carregou; recarregue a página.";
   else {
     let calcular = function() {
@@ -62,7 +77,7 @@ if ($("lhTela")) {
       const il = E.iluminacao("lua", t), lib = E.libracao(t), v = E.vistaDaLua(t, o), pz = E.posicao("lua", t, o), np = E.nascerPor("lua", meia, o);
       const elong = il.crescendo ? 180 - il.angulo_de_fase_graus : 180 + il.angulo_de_fase_graus, h = v.altura_graus;
       ultimaVista = { polo: v.polo_graus, lado: v.lado_iluminado_graus, fase: il.angulo_de_fase_graus, lib };
-      if (!marcada) marcada = requestAnimationFrame(pintar);
+      marcar();
       $("lhNome").textContent = nomeDaFase(elong);
       $("lhRes").textContent = `${Math.round(il.fracao * 100)}% iluminada, ${il.crescendo ? "crescendo" : "minguando"}. Em ${c.nome}, ${h > 0 ? `a ${Math.round(h)}° de altura, para o ${rumo(pz.azimute_graus)}` : "abaixo do horizonte nesta hora"}.`;
       const hh = (d) => d ? fmt({ hour: "2-digit", minute: "2-digit" }, d, c.fuso) : "não neste dia", km = pz.distancia_ua * 1495978707e-1;
@@ -108,8 +123,17 @@ if ($("lhTela")) {
       const q = k.getContext("2d", { willReadFrequently: true });
       q.drawImage(img, 0, 0);
       mapa = q.getImageData(0, 0, k.width, k.height);
-      if (!marcada) marcada = requestAnimationFrame(pintar);
+      esperando = false;
+      marcar();
     };
+    const semFoto = () => {
+      esperando = false;
+      marcar();
+    };
+    img.onerror = semFoto;
+    setTimeout(() => {
+      if (!mapa) semFoto();
+    }, 1500);
     img.src = tela.dataset.textura;
     agora();
     for (const e of [sel, inD]) e.addEventListener("change", calcular);

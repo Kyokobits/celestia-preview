@@ -20,18 +20,22 @@ export function prepararNave({ comAbertura = false, aoAbrir = () => {
     msg.textContent = "";
     alvo.removeAttribute("tabindex");
   };
-  if (!temWebGL2()) {
+  if (!window.WebGL2RenderingContext) {
     falhar();
     return api;
   }
   const io = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect();
+    if (!temWebGL2()) {
+      falhar();
+      return;
+    }
     montar(api, alvo, msg, comAbertura, aoAbrir).catch((e) => {
       console.error("Celestia (nave 3D):", e);
       falhar("Não deu para carregar o modelo 3D agora. O resto da página funciona normalmente.");
     });
-  }, { rootMargin: "50% 0px" });
+  }, { threshold: 0.15 });
   io.observe(alvo);
   return api;
 }

@@ -22,7 +22,7 @@ export function tempoLuz(ua) {
   const m = Math.round(ua * SEG_POR_UA / 60);
   return `${Math.floor(m / 60)} h ${m % 60} min`;
 }
-import { prepararNave } from "./nave-3d.js?v=0e55bf6865";
+import { prepararNave } from "./nave-3d.js?v=1913e50eac";
 const $ = (id) => document.getElementById(id);
 prepararNave();
 const mapa = $("voyMapa"), E = window.CelestiaEfemerides;
