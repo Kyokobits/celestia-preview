@@ -33,6 +33,10 @@
     horizonteJ2000: { modelo: VERSAO + " (Rotation_EQJ_HOR: precessão, nutação e rotação da Terra; sem aberração nem refração)", referencia: "NASA/JPL Horizons (Netuno visto de 3 capitais em 8 datas de 1902 a 2098: direção astrométrica J2000 × azimute e altura aparentes sem atmosfera)", tolerancia: "60″ (1′) na altura e no azimute (× cos da altura)" },
     matrizHorizonteJ2000: { modelo: VERSAO + " (a mesma rotação da horizonteJ2000, para muitas direções de uma vez)", referencia: "a mesma da horizonteJ2000", tolerancia: "60″ (1′) na altura e no azimute (× cos da altura)" },
     constelacao: { modelo: VERSAO + " (limites oficiais de 1930 em coordenadas de 1875, tabela de N. Roman, 1987)", referencia: 'IAU Catalog of Star Names (coluna "Con", 451 estrelas)', tolerancia: "a mesma sigla em todas as estrelas" },
+    eclipseSolarLocal: { modelo: VERSAO + " (SearchLocalSolarEclipse: raio do Sol de 695.700 km e da Lua de 1.737,4 km)", referencia: "NASA/JPL Horizons (separação e diâmetros aparentes do Sol e da Lua vistos da capital, de minuto em minuto, em 14 casos de 1947 a 2099)", tolerancia: "60 s no começo, no máximo e no fim; 0,01 na fração do disco coberta; mesmo tipo" },
+    solELua: { modelo: VERSAO + " (direções aparentes vistas do lugar)", referencia: "a mesma da eclipseSolarLocal", tolerancia: "20″ na separação entre os centros e 2″ nos raios" },
+    fasesEclipseLunar: { modelo: VERSAO + " (SearchLunarEclipse para o máximo; sombra da Terra pela regra de Danjon, a dos catálogos da NASA: raio = 1,01 × paralaxe da Lua ∓ raio do Sol + paralaxe do Sol)", referencia: "NASA, catálogos de Fred Espenak (duração das fases parcial e total)", tolerancia: "2 min na duração (o catálogo arredonda ao minuto)" },
+    vistaDaLua: { modelo: VERSAO + " (polo norte da Lua pelo modelo da IAU; direções aparentes vistas do lugar)", referencia: "NASA/JPL Horizons (ângulo do polo, direção do Sol e ângulo horário da Lua em 3 capitais e 8 datas de 1902 a 2098)", tolerancia: "0,5° nos dois ângulos" },
     eclipses: { modelo: VERSAO, referencia: "NASA, catálogos de Fred Espenak (instante do máximo, em TD)", tolerancia: "60 s no instante do máximo; tipo igual (híbrido = total no máximo)" }
   };
   function data(d, nome) {
@@ -256,6 +260,83 @@
     if (!(isFinite(raHoras) && isFinite(decGraus) && Math.abs(decGraus) <= 90)) throw new RangeError("constelacao: coordenadas inválidas");
     return A.Constellation(raHoras, decGraus).symbol;
   }
+  function eclipseSolarLocal(d, o) {
+    var e = A.SearchLocalSolarEclipse(data(d), obs(o));
+    if (e.partial_end.time.date > FAIXA.fim) return null;
+    var p = function(x) {
+      return x ? { data: x.time.date, altura_graus: x.altitude } : null;
+    };
+    return { tipo: ECLIPSE[e.kind], coberto: e.obscuration, inicio: p(e.partial_begin), centro_inicio: p(e.total_begin), maximo: p(e.peak), centro_fim: p(e.total_end), fim: p(e.partial_end) };
+  }
+  function noCeu(v, t, ob) {
+    var h = A.RotateVector(A.Rotation_EQD_HOR(t, ob), v), r = Math.sqrt(h.x * h.x + h.y * h.y + h.z * h.z);
+    return [h.x / r, h.y / r, h.z / r];
+  }
+  function esc3(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+  function moldura(m) {
+    var c = [-m[2] * m[0], -m[2] * m[1], 1 - m[2] * m[2]], r = Math.sqrt(esc3(c, c)) || 1;
+    c = [c[0] / r, c[1] / r, c[2] / r];
+    return { cima: c, direita: [m[1] * c[2] - m[2] * c[1], m[2] * c[0] - m[0] * c[2], m[0] * c[1] - m[1] * c[0]] };
+  }
+  function vetorDoLugar(c, t, ob) {
+    return A.Equator(corpo(c), t, ob, true, true).vec;
+  }
+  function solELua(d, o) {
+    var t = A.MakeTime(data(d)), ob = obs(o), vs = vetorDoLugar("sol", t, ob), vl = vetorDoLugar("lua", t, ob);
+    var raio = function(v, km) {
+      return Math.asin(km / (Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) * A.KM_PER_AU)) * 180 / Math.PI;
+    };
+    var s = noCeu(vs, t, ob), l = noCeu(vl, t, ob), m = moldura(s), dx = esc3(l, m.direita) * 180 / Math.PI, dy = esc3(l, m.cima) * 180 / Math.PI;
+    var sep = A.AngleBetween(vs, vl), rs = raio(vs, 695700), rl = raio(vl, 1737.4);
+    return { separacao_graus: sep, raio_sol_graus: rs, raio_lua_graus: rl, direita_graus: dx, cima_graus: dy, coberto: discoCoberto(rs, rl, sep) };
+  }
+  function discoCoberto(a, b, s) {
+    if (s >= a + b) return 0;
+    if (s <= Math.abs(a - b)) return b >= a ? 1 : b * b / (a * a);
+    var x = (s * s + a * a - b * b) / (2 * s), y = s - x;
+    return (a * a * Math.acos(x / a) - x * Math.sqrt(a * a - x * x) + b * b * Math.acos(y / b) - y * Math.sqrt(b * b - y * y)) / (Math.PI * a * a);
+  }
+  function fasesEclipseLunar(d) {
+    var m = A.SearchLunarEclipse(data(d)).peak, GRAUS = 180 / Math.PI;
+    var folga = function(k) {
+      return function(min) {
+        var t = m.AddDays(min / 1440), l = A.GeoVector(A.Body.Moon, t, true), s = A.GeoVector(A.Body.Sun, t, true);
+        var tam = function(v, km) {
+          return Math.asin(km / (Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) * A.KM_PER_AU)) * GRAUS;
+        };
+        var pl = tam(l, 6378.137), ps = tam(s, 6378.137), rs = tam(s, 695700), rl = tam(l, 1737.4), umbra = 1.01 * pl - rs + ps;
+        return 180 - A.AngleBetween(l, s) - (k === "penumbra" ? 1.01 * pl + rs + ps + rl : k === "parcial" ? umbra + rl : umbra - rl);
+      };
+    };
+    var fase = function(k) {
+      var g = folga(k);
+      if (g(0) >= 0) return null;
+      var lim = function(sinal) {
+        var a = 0, b = 240;
+        while (b - a > 1 / 120) {
+          var x = (a + b) / 2;
+          if (g(sinal * x) < 0) a = x;
+          else b = x;
+        }
+        return new Date(+m.date + sinal * a * 6e4);
+      };
+      return { inicio: lim(-1), fim: lim(1) };
+    };
+    var r = { tipo: null, maximo: m.date, penumbra: fase("penumbra"), parcial: fase("parcial"), total: fase("total") };
+    if (!r.penumbra || r.penumbra.fim > FAIXA.fim) return null;
+    r.tipo = r.total ? "total" : r.parcial ? "parcial" : "penumbral";
+    return r;
+  }
+  function vistaDaLua(d, o) {
+    var t = A.MakeTime(data(d)), ob = obs(o), l = noCeu(vetorDoLugar("lua", t, ob), t, ob), s = noCeu(vetorDoLugar("sol", t, ob), t, ob), m = moldura(l);
+    var p = noCeu(A.RotateVector(A.Rotation_EQJ_EQD(t), A.RotationAxis(A.Body.Moon, t).north), t, ob);
+    var ang = function(v) {
+      return (Math.atan2(-esc3(v, m.direita), esc3(v, m.cima)) * 180 / Math.PI + 360) % 360;
+    };
+    return { polo_graus: ang(p), lado_iluminado_graus: ang(s), altura_graus: posicao("lua", d, o).altura_com_refracao_graus };
+  }
   function deTempoTerrestre(diaJuliano) {
     return A.AstroTime.FromTerrestrialTime(numero(diaJuliano, 2415020, 2488070, "dia juliano") - 2451545).date;
   }
@@ -291,6 +372,10 @@
     horizonteJ2000,
     matrizHorizonteJ2000,
     constelacao,
+    eclipseSolarLocal,
+    solELua,
+    fasesEclipseLunar,
+    vistaDaLua,
     deTempoTerrestre
   };
   return Object.freeze(api);

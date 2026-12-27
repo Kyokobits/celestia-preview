@@ -5722,3 +5722,129 @@ body.pg[data-lv=a] main .so-b {
     break-inside: avoid;
   }
 }
+.pg main .eb-lista {
+  list-style: none;
+  max-width: 760px;
+  margin-top: 10px;
+}
+.pg main .eb-disco {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.pg main .eb-ceu {
+  fill: #0b1526;
+}
+.pg main .eb-s {
+  fill: #ffd27a;
+}
+.pg main .eb-l {
+  fill: #10131c;
+  stroke: rgba(255, 255, 255, .28);
+  stroke-width: .4;
+}
+.pg main .eb-linha {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+}
+.pg main .eb-linha text {
+  fill: var(--mute);
+  font-size: 13px;
+}
+.pg main .eb-pen {
+  fill: #5b6478;
+}
+.pg main .eb-par {
+  fill: #b9774f;
+}
+.pg main .eb-tot {
+  fill: var(--coral);
+}
+.pg main .eb-fora {
+  fill: #05060a;
+  opacity: .78;
+}
+.pg main .eb-max {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.pg main .eb-mapa {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.pg main .eb-ps {
+  fill: #ffd27a;
+}
+.pg main .eb-pc {
+  fill: #1a2030;
+}
+.pg main .eb-pa {
+  fill: none;
+  stroke: rgba(255, 255, 255, .4);
+  stroke-width: .8;
+}
+.pg main .eb-eu .eb-pa {
+  stroke: var(--ice);
+  stroke-width: 2.4;
+}
+.pg main .eb-lua .eb-ps {
+  fill: #e9b08f;
+}
+.pg main .eb-nao .eb-ps {
+  fill: #252b3a;
+}
+.pg main .eb-rola {
+  max-height: 440px;
+  overflow: auto;
+  border-radius: 12px;
+}
+.pg main .eb-minha {
+  color: var(--ice);
+}
+.pg main .lh-lua {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.pg main .lh-nome {
+  margin: 14px 0 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.pg main .lh-mes {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 14px 8px;
+  margin: 18px 0;
+}
+.pg main .lh-mes div {
+  text-align: center;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+.pg main .lh-mes svg {
+  display: block;
+  width: 100%;
+  max-width: 56px;
+  margin: 0 auto 4px;
+}
+.pg main .lh-f {
+  fill: #1b2130;
+  stroke: rgba(255, 255, 255, .25);
+  stroke-width: .4;
+}
+.pg main .lh-i {
+  fill: #f1f1ea;
+}
+@media (max-width: 640px) {
+  .pg main .lh-mes {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

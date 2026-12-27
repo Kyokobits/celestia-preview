@@ -26,7 +26,10 @@ export function eventosDoMes(E, ini, fim, ob, chuvas = []) {
     const s = E.estacoes(ano);
     for (const k of Object.keys(s)) if (dentro(s[k])) ev.push({ tipo: "estacao", nome: NOME_ESTACAO[k], data: s[k] });
   }
-  for (const e of E.eclipsesSolares(ini, 2)) if (dentro(e.maximo)) ev.push({ tipo: "eclipse-sol", nome: `Eclipse ${NOME_ECLIPSE[e.tipo] || e.tipo} do Sol`, data: e.maximo, eclipse: e.tipo });
+  for (const e of E.eclipsesSolares(ini, 2)) if (dentro(e.maximo)) {
+    const l = E.eclipseSolarLocal(new Date(+e.maximo - 864e5 / 2), ob), aqui = l && Math.abs(l.maximo.data - e.maximo) < 864e5 / 4 && [l.inicio, l.maximo, l.fim].some((x) => x.altura_graus > 0);
+    ev.push({ tipo: "eclipse-sol", nome: `Eclipse ${NOME_ECLIPSE[e.tipo] || e.tipo} do Sol`, data: e.maximo, eclipse: e.tipo, visivel: !!aqui, coberto: aqui ? l.coberto : 0, sol_no_maximo: aqui ? l.maximo.altura_graus > 0 : false });
+  }
   for (const e of E.eclipsesLunares(ini, 2)) {
     if (!dentro(e.maximo)) continue;
     const h = E.posicao("lua", e.maximo, ob).altura_com_refracao_graus;
@@ -109,7 +112,10 @@ if (sec) {
           li.dataset.visivel = e.visivel ? "1" : "0";
           extra = e.visivel ? ` Visível em ${c.nome}: a Lua estará ${Math.round(e.altura)}° acima do horizonte no máximo.` : ` Não visível em ${c.nome}: a Lua estará abaixo do horizonte no máximo.`;
         }
-        if (e.tipo === "eclipse-sol") extra = " Visível só numa faixa da Terra: confira o mapa da NASA.";
+        if (e.tipo === "eclipse-sol") {
+          li.dataset.visivel = e.visivel ? "1" : "0";
+          extra = !e.visivel ? ` Não visível em ${c.nome}.` : e.sol_no_maximo ? ` Em ${c.nome}, até ${Math.max(1, Math.round(e.coberto * 100))}% do Sol coberto.` : ` Em ${c.nome}, só uma parte, com o Sol nascendo ou se pondo.`;
+        }
         li.append(t, document.createTextNode(` · ${e.nome}${e.tipo.startsWith("eclipse") ? " (máximo)" : ""}.${extra}`));
         return li;
       }));
